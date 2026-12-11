@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>AI 前沿资讯看板 · 前沿观测日志</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#100f0d; --ink2:#161512; --ink3:#1d1b17;
+  --paper:#ece5d8; --paper-dim:#b8b0a0; --paper-faint:#7d7666;
+  --line:#2c2921; --line-strong:#454033;
+  --signal:#ff5a1f; --signal-dim:#8a3a1e;
+  --ok:#9db380; --warn:#d9a441; --err:#e05a4e;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --disp:"Archivo","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:15px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background-image:radial-gradient(circle at 1px 1px,#22201a 1px,transparent 0);background-size:26px 26px}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none;min-height:36px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(14px,3vw,44px)}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:3px double var(--line-strong);padding:20px 0 14px}
+.mast-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--paper-faint);text-transform:uppercase}
+.mast-top b{color:var(--signal);font-weight:700}
+.mast h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,6.4vw,84px);line-height:1.04;margin:10px 0 6px;letter-spacing:.01em}
+.mast h1 .en{font-family:var(--disp);font-weight:900;letter-spacing:-.02em}
+.mast h1 .dot{color:var(--signal)}
+.mast-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.mast-sub p{margin:0;color:var(--paper-dim);max-width:620px;font-size:14px}
+.updated{text-align:right;font-family:var(--mono);font-size:12px;color:var(--paper-faint)}
+.updated .t{color:var(--paper);font-size:15px}
+.refresh-btn{margin-top:6px;border:1px solid var(--signal);color:var(--signal);padding:8px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;min-height:40px;transition:background .15s,color .15s}
+.refresh-btn:hover{background:var(--signal);color:#140b06}
+.refresh-btn[disabled]{opacity:.45;cursor:wait}
+.refresh-btn.spin .ric{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- ticker ---------- */
+.ticker{border-bottom:1px solid var(--line);display:flex;gap:0;overflow-x:auto;scrollbar-width:none;font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.ticker::-webkit-scrollbar{display:none}
+.ticker span{padding:8px 16px 8px 0;margin-right:16px;border-right:1px solid var(--line);color:var(--paper-dim)}
+.ticker b{color:var(--paper);font-weight:700}
+.ticker .up{color:var(--signal)}
+.ticker .st-ok{color:var(--ok)} .ticker .st-err{color:var(--err)} .ticker .st-load{color:var(--warn)}
+
+/* ---------- lead ---------- */
+.lead{padding:26px 0 22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px}
+.lead-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--signal);text-transform:uppercase;display:flex;gap:14px;align-items:center}
+.lead-kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead h2{font-family:var(--disp);font-weight:900;font-size:clamp(30px,4.6vw,58px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.01em;word-break:break-word;cursor:pointer}
+.lead h2:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:6px}
+.lead-desc{color:var(--paper-dim);font-size:16px;max-width:760px;margin:0 0 16px}
+.lead-nums{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lead-nums div{padding:10px 15px 10px 0;margin-right:15px;border-right:1px solid var(--line)}
+.lead-nums div:last-child{border-right:none}
+.lead-nums .v{font-family:var(--mono);font-size:21px;white-space:nowrap;font-weight:700;line-height:1.1}
+.lead-nums .v em{font-style:normal;color:var(--signal)}
+.lead-nums .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--paper-faint);text-transform:uppercase}
+.lead-side{border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;gap:14px}
+.lead-side h3{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--paper-faint);text-transform:uppercase}
+.why{font-size:13.5px;color:var(--paper-dim);margin:0}
+.why b{color:var(--paper)}
+.heat-big{font-family:var(--mono)}
+.heat-big .n{font-size:52px;font-weight:700;line-height:1;color:var(--signal)}
+.heat-big .k{font-size:10.5px;letter-spacing:.16em;color:var(--paper-faint);text-transform:uppercase}
+.lead-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line-strong);padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;min-height:42px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--paper)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#140b06;font-weight:700}
+.btn.primary:hover{background:#ff743f}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(16,15,13,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-strong);padding:10px 0}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 14px;font-size:14px;font-weight:700;color:var(--paper-faint);border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.tab .cnt{font-family:var(--mono);font-size:11px;font-weight:400;margin-left:5px;color:var(--paper-faint)}
+.tab[aria-selected="true"]{color:var(--paper);border-bottom-color:var(--signal)}
+.tab[aria-selected="true"] .cnt{color:var(--signal)}
+.tab:hover{color:var(--paper)}
+.toolrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.seg{display:flex;border:1px solid var(--line-strong)}
+.seg button{padding:7px 13px;font-family:var(--mono);font-size:12px;color:var(--paper-dim);min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);font-weight:700}
+.seg-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--paper-faint);text-transform:uppercase}
+.searchbox{flex:1;min-width:180px;display:flex;align-items:center;border:1px solid var(--line-strong);padding:0 12px;gap:8px;background:var(--ink2)}
+.searchbox input{flex:1;background:none;border:none;color:var(--paper);font-family:var(--sans);font-size:14px;padding:10px 0;min-height:40px;outline:none;min-width:0}
+.searchbox input::placeholder{color:var(--paper-faint)}
+.searchbox kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line-strong);padding:1px 6px;color:var(--paper-faint)}
+.toggle{border:1px solid var(--line-strong);padding:7px 13px;font-family:var(--mono);font-size:12px;color:var(--paper-dim);min-height:40px}
+.toggle[aria-pressed="true"]{border-color:var(--signal);color:var(--signal)}
+.scope-note{font-family:var(--mono);font-size:11px;color:var(--paper-faint);margin-top:7px}
+
+/* ---------- layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:8px 0 40px;align-items:start}
+.rail{position:sticky;top:150px;border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;gap:26px}
+.rail h3{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--paper-faint);text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:7px}
+.rail .stat{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;padding:5px 0;color:var(--paper-dim)}
+.rail .stat b{color:var(--paper)}
+.src-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;padding:6px 0;border-bottom:1px dotted var(--line);color:var(--paper-dim)}
+.src-row .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;background:var(--paper-faint)}
+.src-row .dot.ok{background:var(--ok)} .src-row .dot.err{background:var(--err)} .src-row .dot.load{background:var(--warn)}
+.src-retry{color:var(--signal);font-family:var(--mono);font-size:11px;text-decoration:underline;padding:4px 2px;min-height:36px}
+.hotwords{display:flex;flex-wrap:wrap;gap:6px}
+.hotword{border:1px solid var(--line-strong);padding:5px 10px;font-family:var(--mono);font-size:11.5px;color:var(--paper-dim);min-height:36px}
+.hotword:hover{border-color:var(--signal);color:var(--signal)}
+.hotword b{color:var(--signal);font-weight:700}
+.keys{font-family:var(--mono);font-size:11.5px;color:var(--paper-faint);line-height:2}
+.keys kbd{border:1px solid var(--line-strong);padding:0 6px;color:var(--paper-dim)}
+
+/* ---------- signal rows ---------- */
+.list-head{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--paper-faint);text-transform:uppercase}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:18px 8px 18px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:background .12s}
+.row:hover{background:var(--ink2)}
+.row.focused{background:var(--ink2);box-shadow:inset 3px 0 0 var(--signal)}
+.row.read{opacity:.52}
+.row.read:hover,.row.read.focused{opacity:.85}
+.rank{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--line-strong);line-height:1;padding-top:4px;text-align:right}
+.row:nth-child(-n+4) .rank{color:var(--signal-dim)}
+.row-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-faint)}
+.cat-tick{display:inline-block;width:8px;height:8px;background:var(--signal)}
+.cat-tick.gh{background:#e8e0cf}.cat-tick.skill{background:var(--warn)}.cat-tick.model{background:var(--signal)}
+.cat-tick.space{background:#7fa6a3}.cat-tick.news{background:#a08fc0}
+.badge-new{color:#140b06;background:var(--signal);padding:1px 6px;font-weight:700;letter-spacing:.1em}
+.row h3{margin:5px 0 4px;font-size:19px;font-weight:900;line-height:1.3;word-break:break-word}
+.row:hover h3{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:4px}
+.row-desc{margin:0;color:var(--paper-dim);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-nums{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-family:var(--mono);font-size:12px;color:var(--paper-dim)}
+.row-nums b{color:var(--paper);font-weight:700}
+.row-nums .hl{color:var(--signal)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-family:var(--mono);font-size:10.5px;color:var(--paper-faint);border:1px solid var(--line);padding:2px 7px}
+.row-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:86px}
+.heat{text-align:right;font-family:var(--mono)}
+.heat .n{font-size:21px;font-weight:700;line-height:1}
+.heat .k{font-size:9.5px;letter-spacing:.18em;color:var(--paper-faint);text-transform:uppercase}
+.heatbar{width:84px;height:4px;background:var(--line);margin-top:5px}
+.heatbar i{display:block;height:100%;background:var(--signal)}
+.fav-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);color:var(--paper-faint);font-size:17px}
+.fav-btn:hover{border-color:var(--signal);color:var(--signal)}
+.fav-btn.on{color:var(--signal);border-color:var(--signal-dim);background:rgba(255,90,31,.08)}
+body.compact .row{padding:10px 8px 10px 0}
+body.compact .row-desc{display:none}
+body.compact .tags{display:none}
+body.compact .row h3{font-size:16px}
+body.compact .rank{font-size:20px}
+
+/* states */
+.state{padding:56px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.state .big{font-family:var(--serif);font-size:26px;font-weight:900;margin-bottom:8px}
+.state p{color:var(--paper-dim);margin:0 0 16px}
+.skel{padding:20px 0;border-bottom:1px solid var(--line)}
+.skel i{display:block;height:14px;background:var(--ink3);margin-bottom:10px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.err-banner{border:1px solid var(--err);color:#f0b8b2;padding:12px 16px;margin:16px 0;font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.err-banner button{color:var(--signal);font-family:var(--mono);text-decoration:underline;min-height:40px}
+.snap-note{border:1px solid var(--warn);color:#ecd9ac;padding:10px 16px;margin:16px 0;font-family:var(--mono);font-size:12px}
+.loadmore[hidden]{display:none}
+.loadmore{display:block;width:100%;padding:16px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--paper-dim);border-bottom:1px solid var(--line);min-height:52px}
+.loadmore:hover{color:var(--signal)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(6,5,4,.66);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);background:var(--ink2);border-left:1px solid var(--line-strong);z-index:61;transform:translateX(102%);transition:transform .24s cubic-bezier(.2,.8,.25,1);overflow-y:auto;padding:22px clamp(18px,3vw,34px) calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer.open{transform:none}
+.drawer-close{position:sticky;top:0;float:right;width:44px;height:44px;border:1px solid var(--line-strong);font-size:18px;background:var(--ink2);z-index:2}
+.drawer h2{font-family:var(--disp);font-weight:900;font-size:30px;line-height:1.15;margin:10px 0;word-break:break-word;padding-right:52px}
+.drawer .desc{color:var(--paper-dim);font-size:15px}
+.drawer h4{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--paper-faint);text-transform:uppercase;margin:26px 0 10px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.d-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.d-nums div{background:var(--ink2);padding:12px 14px}
+.d-nums .v{font-family:var(--mono);font-size:20px;font-weight:700}
+.d-nums .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--paper-faint);text-transform:uppercase}
+.score-row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:13px}
+.score-row .raw{font-family:var(--mono);color:var(--paper-faint);font-size:11.5px}
+.score-row .pts{font-family:var(--mono);font-weight:700;color:var(--signal)}
+.score-bar{grid-column:1/-1;height:3px;background:var(--line)}
+.score-bar i{display:block;height:100%;background:var(--signal)}
+.cmd{display:flex;gap:0;border:1px solid var(--line-strong);background:#0b0a09}
+.cmd code{flex:1;font-family:var(--mono);font-size:12.5px;padding:13px 14px;overflow-x:auto;white-space:nowrap;color:#d8cfba}
+.cmd button{border-left:1px solid var(--line-strong);padding:0 18px;font-family:var(--mono);font-size:12px;color:var(--signal);min-height:48px;white-space:nowrap}
+.cmd button:hover{background:var(--signal);color:#140b06}
+.drawer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* ---------- footer ---------- */
+footer{border-top:3px double var(--line-strong);padding:22px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-family:var(--mono);font-size:11.5px;color:var(--paper-faint);line-height:2}
+footer a{color:var(--paper-dim)}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.export-btn{border:1px solid var(--line-strong);padding:9px 16px;font-family:var(--mono);font-size:12px;color:var(--paper-dim);min-height:44px}
+.export-btn:hover{border-color:var(--signal);color:var(--signal)}
+
+
+/* ---------- editorial essence + motion ---------- */
+.mast{animation:riseIn .55s cubic-bezier(.2,.8,.25,1) both}
+.ticker{overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:marquee 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}}
+.rise{animation:riseIn .55s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--d,0ms)}
+.essence{grid-template-columns:minmax(0,1.52fr) minmax(330px,.92fr);gap:0;padding:0;border-bottom:2px solid var(--line-strong)}
+.ess-lead{position:relative;overflow:hidden;padding:28px 38px 26px 0}
+.ess-lead .scan{position:absolute;right:12px;width:120px;height:1px;background:var(--signal);opacity:.35;pointer-events:none;animation:scanY 5.2s ease-in-out infinite alternate}
+@keyframes scanY{from{top:14%}to{top:94%}}
+.ess-lead .ruler{position:absolute;right:0;top:0;bottom:0;width:10px;opacity:.55;background:repeating-linear-gradient(to bottom,var(--line-strong) 0 1px,transparent 1px 14px)}
+.ess-pos{font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.5vw,28px);line-height:1.45;margin:10px 0 4px;color:var(--paper)}
+.adv-list{list-style:none;margin:14px 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
+.adv-list li{position:relative;padding-left:18px;color:var(--paper-dim);font-size:14.5px;line-height:1.55}
+.adv-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--signal)}
+.reason{font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--paper-faint);border-top:1px solid var(--line);padding-top:10px;margin:14px 0}
+.reason b{color:var(--signal);font-weight:700;letter-spacing:.14em}
+.ess-side{border-left:1px solid var(--line);padding:22px 0 6px 26px}
+.ess-side-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--paper-faint);text-transform:uppercase;padding-bottom:6px}
+.ess-item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;padding:14px 4px 14px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.ess-item:last-child{border-bottom:none}
+.ess-item::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.25,1)}
+.ess-item:hover::after{transform:scaleX(1)}
+.ess-rank{font-family:var(--mono);font-size:25px;font-weight:700;color:var(--signal-dim);line-height:1.1;transition:color .15s}
+.ess-item:hover .ess-rank{color:var(--signal)}
+.ess-item h3{margin:3px 0 3px;font-size:16.5px;font-weight:900;line-height:1.35;word-break:break-word}
+.ess-item:hover h3{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:4px}
+.ess-item .pos{margin:0;color:var(--paper-dim);font-size:13.5px;line-height:1.5}
+.ess-item .rsn{margin:6px 0 0;font-family:var(--mono);font-size:11px;color:var(--paper-faint);line-height:1.6}
+.ess-item .rsn b{color:var(--signal);font-weight:700}
+.ed-badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;border:1px solid var(--line-strong);color:var(--paper-faint);padding:1px 6px;white-space:nowrap}
+.ed-badge.manual{color:var(--signal);border-color:var(--signal-dim)}
+.badge-ess{color:var(--ink);background:var(--paper);padding:1px 6px;font-weight:700;letter-spacing:.1em}
+.row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.25,1)}
+.row:hover::after{transform:scaleX(1)}
+.rank{transition:color .15s}
+.row:hover .rank{color:var(--signal)}
+.row-pos{margin:3px 0 5px;font-size:15.5px;font-weight:500;color:var(--paper);line-height:1.5;transition:transform .18s}
+.row:hover .row-pos{transform:translateX(4px)}
+.row-adv{margin:0 0 2px;font-size:13px;color:var(--paper-dim);line-height:1.55}
+.row-adv::before{content:"▸ ";color:var(--signal)}
+body.compact .row-adv{display:none}
+body.compact .row-pos{font-size:13.5px;margin:1px 0}
+.heatbar i,.score-bar i{width:var(--w,0%);animation:growBar .85s cubic-bezier(.2,.8,.25,1) both}
+@keyframes growBar{from{width:0}}
+.tabs{position:relative}
+.tab-ink{position:absolute;bottom:0;height:3px;background:var(--signal);transition:left .32s cubic-bezier(.2,.8,.25,1),width .32s cubic-bezier(.2,.8,.25,1);pointer-events:none}
+.obs{padding:11px 0;border-bottom:1px dotted var(--line)}
+.obs:last-child{border-bottom:none}
+.obs h4{margin:0 0 4px;font-size:14.5px;font-weight:900;line-height:1.45}
+.obs h4 .no{font-family:var(--mono);color:var(--signal);font-size:12px;margin-right:8px}
+.obs p{margin:0;color:var(--paper-dim);font-size:13px;line-height:1.6}
+.obs .basis{font-family:var(--mono);font-size:11px;color:var(--paper-faint);margin-top:5px;line-height:1.6}
+.d-pos{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.5;margin:8px 0 4px}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.d-grid>div{background:var(--ink2);padding:13px 15px}
+.d-grid .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--paper-faint);margin-bottom:6px}
+.d-grid .v{font-size:14px;color:var(--paper-dim);line-height:1.6}
+.note-list{margin:0;padding-left:18px;color:var(--paper-dim);font-size:13.5px;line-height:1.75}
+details.orig{border:1px solid var(--line);padding:10px 14px;margin-top:18px}
+details.orig summary{cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--paper-faint);min-height:36px;display:flex;align-items:center}
+details.orig p{color:var(--paper-faint);font-size:13px;line-height:1.65;margin:6px 0 4px;word-break:break-word}
+.drawer .rise{animation-duration:.45s}
+@media (max-width:1020px){
+  .essence{grid-template-columns:1fr}
+  .ess-lead{padding-right:16px}
+  .ess-side{border-left:none;border-top:1px solid var(--line);padding:16px 0 6px}
+}
+@media (max-width:640px){
+  .ess-item{grid-template-columns:34px minmax(0,1fr) auto;gap:9px}
+  .ess-rank{font-size:20px}
+  .tab-ink{display:none}
+  .d-grid{grid-template-columns:1fr}
+  .ticker-track{animation-duration:60s}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+  .ess-lead .scan{display:none}
+}
+@media (max-width:1020px){
+  .lead{grid-template-columns:1fr}
+  .lead-side{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:16px}
+  .main{grid-template-columns:1fr}
+  .rail{position:static;border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  .keys-box{display:none}
+}
+@media (max-width:640px){
+  .row{grid-template-columns:38px minmax(0,1fr);gap:10px}
+  .rank{font-size:20px}
+  .row-side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;min-width:0}
+  .heat{display:flex;align-items:center;gap:10px}
+  .heatbar{width:64px;margin-top:0}
+  .updated{text-align:left}
+  .mast-sub{flex-direction:column;align-items:flex-start}
+  .tab{padding:9px 10px;font-size:13.5px}
+  .tabs{flex-wrap:wrap;overflow-x:visible}
+  .ticker{flex-wrap:wrap;white-space:normal;overflow-x:visible}
+  .ticker span{padding:7px 12px 7px 0;margin-right:12px}
+  .toolbar{top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="mast-top">
+      <span>Frontier Observatory · <b>每日特刊</b></span>
+      <span id="issueLine">—</span>
+      <span>GitHub / Hugging Face / Hacker News</span>
+    </div>
+    <h1>前沿观测日志<span class="dot">.</span><br><span class="en">AI FRONTIER</span></h1>
+    <div class="mast-sub">
+      <p>每天打开一次，先看编辑加工过的今日精华：每个项目是做什么的、优势在哪、适合谁、怎么上手，一句话说清。再往下是完整信号列表。打开先展示最近一次真实快照保证有内容，再实时拉取公开接口刷新；某个源拉取失败时保留该源快照并标注原因。</p>
+      <div class="updated">
+        <div>最后更新 <span class="t" id="updatedAt">尚未拉取</span></div>
+        <div id="cacheNote"></div>
+        <button class="refresh-btn" id="refreshBtn" aria-label="立即刷新全部数据源"><span class="ric">↻</span> 立即刷新</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" id="ticker" aria-label="数据源状态条"></div>
+
+  <section class="lead essence" id="lead" aria-label="今日精华"></section>
+
+  <div class="toolbar" id="toolbar">
+    <nav class="tabs" role="tablist" aria-label="信号分类" id="tabs"></nav>
+    <div class="toolrow">
+      <span class="seg-label">时间窗</span>
+      <div class="seg" id="windowSeg" role="group" aria-label="时间窗">
+        <button data-win="1" aria-pressed="false">今日</button>
+        <button data-win="7" aria-pressed="false">本周</button>
+        <button data-win="30" aria-pressed="true">本月</button>
+        <button data-win="0" aria-pressed="false">全部</button>
+      </div>
+      <span class="seg-label">排序</span>
+      <div class="seg" id="sortSeg" role="group" aria-label="排序方式">
+        <button data-sort="heat" aria-pressed="true">热度</button>
+        <button data-sort="new" aria-pressed="false">最新</button>
+        <button data-sort="scale" aria-pressed="false">星标/下载</button>
+      </div>
+      <div class="searchbox">
+        <span aria-hidden="true" class="mono" style="color:var(--paper-faint)">⌕</span>
+        <input id="search" type="search" placeholder="搜索标题、简介、标签…" aria-label="搜索信号">
+        <kbd>/</kbd>
+      </div>
+      <button class="toggle" id="favToggle" aria-pressed="false">★ 只看收藏</button>
+      <button class="toggle" id="densityToggle" aria-pressed="false">紧凑扫描</button>
+    </div>
+    <div class="scope-note">口径：时间窗按「最近活动时间」过滤；「新生」为 7 天内创建。「编辑加工」为人工撰写的中文解读，「自动摘要」为实时新条目按真实字段规则生成的中文摘要，英文原文只在详情里折叠保留。今日精华精选分 = 热度×60% + 新颖度 + 分类权重 + 编辑加权，跨分类去重（资讯类降权，避免传闻帖压过项目本身）。</div>
+  </div>
+
+  <div class="main">
+    <section aria-label="信号列表">
+      <div id="banners"></div>
+      <div class="list-head"><span id="listTitle">信号列表</span><span id="listCount"></span></div>
+      <div id="list"></div>
+      <button class="loadmore" id="loadMore" hidden>展开更多信号 ↓</button>
+    </section>
+    <aside class="rail" aria-label="页边数据栏">
+      <div>
+        <h3>今日观察 · 编辑台</h3>
+        <div id="railObs"></div>
+      </div>
+      <div>
+        <h3>本期计数</h3>
+        <div id="railCounts"></div>
+      </div>
+      <div>
+        <h3>数据源状态</h3>
+        <div id="railSources"></div>
+      </div>
+      <div>
+        <h3>本期热词</h3>
+        <div class="hotwords" id="hotwords"></div>
+      </div>
+      <div class="keys-box">
+        <h3>键盘</h3>
+        <div class="keys">
+          <kbd>/</kbd> 搜索 &nbsp; <kbd>j</kbd>/<kbd>k</kbd> 上下移动<br>
+          <kbd>Enter</kbd> 打开详情 &nbsp; <kbd>f</kbd> 收藏<br>
+          <kbd>Esc</kbd> 关闭详情
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="foot-row">
+      <div>
+        数据源：<a href="https://docs.github.com/en/rest/search" target="_blank" rel="noopener">GitHub Search API</a> ·
+        <a href="https://huggingface.co/docs/hub/api" target="_blank" rel="noopener">Hugging Face API</a> ·
+        <a href="https://hn.algolia.com/api" target="_blank" rel="noopener">Hacker News Algolia API</a><br>
+        收藏、已读与缓存仅保存在本机浏览器。GitHub 未认证搜索限流 10 次/分钟，本页已合并请求并复用 20 分钟缓存。
+      </div>
+      <button class="export-btn" id="exportBtn">下载单文件版 · 可部署到 Vercel / Netlify</button>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="信号详情" hidden></aside>
+
+<script>
+"use strict";
+/* ================= state ================= */
+var CACHE_KEY="frontier-observatory-cache-v1";
+var FAV_KEY="frontier-observatory-favs-v1";
+var READ_KEY="frontier-observatory-read-v1";
+var CACHE_TTL=20*60*1000;
+var state={
+  items:[], sources:{}, updatedAt:null, fromSnapshot:false, seedAt:null, widenedNote:"",
+  tab:"all", win:30, sort:"heat", query:"", favOnly:false, compact:false,
+  focusIdx:-1, shown:40, loading:false, drawerId:null, animateList:true, essenceSig:"", essenceIds:{}, essencePicks:[], tickerSig:""
+};
+var CATS={
+  all:{label:"全部信号"}, gh:{label:"GitHub 项目"}, skill:{label:"SKILL"},
+  model:{label:"开源模型"}, space:{label:"Spaces 与论文"}, news:{label:"AI 资讯"}
+};
+var SOURCE_DEFS=[
+  {id:"gh",label:"GitHub 项目"},{id:"skill",label:"GitHub SKILL"},
+  {id:"model",label:"HF 模型"},{id:"space",label:"HF Spaces"},
+  {id:"paper",label:"HF 每日论文"},{id:"news",label:"Hacker News"}
+];
+SOURCE_DEFS.forEach(function(s){state.sources[s.id]={status:"idle",count:0,error:""};});
+/* Build-time seed snapshot: real API responses fetched 2026-12-11T10:06:31Z (6 sources, 102 items). Rendered first so the page is never blank; live fetch then replaces each source on success. */
+var SEED={"fetchedAt": "2026-12-11T10:06:31Z", "items": [{"id": "gh:alesha-pro/llm.asm", "cat": "gh", "sub": "gh", "title": "alesha-pro/llm.asm", "desc": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).", "url": "https://github.com/alesha-pro/llm.asm", "createdAt": "2026-11-25T07:28:51Z", "activityAt": "2026-12-10T17:46:27Z", "stars": 7026, "forks": 1035, "language": "Assembly", "tags": ["assembly", "avx2", "bare-metal", "gpu", "llm", "machine-learning"], "owner": "alesha-pro", "cmd": "git clone https://github.com/alesha-pro/llm.asm.git"}, {"id": "gh:HKUDS/Game-Anything", "cat": "gh", "sub": "gh", "title": "HKUDS/Game-Anything", "desc": "Game-Anything: Play Games. Learn Anything", "url": "https://github.com/HKUDS/Game-Anything", "createdAt": "2026-12-06T05:12:35Z", "activityAt": "2026-12-10T12:08:04Z", "stars": 6025, "forks": 562, "language": "JavaScript", "tags": ["agentic-ai", "ai-agents", "browser-games", "edtech", "game-based-learning", "game-development"], "owner": "HKUDS", "cmd": "git clone https://github.com/HKUDS/Game-Anything.git"}, {"id": "gh:pierridotite/mobile-agent-testers", "cat": "gh", "sub": "gh", "title": "pierridotite/mobile-agent-testers", "desc": "AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. They report broken flows, translation, layout and accessibility bugs.", "url": "https://github.com/pierridotite/mobile-agent-testers", "createdAt": "2026-11-16T19:11:44Z", "activityAt": "2026-12-11T09:03:55Z", "stars": 4324, "forks": 500, "language": "Python", "tags": ["accessibility-testing", "ai-agents", "ai-testing", "android", "android-emulator", "claude"], "owner": "pierridotite", "cmd": "git clone https://github.com/pierridotite/mobile-agent-testers.git"}, {"id": "gh:opensetlabs/openset-llm", "cat": "gh", "sub": "gh", "title": "opensetlabs/openset-llm", "desc": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.", "url": "https://github.com/opensetlabs/openset-llm", "createdAt": "2026-11-13T12:45:59Z", "activityAt": "2026-12-09T17:09:14Z", "stars": 3667, "forks": 425, "language": "Python", "tags": ["ai", "avx512", "cpu-inference", "edge-ai", "gguf", "inference-engine"], "owner": "opensetlabs", "cmd": "git clone https://github.com/opensetlabs/openset-llm.git"}, {"id": "gh:sybil-solutions/inference-optimisation-skill", "cat": "gh", "sub": "gh", "title": "sybil-solutions/inference-optimisation-skill", "desc": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization", "url": "https://github.com/sybil-solutions/inference-optimisation-skill", "createdAt": "2026-11-16T18:40:04Z", "activityAt": "2026-12-04T23:01:33Z", "stars": 3352, "forks": 324, "language": "Python", "tags": ["agent-skill", "benchmarking", "claude-code", "inference", "llm", "speculative-decoding"], "owner": "sybil-solutions", "cmd": "git clone https://github.com/sybil-solutions/inference-optimisation-skill.git"}, {"id": "gh:51bodila/all-uncensored-ai", "cat": "gh", "sub": "gh", "title": "51bodila/all-uncensored-ai", "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.", "url": "https://github.com/51bodila/all-uncensored-ai", "createdAt": "2026-12-10T16:25:28Z", "activityAt": "2026-12-10T23:26:39Z", "stars": 2872, "forks": 279, "language": "Python", "tags": ["abliterated", "cli", "gguf", "llm", "local-ai", "local-llm"], "owner": "51bodila", "cmd": "git clone https://github.com/51bodila/all-uncensored-ai.git"}, {"id": "gh:liebridunin1973/meshmuse", "cat": "gh", "sub": "gh", "title": "liebridunin1973/meshmuse", "desc": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.", "url": "https://github.com/liebridunin1973/meshmuse", "createdAt": "2026-12-07T01:16:07Z", "activityAt": "2026-12-10T18:32:27Z", "stars": 1430, "forks": 21, "language": "", "tags": ["3d-modeling", "ai-3d", "ai-assistant", "automation", "blender", "blender-addon"], "owner": "liebridunin1973", "cmd": "git clone https://github.com/liebridunin1973/meshmuse.git"}, {"id": "gh:mankidev/antialgorithm", "cat": "gh", "sub": "gh", "title": "mankidev/antialgorithm", "desc": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.", "url": "https://github.com/mankidev/antialgorithm", "createdAt": "2026-11-14T09:48:23Z", "activityAt": "2026-12-02T15:47:28Z", "stars": 1345, "forks": 84, "language": "Python", "tags": ["agent-skills", "claude-code", "claude-code-plugin", "claude-skills", "codex", "creative-writing"], "owner": "mankidev", "cmd": "git clone https://github.com/mankidev/antialgorithm.git"}, {"id": "gh:sous-labs/songe", "cat": "gh", "sub": "gh", "title": "sous-labs/songe", "desc": "A training engine for your local model, using your idle compute", "url": "https://github.com/sous-labs/songe", "createdAt": "2026-11-20T11:01:20Z", "activityAt": "2026-12-11T06:04:45Z", "stars": 1313, "forks": 114, "language": "Python", "tags": ["coding-agents", "distillation", "fine-tuning", "llm", "local-llm", "lora"], "owner": "sous-labs", "cmd": "git clone https://github.com/sous-labs/songe.git"}, {"id": "gh:EL4CTEO/rust-blender-mcp", "cat": "gh", "sub": "gh", "title": "EL4CTEO/rust-blender-mcp", "desc": "Blender MCP, in Rust. 20x faster tool calls.", "url": "https://github.com/EL4CTEO/rust-blender-mcp", "createdAt": "2026-12-03T19:33:16Z", "activityAt": "2026-12-10T15:33:50Z", "stars": 1239, "forks": 93, "language": "Rust", "tags": ["3d", "3d-modeling", "ai-agents", "blender", "blender-addon", "claude"], "owner": "EL4CTEO", "cmd": "git clone https://github.com/EL4CTEO/rust-blender-mcp.git"}, {"id": "gh:NVlabs/nanolize", "cat": "gh", "sub": "gh", "title": "NVlabs/nanolize", "desc": "Nanolize any repository into a nano one. Half the code, and preserve all (selected) behaviors.     Discord: https://discord.com/invite/dfVuTAB4GD", "url": "https://github.com/NVlabs/nanolize", "createdAt": "2026-12-04T16:03:58Z", "activityAt": "2026-12-11T07:29:32Z", "stars": 931, "forks": 54, "language": "Python", "tags": ["ai-agents", "claude-code", "codex", "coding-agents", "llm", "mcp"], "owner": "NVlabs", "cmd": "git clone https://github.com/NVlabs/nanolize.git"}, {"id": "gh:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning", "cat": "gh", "sub": "gh", "title": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning", "desc": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.", "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning", "createdAt": "2026-11-24T02:39:01Z", "activityAt": "2026-12-10T05:20:12Z", "stars": 839, "forks": 149, "language": "Python", "tags": ["biorxiv", "biosignals", "electrophysiology", "godot", "language-models", "llm"], "owner": "brainintelli", "cmd": "git clone https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning.git"}, {"id": "gh:aporiafox/AI-Xue", "cat": "gh", "sub": "gh", "title": "aporiafox/AI-Xue", "desc": "Foundations of AI (《AI学》/ AI-Xue) — Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1–2 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.", "url": "https://github.com/aporiafox/AI-Xue", "createdAt": "2026-12-04T04:57:01Z", "activityAt": "2026-12-10T03:19:20Z", "stars": 820, "forks": 104, "language": "Typst", "tags": ["ai", "chinese", "education", "high-school", "llm", "textbook"], "owner": "aporiafox", "cmd": "git clone https://github.com/aporiafox/AI-Xue.git"}, {"id": "gh:erkamyaman/sleepytoken", "cat": "gh", "sub": "gh", "title": "erkamyaman/sleepytoken", "desc": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.", "url": "https://github.com/erkamyaman/sleepytoken", "createdAt": "2026-12-08T11:07:44Z", "activityAt": "2026-12-11T09:02:28Z", "stars": 770, "forks": 70, "language": "Rust", "tags": ["ai", "ai-agents", "automation", "claude-code", "cli", "codex"], "owner": "erkamyaman", "cmd": "git clone https://github.com/erkamyaman/sleepytoken.git"}, {"id": "gh:l0K1ngg/how-to-train-your-gpt-zh", "cat": "gh", "sub": "gh", "title": "l0K1ngg/how-to-train-your-gpt-zh", "desc": "How to Train Your GPT 中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释", "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh", "createdAt": "2026-12-01T09:45:30Z", "activityAt": "2026-12-04T08:29:01Z", "stars": 702, "forks": 56, "language": "Jupyter Notebook", "tags": ["chinese", "deep-learning", "from-scratch", "gpt", "llm", "lora"], "owner": "l0K1ngg", "cmd": "git clone https://github.com/l0K1ngg/how-to-train-your-gpt-zh.git"}, {"id": "gh:logitcai/tinybrain", "cat": "gh", "sub": "gh", "title": "logitcai/tinybrain", "desc": "A Chinese-first small language model built from scratch: open 60B-token dataset, tokenizer, mHC + Engram + MoE model, pretraining through RL, all in PyTorch. 从零做中文小模型，数据和代码全部开源", "url": "https://github.com/logitcai/tinybrain", "createdAt": "2026-11-13T06:56:52Z", "activityAt": "2026-12-06T14:10:19Z", "stars": 631, "forks": 32, "language": "Python", "tags": ["chinese", "dataset", "from-scratch", "language-model", "llm", "mixture-of-experts"], "owner": "logitcai", "cmd": "git clone https://github.com/logitcai/tinybrain.git"}, {"id": "gh:wzc520pyfm/open-intelligent-ui", "cat": "gh", "sub": "gh", "title": "wzc520pyfm/open-intelligent-ui", "desc": "Intelligent Generative UI without a component catalog — the model builds pages on UI SDK and DESIGN.md.", "url": "https://github.com/wzc520pyfm/open-intelligent-ui", "createdAt": "2026-11-22T06:22:10Z", "activityAt": "2026-11-30T09:36:06Z", "stars": 622, "forks": 0, "language": "TypeScript", "tags": ["ag-ui", "agent", "ai", "designmd", "generative-ai", "genui"], "owner": "wzc520pyfm", "cmd": "git clone https://github.com/wzc520pyfm/open-intelligent-ui.git"}, {"id": "gh:jackson-cmd/risk-aware-trading-agents", "cat": "gh", "sub": "gh", "title": "jackson-cmd/risk-aware-trading-agents", "desc": "AI trading agents for US stocks with news backtesting that can't see the future: a public LLM trading agent leaderboard (rta-bench-1), frozen point-in-time 2020/2022/2026 markets (prices, VIX, news), a look-ahead check on every run, LLM agents over MCP, and paper/live trading on 10 brokers. 风险感知美股交易", "url": "https://github.com/jackson-cmd/risk-aware-trading-agents", "createdAt": "2026-11-12T02:29:31Z", "activityAt": "2026-12-04T04:13:06Z", "stars": 550, "forks": 97, "language": "Python", "tags": ["ai-trading", "algorithmic-trading", "alpaca", "backtesting", "financial-news", "interactive-brokers"], "owner": "jackson-cmd", "cmd": "git clone https://github.com/jackson-cmd/risk-aware-trading-agents.git"}, {"id": "gh:ysunyang4/Nexus", "cat": "gh", "sub": "gh", "title": "ysunyang4/Nexus", "desc": "A local runtime for AI agents — persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP clients. Tasks, memory, and checkpoints are stored on your own machine.", "url": "https://github.com/ysunyang4/Nexus", "createdAt": "2026-11-13T13:46:21Z", "activityAt": "2026-12-11T09:36:01Z", "stars": 545, "forks": 95, "language": "TypeScript", "tags": ["ai-agent", "coding-agents", "desktop-app", "llm", "local-ai", "mcp"], "owner": "ysunyang4", "cmd": "git clone https://github.com/ysunyang4/Nexus.git"}, {"id": "gh:Lumidarin/agy-capsule", "cat": "gh", "sub": "gh", "title": "Lumidarin/agy-capsule", "desc": "Context usage, model quotas, token breakdowns, and generation metrics — right in your Antigravity composer.", "url": "https://github.com/Lumidarin/agy-capsule", "createdAt": "2026-11-14T12:35:22Z", "activityAt": "2026-12-10T08:47:56Z", "stars": 506, "forks": 22, "language": "JavaScript", "tags": ["antigravity", "antigravity-plugin", "context-window", "developer-tools", "llm", "quota-monitor"], "owner": "Lumidarin", "cmd": "git clone https://github.com/Lumidarin/agy-capsule.git"}, {"id": "skill:mattpocock/skills", "cat": "skill", "sub": "skill", "title": "mattpocock/skills", "desc": "Skills for Real Engineers. Straight from my .agents directory.", "url": "https://github.com/mattpocock/skills", "createdAt": "2026-02-03T11:15:53Z", "activityAt": "2026-12-10T09:16:14Z", "stars": 344712, "forks": 29294, "language": "Shell", "tags": [], "owner": "mattpocock", "cmd": "git clone https://github.com/mattpocock/skills.git"}, {"id": "skill:obra/superpowers", "cat": "skill", "sub": "skill", "title": "obra/superpowers", "desc": "An agentic skills framework & software development methodology that works.", "url": "https://github.com/obra/superpowers", "createdAt": "2025-10-09T19:45:18Z", "activityAt": "2026-12-11T00:51:00Z", "stars": 336185, "forks": 30026, "language": "Shell", "tags": ["ai", "brainstorming", "coding", "obra", "sdlc", "skills"], "owner": "obra", "cmd": "git clone https://github.com/obra/superpowers.git"}, {"id": "skill:affaan-m/ECC", "cat": "skill", "sub": "skill", "title": "affaan-m/ECC", "desc": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.", "url": "https://github.com/affaan-m/ECC", "createdAt": "2026-01-18T00:51:51Z", "activityAt": "2026-12-10T04:25:46Z", "stars": 321067, "forks": 47025, "language": "JavaScript", "tags": ["ai-agents", "anthropic", "claude", "claude-code", "developer-tools", "llm"], "owner": "affaan-m", "cmd": "git clone https://github.com/affaan-m/ECC.git"}, {"id": "skill:anthropics/skills", "cat": "skill", "sub": "skill", "title": "anthropics/skills", "desc": "Public repository for Agent Skills", "url": "https://github.com/anthropics/skills", "createdAt": "2025-09-22T15:53:31Z", "activityAt": "2026-12-04T17:29:03Z", "stars": 206924, "forks": 24233, "language": "Python", "tags": ["agent-skills"], "owner": "anthropics", "cmd": "git clone https://github.com/anthropics/skills.git"}, {"id": "skill:Shubhamsaboo/awesome-llm-apps", "cat": "skill", "sub": "skill", "title": "Shubhamsaboo/awesome-llm-apps", "desc": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.", "url": "https://github.com/Shubhamsaboo/awesome-llm-apps", "createdAt": "2024-04-29T05:30:25Z", "activityAt": "2026-12-08T21:44:42Z", "stars": 147608, "forks": 21803, "language": "Python", "tags": ["agents", "llms", "python", "rag"], "owner": "Shubhamsaboo", "cmd": "git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git"}, {"id": "skill:Leonxlnx/taste-skill", "cat": "skill", "sub": "skill", "title": "Leonxlnx/taste-skill", "desc": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages", "url": "https://github.com/Leonxlnx/taste-skill", "createdAt": "2026-02-19T21:44:05Z", "activityAt": "2026-12-11T03:57:32Z", "stars": 128135, "forks": 8708, "language": "JavaScript", "tags": ["agent-skills", "ai-agents", "anti-slop", "claude-code", "codex", "cursor"], "owner": "Leonxlnx", "cmd": "git clone https://github.com/Leonxlnx/taste-skill.git"}, {"id": "skill:JuliusBrussee/caveman", "cat": "skill", "sub": "skill", "title": "JuliusBrussee/caveman", "desc": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.", "url": "https://github.com/JuliusBrussee/caveman", "createdAt": "2026-04-04T10:03:00Z", "activityAt": "2026-12-08T21:35:11Z", "stars": 126112, "forks": 7407, "language": "Go", "tags": ["ai", "anthropic", "caveman", "claude", "claude-code", "llm"], "owner": "JuliusBrussee", "cmd": "git clone https://github.com/JuliusBrussee/caveman.git"}, {"id": "skill:addyosmani/agent-skills", "cat": "skill", "sub": "skill", "title": "addyosmani/agent-skills", "desc": "Production-grade engineering skills for AI coding agents.", "url": "https://github.com/addyosmani/agent-skills", "createdAt": "2026-02-15T20:20:26Z", "activityAt": "2026-12-03T05:46:19Z", "stars": 124112, "forks": 12918, "language": "JavaScript", "tags": ["agent-skills", "antigravity", "claude-code", "codex", "cursor", "skills"], "owner": "addyosmani", "cmd": "git clone https://github.com/addyosmani/agent-skills.git"}, {"id": "skill:tt-a1i/archify", "cat": "skill", "sub": "skill", "title": "tt-a1i/archify", "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.", "url": "https://github.com/tt-a1i/archify", "createdAt": "2026-04-15T05:27:37Z", "activityAt": "2026-12-11T05:18:24Z", "stars": 107687, "forks": 7457, "language": "JavaScript", "tags": ["agent-skills", "ai-agents", "architecture-diagram", "claude-code", "claude-skills", "code-analysis"], "owner": "tt-a1i", "cmd": "git clone https://github.com/tt-a1i/archify.git"}, {"id": "skill:OpenMontageInc/OpenMontage", "cat": "skill", "sub": "skill", "title": "OpenMontageInc/OpenMontage", "desc": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.", "url": "https://github.com/OpenMontageInc/OpenMontage", "createdAt": "2026-03-29T15:23:22Z", "activityAt": "2026-12-09T19:13:57Z", "stars": 86961, "forks": 11920, "language": "Python", "tags": ["agent", "agentic-ai", "ai", "claude", "copilot", "cursor"], "owner": "OpenMontageInc", "cmd": "git clone https://github.com/OpenMontageInc/OpenMontage.git"}, {"id": "skill:cloudflare/security-audit-skill", "cat": "skill", "sub": "skill", "title": "cloudflare/security-audit-skill", "desc": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings", "url": "https://github.com/cloudflare/security-audit-skill", "createdAt": "2026-06-18T14:08:44Z", "activityAt": "2026-12-09T20:51:48Z", "stars": 84352, "forks": 5783, "language": "JavaScript", "tags": [], "owner": "cloudflare", "cmd": "git clone https://github.com/cloudflare/security-audit-skill.git"}, {"id": "skill:mvanhorn/last30days-skill", "cat": "skill", "sub": "skill", "title": "mvanhorn/last30days-skill", "desc": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.", "url": "https://github.com/mvanhorn/last30days-skill", "createdAt": "2026-01-23T20:37:37Z", "activityAt": "2026-12-11T06:36:00Z", "stars": 83381, "forks": 7569, "language": "Python", "tags": ["agent-skills", "artificial-intelligence", "automation", "bot", "command-line", "data-science"], "owner": "mvanhorn", "cmd": "git clone https://github.com/mvanhorn/last30days-skill.git"}, {"id": "skill:blader/humanizer", "cat": "skill", "sub": "skill", "title": "blader/humanizer", "desc": "Agent skill that removes signs of AI-generated writing from text", "url": "https://github.com/blader/humanizer", "createdAt": "2026-01-18T05:30:15Z", "activityAt": "2026-11-19T18:53:14Z", "stars": 79372, "forks": 6283, "language": "Python", "tags": ["agent-skills", "ai-humanizer", "ai-writing", "chatgpt", "claude", "claude-code"], "owner": "blader", "cmd": "git clone https://github.com/blader/humanizer.git"}, {"id": "skill:ayghri/i-have-adhd", "cat": "skill", "sub": "skill", "title": "ayghri/i-have-adhd", "desc": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.", "url": "https://github.com/ayghri/i-have-adhd", "createdAt": "2026-05-13T20:42:06Z", "activityAt": "2026-12-10T06:09:59Z", "stars": 66022, "forks": 3892, "language": "Python", "tags": ["adhd", "claude-", "claude-code-plugin", "claude-skills", "developer-tools", "productivity"], "owner": "ayghri", "cmd": "git clone https://github.com/ayghri/i-have-adhd.git"}, {"id": "skill:coreyhaines31/marketingskills", "cat": "skill", "sub": "skill", "title": "coreyhaines31/marketingskills", "desc": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.", "url": "https://github.com/coreyhaines31/marketingskills", "createdAt": "2026-01-15T19:45:23Z", "activityAt": "2026-12-11T04:09:59Z", "stars": 65716, "forks": 9780, "language": "JavaScript", "tags": ["agent-skills", "ai-agents", "ai-seo", "claude", "claude-code", "claude-code-plugin"], "owner": "coreyhaines31", "cmd": "git clone https://github.com/coreyhaines31/marketingskills.git"}, {"id": "skill:K-Dense-AI/scientific-agent-skills", "cat": "skill", "sub": "skill", "title": "K-Dense-AI/scientific-agent-skills", "desc": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medicine, and drug discovery. Compatible with Cursor, Claude Code, Codex, Pi, Antigrav", "url": "https://github.com/K-Dense-AI/scientific-agent-skills", "createdAt": "2025-10-19T20:54:15Z", "activityAt": "2026-12-07T09:22:48Z", "stars": 60234, "forks": 5248, "language": "Python", "tags": ["agent-skills", "ai-scientist", "bioinformatics", "chemoinformatics", "claude", "claude-skills"], "owner": "K-Dense-AI", "cmd": "git clone https://github.com/K-Dense-AI/scientific-agent-skills.git"}, {"id": "model:Qwen/Qwen4-35B-A3B", "cat": "model", "sub": "model", "title": "Qwen/Qwen4-35B-A3B", "desc": "image-text-to-text · transformers · 标签：transformers / safetensors / qwen4_moe / image-text-to-text / eval-results", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B", "createdAt": "2026-12-03T02:45:46.000Z", "activityAt": "2026-12-08T06:25:25.000Z", "downloads": 214555, "likes": 8213, "trending": 4164, "pipeline": "image-text-to-text", "tags": ["transformers", "safetensors", "qwen4_moe", "image-text-to-text", "eval-results", "endpoints_compatible"], "cmd": "hf download Qwen/Qwen4-35B-A3B"}, {"id": "model:unsloth/Qwen4-35B-A3B-GGUF", "cat": "model", "sub": "model", "title": "unsloth/Qwen4-35B-A3B-GGUF", "desc": "image-text-to-text ·  · 标签：gguf / unsloth / qwen / qwen4_moe / image-text-to-text", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF", "createdAt": "2026-12-03T04:11:31.000Z", "activityAt": "2026-12-09T11:43:14.000Z", "downloads": 22053345, "likes": 3295, "trending": 1872, "pipeline": "image-text-to-text", "tags": ["gguf", "unsloth", "qwen", "qwen4_moe", "image-text-to-text", "endpoints_compatible"], "cmd": "hf download unsloth/Qwen4-35B-A3B-GGUF"}, {"id": "model:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF", "cat": "model", "sub": "model", "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF", "desc": "image-text-to-text · gguf · 标签：gguf / safetensors / llama.cpp / qwen4 / uncensored", "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF", "createdAt": "2026-12-04T06:23:33.000Z", "activityAt": "2026-12-10T12:22:01.000Z", "downloads": 6120465, "likes": 2735, "trending": 1211.6999999999998, "pipeline": "image-text-to-text", "tags": ["gguf", "safetensors", "llama.cpp", "qwen4", "uncensored", "abliteration"], "cmd": "hf download AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"}, {"id": "model:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "cat": "model", "sub": "model", "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "desc": "image-text-to-text · gguf · 标签：gguf / gsq / rco / quantization / mixed-precision", "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "createdAt": "2026-12-05T18:27:15.000Z", "activityAt": "2026-12-08T09:39:40.000Z", "downloads": 2238683, "likes": 1531, "trending": 1053, "pipeline": "image-text-to-text", "tags": ["gguf", "gsq", "rco", "quantization", "mixed-precision", "ist-daslab"], "cmd": "hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"}, {"id": "model:baidu/Unlimited-SVG", "cat": "model", "sub": "model", "title": "baidu/Unlimited-SVG", "desc": "image-text-to-text · transformers · 标签：transformers / safetensors / deepseek_vl_v2 / feature-extraction / baidu", "url": "https://huggingface.co/baidu/Unlimited-SVG", "createdAt": "2026-11-25T03:40:42.000Z", "activityAt": "2026-12-01T10:09:52.000Z", "downloads": 35075, "likes": 3111, "trending": 645, "pipeline": "image-text-to-text", "tags": ["transformers", "safetensors", "deepseek_vl_v2", "feature-extraction", "baidu", "vision-language"], "cmd": "hf download baidu/Unlimited-SVG"}, {"id": "model:ideogram-ai/Ideogram-4.6-dev", "cat": "model", "sub": "model", "title": "ideogram-ai/Ideogram-4.6-dev", "desc": "image-to-image · diffusers · 标签：diffusers / safetensors / image-to-image / image-editing / text-to-image", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev", "createdAt": "2026-12-01T19:10:20.000Z", "activityAt": "2026-12-09T18:25:56.000Z", "downloads": 1481, "likes": 719, "trending": 572, "pipeline": "image-to-image", "tags": ["diffusers", "safetensors", "image-to-image", "image-editing", "text-to-image", "image-generation"], "cmd": "hf download ideogram-ai/Ideogram-4.6-dev"}, {"id": "model:CohereLabs/cohere-transcribe-2.0", "cat": "model", "sub": "model", "title": "CohereLabs/cohere-transcribe-2.0", "desc": "automatic-speech-recognition · transformers · 标签：transformers / safetensors / cohere_asr_v2 / automatic-speech-recognition / audio", "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0", "createdAt": "2026-12-04T16:26:20.000Z", "activityAt": "2026-12-11T09:36:50.000Z", "downloads": 15019, "likes": 805, "trending": 552, "pipeline": "automatic-speech-recognition", "tags": ["transformers", "safetensors", "cohere_asr_v2", "automatic-speech-recognition", "audio", "hf-asr-leaderboard"], "cmd": "hf download CohereLabs/cohere-transcribe-2.0"}, {"id": "model:Nanbeige/Nanbeige4.3-3B", "cat": "model", "sub": "model", "title": "Nanbeige/Nanbeige4.3-3B", "desc": "text-generation · transformers · 标签：transformers / safetensors / nanbeige / text-generation / llm", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B", "createdAt": "2026-12-08T01:40:01.000Z", "activityAt": "2026-12-11T05:36:43.000Z", "downloads": 2847, "likes": 670, "trending": 443, "pipeline": "text-generation", "tags": ["transformers", "safetensors", "nanbeige", "text-generation", "llm", "agent"], "cmd": "hf download Nanbeige/Nanbeige4.3-3B"}, {"id": "model:Amazon-FMR/Ergo", "cat": "model", "sub": "model", "title": "Amazon-FMR/Ergo", "desc": "text-generation · transformers · 标签：transformers / safetensors / ergo / text-generation / conversational", "url": "https://huggingface.co/Amazon-FMR/Ergo", "createdAt": "2026-11-23T19:59:25.000Z", "activityAt": "2026-12-04T03:30:35.000Z", "downloads": 39690, "likes": 2992, "trending": 440, "pipeline": "text-generation", "tags": ["transformers", "safetensors", "ergo", "text-generation", "conversational", "moe"], "cmd": "hf download Amazon-FMR/Ergo"}, {"id": "model:strata-engine/Qwen4-35B-A3B-Strata", "cat": "model", "sub": "model", "title": "strata-engine/Qwen4-35B-A3B-Strata", "desc": "text-generation ·  · 标签：gguf / strata / qwen / qwen4 / moe", "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata", "createdAt": "2026-12-04T05:44:10.000Z", "activityAt": "2026-12-10T09:05:17.000Z", "downloads": 1325352, "likes": 858, "trending": 383, "pipeline": "text-generation", "tags": ["gguf", "strata", "qwen", "qwen4", "moe", "quantization"], "cmd": "hf download strata-engine/Qwen4-35B-A3B-Strata"}, {"id": "model:orcarouter/Qwen4-35B-A3B-abliterated-GGUF", "cat": "model", "sub": "model", "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF", "desc": "text-generation · gguf · 标签：gguf / llama.cpp / local / qwen / qwen4", "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF", "createdAt": "2026-12-04T05:56:38.000Z", "activityAt": "2026-12-09T05:04:08.000Z", "downloads": 325826, "likes": 1407, "trending": 323.4, "pipeline": "text-generation", "tags": ["gguf", "llama.cpp", "local", "qwen", "qwen4", "moe"], "cmd": "hf download orcarouter/Qwen4-35B-A3B-abliterated-GGUF"}, {"id": "model:Lightricks/LTX-2.5", "cat": "model", "sub": "model", "title": "Lightricks/LTX-2.5", "desc": "image-to-video · diffusion-single-file · 标签：diffusion-single-file / image-to-video / text-to-video / video-to-video / image-text-to-video", "url": "https://huggingface.co/Lightricks/LTX-2.5", "createdAt": "2026-07-23T07:55:24.000Z", "activityAt": "2026-11-26T10:57:37.000Z", "downloads": 3133647, "likes": 15152, "trending": 314, "pipeline": "image-to-video", "tags": ["diffusion-single-file", "image-to-video", "text-to-video", "video-to-video", "image-text-to-video", "audio-to-video"], "cmd": "hf download Lightricks/LTX-2.5"}, {"id": "model:Qwen/Qwen4-35B-A3B-FP8", "cat": "model", "sub": "model", "title": "Qwen/Qwen4-35B-A3B-FP8", "desc": "image-text-to-text · transformers · 标签：transformers / safetensors / qwen4_moe / image-text-to-text / endpoints_compatible", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8", "createdAt": "2026-12-03T02:46:44.000Z", "activityAt": "2026-12-08T06:26:25.000Z", "downloads": 156790, "likes": 929, "trending": 314, "pipeline": "image-text-to-text", "tags": ["transformers", "safetensors", "qwen4_moe", "image-text-to-text", "endpoints_compatible", "fp8"], "cmd": "hf download Qwen/Qwen4-35B-A3B-FP8"}, {"id": "model:GensPI/Vidu-S3", "cat": "model", "sub": "model", "title": "GensPI/Vidu-S3", "desc": "image-to-video · vidu-s3 · 标签：vidu-s3 / safetensors / avatar / video-editing / video-to-video", "url": "https://huggingface.co/GensPI/Vidu-S3", "createdAt": "2026-12-02T06:08:10.000Z", "activityAt": "2026-12-10T12:51:39.000Z", "downloads": 0, "likes": 554, "trending": 309, "pipeline": "image-to-video", "tags": ["vidu-s3", "safetensors", "avatar", "video-editing", "video-to-video", "audio-to-video"], "cmd": "hf download GensPI/Vidu-S3"}, {"id": "model:ideogram-ai/Ideogram-4.6-dev-Comfy", "cat": "model", "sub": "model", "title": "ideogram-ai/Ideogram-4.6-dev-Comfy", "desc": "image-to-image · diffusion-single-file · 标签：diffusion-single-file / comfyui / ideogram / image-to-image / image-editing", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy", "createdAt": "2026-12-07T17:02:52.000Z", "activityAt": "2026-12-09T18:20:53.000Z", "downloads": 28623, "likes": 476, "trending": 297, "pipeline": "image-to-image", "tags": ["diffusion-single-file", "comfyui", "ideogram", "image-to-image", "image-editing", "text-to-image"], "cmd": "hf download ideogram-ai/Ideogram-4.6-dev-Comfy"}, {"id": "model:black-forest-labs/flung-8b", "cat": "model", "sub": "model", "title": "black-forest-labs/flung-8b", "desc": "text-generation · transformers · 标签：transformers / safetensors / flung / feature-extraction / language-flow", "url": "https://huggingface.co/black-forest-labs/flung-8b", "createdAt": "2026-12-04T09:17:50.000Z", "activityAt": "2026-12-04T10:24:28.000Z", "downloads": 4336, "likes": 552, "trending": 291, "pipeline": "text-generation", "tags": ["transformers", "safetensors", "flung", "feature-extraction", "language-flow", "text-generation"], "cmd": "hf download black-forest-labs/flung-8b"}, {"id": "model:jesdga/Qwen4-35B-A3B-Basalt", "cat": "model", "sub": "model", "title": "jesdga/Qwen4-35B-A3B-Basalt", "desc": "模型 · basalt · 标签：basalt / qwen4 / moe", "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt", "createdAt": "2026-12-04T10:01:59.000Z", "activityAt": "2026-12-09T03:27:27.000Z", "downloads": 3040247, "likes": 610, "trending": 278, "pipeline": "", "tags": ["basalt", "qwen4", "moe"], "cmd": "hf download jesdga/Qwen4-35B-A3B-Basalt"}, {"id": "model:openbmb/MiniCPM5-15B-A2.5B", "cat": "model", "sub": "model", "title": "openbmb/MiniCPM5-15B-A2.5B", "desc": "text-generation · transformers · 标签：transformers / safetensors / minicpm5_moe / text-generation / minicpm", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B", "createdAt": "2026-11-18T12:49:58.000Z", "activityAt": "2026-12-03T14:02:41.000Z", "downloads": 33718, "likes": 1234, "trending": 267, "pipeline": "text-generation", "tags": ["transformers", "safetensors", "minicpm5_moe", "text-generation", "minicpm", "minicpm5"], "cmd": "hf download openbmb/MiniCPM5-15B-A2.5B"}, {"id": "model:SC117/Qwen4-35B-A3B-abliterated-UD-GGUF", "cat": "model", "sub": "model", "title": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF", "desc": "image-text-to-text · gguf · 标签：gguf / llama-cpp / abliterated / uncensored / quantization", "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF", "createdAt": "2026-12-04T14:01:48.000Z", "activityAt": "2026-12-10T16:07:25.000Z", "downloads": 3563254, "likes": 806, "trending": 266, "pipeline": "image-text-to-text", "tags": ["gguf", "llama-cpp", "abliterated", "uncensored", "quantization", "tensor-transplant"], "cmd": "hf download SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"}, {"id": "model:sliderforthewin/Looped-Qwen4-35B-A3B", "cat": "model", "sub": "model", "title": "sliderforthewin/Looped-Qwen4-35B-A3B", "desc": "模型 · safetensors · 标签：safetensors / looped-transformer / recurrent-depth / qwen4 / qwen4-moe", "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B", "createdAt": "2026-12-05T00:03:40.000Z", "activityAt": "2026-12-07T22:54:33.000Z", "downloads": 0, "likes": 500, "trending": 251, "pipeline": "", "tags": ["safetensors", "looped-transformer", "recurrent-depth", "qwen4", "qwen4-moe", "apple-silicon"], "cmd": "hf download sliderforthewin/Looped-Qwen4-35B-A3B"}, {"id": "space:rdata92/qwen-image-21-uncensored", "cat": "space", "sub": "space", "title": "Qwen Image 2.1 Uncensored", "desc": "rdata92/qwen-image-21-uncensored · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored", "createdAt": "2026-11-15T10:11:11.000Z", "activityAt": "2026-11-15T10:19:38.000Z", "likes": 509, "trending": 153.29999999999998, "tags": ["gradio", "mcp-server"], "cmd": "git clone https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored"}, {"id": "space:harness-hub/harness-leaderboard", "cat": "space", "sub": "space", "title": "Harness Leaderboard", "desc": "harness-hub/harness-leaderboard · SDK: docker · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard", "createdAt": "2026-10-15T06:00:13.000Z", "activityAt": "2026-12-10T22:51:16.000Z", "likes": 767, "trending": 119, "tags": ["docker"], "cmd": "git clone https://huggingface.co/spaces/harness-hub/harness-leaderboard"}, {"id": "space:baidu/Unlimited-SVG", "cat": "space", "sub": "space", "title": "Unlimited SVG", "desc": "baidu/Unlimited-SVG · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG", "createdAt": "2026-11-30T12:44:51.000Z", "activityAt": "2026-12-02T01:50:33.000Z", "likes": 282, "trending": 118, "tags": ["gradio"], "cmd": "git clone https://huggingface.co/spaces/baidu/Unlimited-SVG"}, {"id": "space:kandinskylab/Kandinsky-ImageSR-2.0-Demo", "cat": "space", "sub": "space", "title": "Kandinsky ImageSR 2.0", "desc": "kandinskylab/Kandinsky-ImageSR-2.0-Demo · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo", "createdAt": "2026-11-25T12:32:06.000Z", "activityAt": "2026-12-04T18:26:36.000Z", "likes": 420, "trending": 103, "tags": ["gradio", "ml-intern"], "cmd": "git clone https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo"}, {"id": "space:hf-Asdqqq/wan2-2-i2v-v3", "cat": "space", "sub": "space", "title": "Wan2.2 14B Fast Preview [NEW]", "desc": "hf-Asdqqq/wan2-2-i2v-v3 · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3", "createdAt": "2026-08-04T01:34:49.000Z", "activityAt": "2026-08-02T16:40:54.000Z", "likes": 178, "trending": 98, "tags": ["gradio", "mcp-server"], "cmd": "git clone https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3"}, {"id": "space:CohereLabs/cohere-transcribe-2.0", "cat": "space", "sub": "space", "title": "Cohere Transcribe 2.0", "desc": "CohereLabs/cohere-transcribe-2.0 · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0", "createdAt": "2026-12-03T15:54:58.000Z", "activityAt": "2026-12-07T13:41:51.000Z", "likes": 123, "trending": 82, "tags": ["gradio"], "cmd": "git clone https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0"}, {"id": "space:rdata92/LTX-2.3-10Eros", "cat": "space", "sub": "space", "title": "LTX 2.3 10Eros Image-to-Video", "desc": "rdata92/LTX-2.3-10Eros · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros", "createdAt": "2026-10-15T12:54:41.000Z", "activityAt": "2026-10-15T13:35:09.000Z", "likes": 501, "trending": 81, "tags": ["gradio"], "cmd": "git clone https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros"}, {"id": "space:hugging-apps/bfs-best-face-swap", "cat": "space", "sub": "space", "title": "BFS Best Face Swap", "desc": "hugging-apps/bfs-best-face-swap · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap", "createdAt": "2026-09-27T18:26:19.000Z", "activityAt": "2026-09-28T16:41:00.000Z", "likes": 1260, "trending": 80, "tags": ["gradio", "mcp-server"], "cmd": "git clone https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap"}, {"id": "space:MiniMaxAI/minimax-h3-image", "cat": "space", "sub": "space", "title": "MiniMax-H3-Image", "desc": "MiniMaxAI/minimax-h3-image · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image", "createdAt": "2026-11-09T13:26:35.000Z", "activityAt": "2026-11-10T08:42:18.000Z", "likes": 603, "trending": 80, "tags": ["gradio"], "cmd": "git clone https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image"}, {"id": "space:amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer", "cat": "space", "sub": "space", "title": "Qwen 2.1 Turbo | Outfit Swap | Fast MOSS | Relight | Camera | Face Swap", "desc": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer", "createdAt": "2026-09-25T09:54:39.000Z", "activityAt": "2026-12-09T06:26:49.000Z", "likes": 312, "trending": 54, "tags": ["gradio", "image-to-image", "image-editing", "outpainting", "uncrop", "detail-enhancer"], "cmd": "git clone https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer"}, {"id": "space:google/cellgemma", "cat": "space", "sub": "space", "title": "CellGemma Perturbation Studio", "desc": "google/cellgemma · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/google/cellgemma", "createdAt": "2026-10-30T08:09:58.000Z", "activityAt": "2026-12-01T14:58:56.000Z", "likes": 216, "trending": 47, "tags": ["gradio"], "cmd": "git clone https://huggingface.co/spaces/google/cellgemma"}, {"id": "space:alesha-pro/moe-blogpost-ru", "cat": "space", "sub": "space", "title": "Полное руководство по обучению MoE (RU)", "desc": "alesha-pro/moe-blogpost-ru · SDK: static · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru", "createdAt": "2026-12-07T19:06:22.000Z", "activityAt": "2026-12-07T19:52:02.000Z", "likes": 93, "trending": 47, "tags": ["static"], "cmd": "git clone https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru"}, {"id": "space:webml-community/Qwen4-WebGPU", "cat": "space", "sub": "space", "title": "Qwen4 WebGPU", "desc": "webml-community/Qwen4-WebGPU · SDK: static · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU", "createdAt": "2026-12-04T04:51:38.000Z", "activityAt": "2026-12-04T05:01:33.000Z", "likes": 104, "trending": 46, "tags": ["static"], "cmd": "git clone https://huggingface.co/spaces/webml-community/Qwen4-WebGPU"}, {"id": "space:zerogpu-aoti/wan2-2-fp8da-aoti-faster", "cat": "space", "sub": "space", "title": "Wan2.2 14B Fast", "desc": "zerogpu-aoti/wan2-2-fp8da-aoti-faster · SDK: gradio · 可在线试玩的 AI 应用", "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster", "createdAt": "2025-07-30T19:03:28.000Z", "activityAt": "2026-08-25T20:31:17.000Z", "likes": 3956, "trending": 45, "tags": ["gradio", "mcp-server"], "cmd": "git clone https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster"}, {"id": "paper:2612.16694", "cat": "space", "sub": "paper", "title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing", "desc": "Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or", "url": "https://huggingface.co/papers/2612.16694", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 4, "authors": 6, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.16694"}, {"id": "paper:2612.16400", "cat": "space", "sub": "paper", "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents", "desc": "LLM agents can act more reliably and efficiently by reusing procedural knowledge from past experience or expert demonstrations. This knowledge is distilled into skills and retrieved at inference time to guide task execution. However, directly adding retrieved skills to the context, as in conventional RAG, can lead agen", "url": "https://huggingface.co/papers/2612.16400", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 3, "authors": 6, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.16400"}, {"id": "paper:2612.07307", "cat": "space", "sub": "paper", "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews", "desc": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate", "url": "https://huggingface.co/papers/2612.07307", "createdAt": "2026-12-08T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 1, "authors": 6, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.07307"}, {"id": "paper:2609.38492", "cat": "space", "sub": "paper", "title": "Machine-Checked Computational Group Theory in Lean 4: Operational Schreier-Sims Stabilizer Chains, BSGS Sifting, and Backtrack Ordered Partitions", "desc": "We present gap-lean4-port (Phase 1-2, codebase release v0.2.0), a machine-checked formalization of operational discrete algebra and permutation group algorithms in Lean 4 (v4.28.0) and Mathlib (v4.28.0). While modern proof assistants contain rich abstract algebraic hierarchies, executable algorithms used in computer al", "url": "https://huggingface.co/papers/2609.38492", "createdAt": "2026-12-09T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 1, "authors": 4, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2609.38492"}, {"id": "paper:2612.17132", "cat": "space", "sub": "paper", "title": "Real-Time VLAs with World Model Foresight", "desc": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose W", "url": "https://huggingface.co/papers/2612.17132", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 12, "authors": 10, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.17132"}, {"id": "paper:2612.16118", "cat": "space", "sub": "paper", "title": "Towards Trustworthy Change Captioning: A Semantic-Guided Framework for Hallucination Suppression in Remote Sensing Images", "desc": "Remote sensing image change captioning (RSICC) aims to describe bi-temporal changes with natural language, but its reliability is often compromised by object hallucination and insufficient direction-aware modeling. Existing methods may generate visually plausible but non-existent entities due to ambiguous overhead imag", "url": "https://huggingface.co/papers/2612.16118", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 0, "authors": 9, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.16118"}, {"id": "paper:2612.15277", "cat": "space", "sub": "paper", "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining", "desc": "Robotic manipulation requires both task-level reasoning and precise, efficient action execution. Vision-language models (VLMs) provide strong task understanding and long-horizon reasoning, but using them for direct robot control is costly and imprecise. World-action models (WAMs) and vision-language-action models (VLAs", "url": "https://huggingface.co/papers/2612.15277", "createdAt": "2026-12-09T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 5, "authors": 11, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.15277"}, {"id": "paper:2611.40844", "cat": "space", "sub": "paper", "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces", "desc": "Personal intelligence agents aim to support users across daily-life tasks by learning their preferences, routines, needs, and emotional states from long-term interaction. They are expected to anticipate user needs, surface help proactively, and infer preferences a user has never explicitly articulated. Existing benchma", "url": "https://huggingface.co/papers/2611.40844", "createdAt": "2026-11-30T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 0, "authors": 67, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2611.40844"}, {"id": "paper:2612.16851", "cat": "space", "sub": "paper", "title": "Planopolis: From a Single Layout to a Realistic 3D Urban World", "desc": "Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry.", "url": "https://huggingface.co/papers/2612.16851", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 27, "authors": 9, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.16851"}, {"id": "paper:2612.17336", "cat": "space", "sub": "paper", "title": "Agentic Video Motion Editing with Point Tracks", "desc": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation mode", "url": "https://huggingface.co/papers/2612.17336", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 16, "authors": 8, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.17336"}, {"id": "paper:2612.13730", "cat": "space", "sub": "paper", "title": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning", "desc": "Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that ", "url": "https://huggingface.co/papers/2612.13730", "createdAt": "2026-08-11T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 14, "authors": 26, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.13730"}, {"id": "paper:2612.15230", "cat": "space", "sub": "paper", "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement", "desc": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy", "url": "https://huggingface.co/papers/2612.15230", "createdAt": "2026-12-09T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 23, "authors": 6, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.15230"}, {"id": "paper:2612.17246", "cat": "space", "sub": "paper", "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models", "desc": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image. To study this gap, we define latent knowledge as learned information and regulari", "url": "https://huggingface.co/papers/2612.17246", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 76, "authors": 14, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.17246"}, {"id": "paper:2612.17162", "cat": "space", "sub": "paper", "title": "DONK: Multiplayer World Models with Generative World State", "desc": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a mu", "url": "https://huggingface.co/papers/2612.17162", "createdAt": "2026-12-10T00:00:00.000Z", "activityAt": "2026-12-11T00:00:00.000Z", "likes": 5, "authors": 5, "tags": ["daily-paper"], "cmd": "https://arxiv.org/abs/2612.17162"}, {"id": "news:50762585", "cat": "news", "sub": "news", "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?", "desc": "Hacker News 社区讨论 · 作者 cbeuw · 来源 an.dywa.ng", "url": "https://an.dywa.ng/ecc.html", "hnUrl": "https://news.ycombinator.com/item?id=50762585", "createdAt": "2026-12-04T16:00:11Z", "activityAt": "2026-12-04T16:00:11Z", "points": 1009, "comments": 680, "domain": "an.dywa.ng", "tags": [], "cmd": "https://an.dywa.ng/ecc.html"}, {"id": "news:50822944", "cat": "news", "sub": "news", "title": "Why are we taking AI executives seriously?", "desc": "Hacker News 社区讨论 · 作者 blackcatsec · 来源 news.ycombinator.com", "url": "https://news.ycombinator.com/item?id=50822944", "hnUrl": "https://news.ycombinator.com/item?id=50822944", "createdAt": "2026-12-09T14:23:33Z", "activityAt": "2026-12-09T14:23:33Z", "points": 843, "comments": 784, "domain": "news.ycombinator.com", "tags": [], "cmd": "https://news.ycombinator.com/item?id=50822944"}, {"id": "news:50828982", "cat": "news", "sub": "news", "title": "After Oakland installed classroom air purifiers, kids missed less school", "desc": "Hacker News 社区讨论 · 作者 ceejayoz · 来源 oaklandside.org", "url": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/", "hnUrl": "https://news.ycombinator.com/item?id=50828982", "createdAt": "2026-12-09T21:16:45Z", "activityAt": "2026-12-09T21:16:45Z", "points": 734, "comments": 364, "domain": "oaklandside.org", "tags": [], "cmd": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/"}, {"id": "news:50810899", "cat": "news", "sub": "news", "title": "State of AI, 2026", "desc": "Hacker News 社区讨论 · 作者 vinhnx · 来源 openrouter.ai", "url": "https://openrouter.ai/state-of-ai/2026", "hnUrl": "https://news.ycombinator.com/item?id=50810899", "createdAt": "2026-12-08T17:00:16Z", "activityAt": "2026-12-08T17:00:16Z", "points": 630, "comments": 201, "domain": "openrouter.ai", "tags": [], "cmd": "https://openrouter.ai/state-of-ai/2026"}, {"id": "news:50760520", "cat": "news", "sub": "news", "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)", "desc": "Hacker News 社区讨论 · 作者 sheep1165 · 来源 reddit.com", "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/", "hnUrl": "https://news.ycombinator.com/item?id=50760520", "createdAt": "2026-12-04T13:35:38Z", "activityAt": "2026-12-04T13:35:38Z", "points": 627, "comments": 358, "domain": "reddit.com", "tags": [], "cmd": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/"}, {"id": "news:50847856", "cat": "news", "sub": "news", "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?", "desc": "Hacker News 社区讨论 · 作者 toss1 · 来源 twitter.com", "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241", "hnUrl": "https://news.ycombinator.com/item?id=50847856", "createdAt": "2026-12-11T02:39:54Z", "activityAt": "2026-12-11T02:39:54Z", "points": 594, "comments": 298, "domain": "twitter.com", "tags": [], "cmd": "https://twitter.com/franzbruckhoff/status/2130839147124519241"}, {"id": "news:50812260", "cat": "news", "sub": "news", "title": "I am curious about the anti-AI motivations", "desc": "Hacker News 社区讨论 · 作者 tosh · 来源 twitter.com", "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907", "hnUrl": "https://news.ycombinator.com/item?id=50812260", "createdAt": "2026-12-08T18:25:27Z", "activityAt": "2026-12-08T18:25:27Z", "points": 522, "comments": 1354, "domain": "twitter.com", "tags": [], "cmd": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907"}, {"id": "news:50796504", "cat": "news", "sub": "news", "title": "Ask HN: Is AI \"Skill\" Irrelevant?", "desc": "Hacker News 社区讨论 · 作者 nonethewiser · 来源 news.ycombinator.com", "url": "https://news.ycombinator.com/item?id=50796504", "hnUrl": "https://news.ycombinator.com/item?id=50796504", "createdAt": "2026-12-07T15:39:06Z", "activityAt": "2026-12-07T15:39:06Z", "points": 505, "comments": 448, "domain": "news.ycombinator.com", "tags": [], "cmd": "https://news.ycombinator.com/item?id=50796504"}, {"id": "news:50787397", "cat": "news", "sub": "news", "title": "NSA weighing restrictions on AI-powered cryptography work", "desc": "Hacker News 社区讨论 · 作者 m-hodges · 来源 reuters.com", "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/", "hnUrl": "https://news.ycombinator.com/item?id=50787397", "createdAt": "2026-12-06T20:29:13Z", "activityAt": "2026-12-06T20:29:13Z", "points": 480, "comments": 506, "domain": "reuters.com", "tags": [], "cmd": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"}, {"id": "news:50833479", "cat": "news", "sub": "news", "title": "A bill to provide for federal oversight of frontier AI [pdf]", "desc": "Hacker News 社区讨论 · 作者 freakynit · 来源 sarajacobs.house.gov", "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf", "hnUrl": "https://news.ycombinator.com/item?id=50833479", "createdAt": "2026-12-10T04:24:35Z", "activityAt": "2026-12-10T04:24:35Z", "points": 438, "comments": 341, "domain": "sarajacobs.house.gov", "tags": [], "cmd": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf"}, {"id": "news:50848787", "cat": "news", "sub": "news", "title": "Is your son an open source AI hacker?", "desc": "Hacker News 社区讨论 · 作者 lxe · 来源 trustmebrocertificateauthority.com", "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html", "hnUrl": "https://news.ycombinator.com/item?id=50848787", "createdAt": "2026-12-11T05:00:21Z", "activityAt": "2026-12-11T05:00:21Z", "points": 434, "comments": 92, "domain": "trustmebrocertificateauthority.com", "tags": [], "cmd": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html"}, {"id": "news:50769052", "cat": "news", "sub": "news", "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world", "desc": "Hacker News 社区讨论 · 作者 lukaspetersson · 来源 andonlabs.com", "url": "https://andonlabs.com/evals/mmm-bench", "hnUrl": "https://news.ycombinator.com/item?id=50769052", "createdAt": "2026-12-05T01:02:50Z", "activityAt": "2026-12-05T01:02:50Z", "points": 289, "comments": 192, "domain": "andonlabs.com", "tags": [], "cmd": "https://andonlabs.com/evals/mmm-bench"}, {"id": "news:50792109", "cat": "news", "sub": "news", "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm", "desc": "Hacker News 社区讨论 · 作者 fbrusch · 来源 vitalik.eth.limo", "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html", "hnUrl": "https://news.ycombinator.com/item?id=50792109", "createdAt": "2026-12-07T07:08:03Z", "activityAt": "2026-12-07T07:08:03Z", "points": 266, "comments": 106, "domain": "vitalik.eth.limo", "tags": [], "cmd": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"}, {"id": "news:50828791", "cat": "news", "sub": "news", "title": "How much water and electricity does AI use?", "desc": "Hacker News 社区讨论 · 作者 tedsanders · 来源 openai.com", "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/", "hnUrl": "https://news.ycombinator.com/item?id=50828791", "createdAt": "2026-12-09T21:02:22Z", "activityAt": "2026-12-09T21:02:22Z", "points": 259, "comments": 279, "domain": "openai.com", "tags": [], "cmd": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"}, {"id": "news:50777949", "cat": "news", "sub": "news", "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors", "desc": "Hacker News 社区讨论 · 作者 gnabgib · 来源 latinamericanpost.com", "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/", "hnUrl": "https://news.ycombinator.com/item?id=50777949", "createdAt": "2026-12-05T21:20:56Z", "activityAt": "2026-12-05T21:20:56Z", "points": 206, "comments": 97, "domain": "latinamericanpost.com", "tags": [], "cmd": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/"}, {"id": "news:50842509", "cat": "news", "sub": "news", "title": "Two House bills target open-weight AI with KYC checks and weight-release bans", "desc": "Hacker News 社区讨论 · 作者 bigwheels · 来源 twitter.com", "url": "https://twitter.com/superalesha/status/2130956967006908910", "hnUrl": "https://news.ycombinator.com/item?id=50842509", "createdAt": "2026-12-10T18:59:11Z", "activityAt": "2026-12-10T18:59:11Z", "points": 201, "comments": 186, "domain": "twitter.com", "tags": [], "cmd": "https://twitter.com/superalesha/status/2130956967006908910"}, {"id": "news:50773867", "cat": "news", "sub": "news", "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment", "desc": "Hacker News 社区讨论 · 作者 rbanffy · 来源 journals.sagepub.com", "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442", "hnUrl": "https://news.ycombinator.com/item?id=50773867", "createdAt": "2026-12-05T14:23:49Z", "activityAt": "2026-12-05T14:23:49Z", "points": 155, "comments": 72, "domain": "journals.sagepub.com", "tags": [], "cmd": "https://journals.sagepub.com/doi/10.1177/10949968261487442"}, {"id": "news:50840177", "cat": "news", "sub": "news", "title": "Does YC still accept non-AI startups since most of the hype is all about AI?", "desc": "Hacker News 社区讨论 · 作者 ilyaster · 来源 news.ycombinator.com", "url": "https://news.ycombinator.com/item?id=50840177", "hnUrl": "https://news.ycombinator.com/item?id=50840177", "createdAt": "2026-12-10T16:14:23Z", "activityAt": "2026-12-10T16:14:23Z", "points": 139, "comments": 137, "domain": "news.ycombinator.com", "tags": [], "cmd": "https://news.ycombinator.com/item?id=50840177"}]};
+
+function lsGet(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var favs=new Set(lsGet(FAV_KEY,[]));
+var reads=new Set(lsGet(READ_KEY,[]));
+
+/* ================= utils ================= */
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(n){if(n==null||isNaN(n))return"—";n=+n;
+  if(n>=1e8)return(n/1e8).toFixed(1).replace(/\.0$/,"")+"亿";
+  if(n>=1e4)return(n/1e4).toFixed(1).replace(/\.0$/,"")+"万";
+  if(n>=1e3)return(n/1e3).toFixed(1).replace(/\.0$/,"")+"k";
+  return String(Math.round(n));}
+function fmtFull(n){return n==null?"—":Number(n).toLocaleString("zh-CN");}
+function daysAgo(d){var t=new Date(d).getTime();return isNaN(t)?999:Math.max(0,(Date.now()-t)/864e5);}
+function ago(d){var t=new Date(d).getTime();if(isNaN(t))return"时间未知";var m=(Date.now()-t)/6e4;
+  if(m<60)return Math.max(1,Math.round(m))+" 分钟前";
+  if(m<1440)return Math.round(m/60)+" 小时前";
+  if(m<43200)return Math.round(m/1440)+" 天前";
+  return Math.round(m/43200)+" 个月前";}
+function dateStr(d){var x=new Date(d);if(isNaN(x.getTime()))return"—";return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+function isoDaysAgo(n){return dateStr(Date.now()-n*864e5);}
+function logScore(v,max){if(!v||v<=0)return 0;return Math.min(max,Math.log10(v+1)/Math.log10(1e6)*max);}
+function recencyScore(d,max,halfLifeDays){var age=daysAgo(d);return max*Math.pow(0.5,age/halfLifeDays);}
+
+/* ================= heat scoring (explainable) ================= */
+function scoreItem(it){
+  var parts=[];
+  function add(label,raw,pts,max){parts.push({label:label,raw:raw,pts:Math.round(pts*10)/10,max:max});}
+  if(it.cat==="gh"||it.cat==="skill"){
+    var ageD=Math.max(1,daysAgo(it.createdAt));
+    var vel=it.stars/ageD;
+    add("星标规模",fmtFull(it.stars)+" ★",logScore(it.stars,34),34);
+    add("星标增速代理（星标÷年龄）",fmt(Math.round(vel))+" ★/天",Math.min(30,Math.log10(vel+1)/Math.log10(3000)*30),30);
+    add("复刻（Fork）参与度",fmtFull(it.forks)+" forks",logScore(it.forks,12),12);
+    add("近期活跃（最近推送）",ago(it.activityAt),recencyScore(it.activityAt,14,5),14);
+    add("新生加成（创建 ≤30 天）",Math.round(ageD)+" 天前创建",ageD<=30?10*(1-ageD/30):0,10);
+  }else if(it.cat==="model"){
+    add("下载量（近 30 天）",fmtFull(it.downloads),logScore(it.downloads,34),34);
+    add("社区点赞",fmtFull(it.likes)+" ♥",logScore(it.likes,22),22);
+    add("HF 趋势分",fmt(Math.round(it.trending||0)),Math.min(30,Math.log10((it.trending||0)+1)/Math.log10(5000)*30),30);
+    add("近期更新",ago(it.activityAt),recencyScore(it.activityAt,14,10),14);
+  }else if(it.sub==="space"){
+    add("社区点赞",fmtFull(it.likes)+" ♥",logScore(it.likes,36),36);
+    add("HF 趋势分 trendingScore",fmt(Math.round(it.trending||0)),Math.min(40,Math.log10((it.trending||0)+1)/Math.log10(600)*40),40);
+    add("近期更新",ago(it.activityAt),recencyScore(it.activityAt,24,10),24);
+  }else if(it.sub==="paper"){
+    add("社区点赞",fmtFull(it.likes)+" ♥",logScore(it.likes,44),44);
+    add("发表新鲜度",ago(it.activityAt),recencyScore(it.activityAt,36,3),36);
+    add("作者规模",fmtFull(it.authors)+" 位作者",Math.min(20,(it.authors||0)*2),20);
+  }else if(it.cat==="news"){
+    add("HN 热度分",fmtFull(it.points)+" 分",Math.min(44,Math.log10((it.points||0)+1)/Math.log10(1500)*44),44);
+    add("讨论量（评论）",fmtFull(it.comments)+" 条评论",Math.min(30,Math.log10((it.comments||0)+1)/Math.log10(1200)*30),30);
+    add("发布新鲜度",ago(it.activityAt),recencyScore(it.activityAt,26,2.5),26);
+  }
+  it.scoreParts=parts;
+  it.heat=Math.round(parts.reduce(function(a,p){return a+p.pts;},0));
+  it.scale=it.stars||it.downloads||it.likes||it.points||0;
+  return enrich(it);
+}
+function whyText(it){
+  var bits=[];
+  if(it.cat==="gh"||it.cat==="skill"){
+    var ageD=Math.max(1,Math.round(daysAgo(it.createdAt)));
+    if(ageD<=30)bits.push("创建仅 <b>"+ageD+" 天</b>，已积累 <b>"+fmtFull(it.stars)+" ★</b>（约 "+fmt(Math.round(it.stars/ageD))+" ★/天）");
+    else bits.push("老牌项目仍在活跃：<b>"+fmtFull(it.stars)+" ★</b>，最近推送于 <b>"+ago(it.activityAt)+"</b>");
+    if(it.forks>100)bits.push("<b>"+fmtFull(it.forks)+"</b> 次复刻（Fork）说明有人在真正拿它改东西");
+    if(it.language)bits.push("主要语言 <b>"+esc(it.language)+"</b>");
+  }else if(it.cat==="model"){
+    bits.push("近 30 天下载 <b>"+fmtFull(it.downloads)+"</b> 次，社区点赞 <b>"+fmtFull(it.likes)+"</b>");
+    if(it.trending>100)bits.push("HF 趋势分 <b>"+fmt(Math.round(it.trending))+"</b>，正处在上升通道");
+    if(it.pipeline)bits.push("任务类型 <b>"+esc(it.pipeline)+"</b>");
+  }else if(it.sub==="space"){
+    bits.push("可直接在浏览器里试玩的在线 Demo，点赞 <b>"+fmtFull(it.likes)+"</b>，趋势分 <b>"+fmt(Math.round(it.trending||0))+"</b>");
+  }else if(it.sub==="paper"){
+    bits.push("入选 Hugging Face 每日论文，<b>"+fmtFull(it.authors)+"</b> 位作者，发表于 <b>"+ago(it.activityAt)+"</b>");
+  }else if(it.cat==="news"){
+    bits.push("在 Hacker News 拿到 <b>"+fmtFull(it.points)+" 分</b> 与 <b>"+fmtFull(it.comments)+"</b> 条评论，讨论热度本身就是信号");
+    if(it.domain)bits.push("来源 <b>"+esc(it.domain)+"</b>");
+  }
+  return bits.join("；")+"。";
+}
+
+
+/* ================= editorial layer =================
+   EDITORIAL: hand-written Chinese interpretation for every seed item
+   [定位, 优势(|分隔), 适合谁, 怎么上手, 注意事项]. Live items with the
+   same id keep it; brand-new live items get a rule-based Chinese summary. */
+var EDITORIAL={"gh:51bodila/all-uncensored-ai": ["一条命令在自己设备上装无审查本地 AI", "自动检测设备、挑排名靠前的模型、装进 Ollama 并调优|免费、离线、数据不出本机", "想零门槛本地跑模型的新手", "按 README 执行那一条安装命令", "创建仅 1 天星标已近 3000，增速异常高；无审查模型输出风险自担"], "gh:EL4CTEO/rust-blender-mcp": ["Rust 写的 Blender MCP，号称快 20 倍", "用 Rust 重写 Blender 的 MCP 工具调用层|宣称工具调用速度 20 倍于原实现", "用 AI 操控 Blender、嫌响应慢的人", "按 README 替换现有 Blender MCP 配置", "20 倍为作者宣称，简介未附基准方法"], "gh:HKUDS/Game-Anything": ["用玩游戏的方式学任何东西的 AI 项目", "把学习内容做成浏览器游戏（topics 含 edtech 与 game-based-learning）|出自港大 HKUDS 团队，5 天冲到 6000 星", "教育产品与游戏化学习方向的人", "打开仓库看在线演示与玩法说明", "简介只有一句口号，具体玩法与学科覆盖需看 README"], "gh:Lumidarin/agy-capsule": ["在 Antigravity 里看上下文与额度用量", "上下文占用、模型配额、token 明细与生成指标一目了然|直接嵌在编辑器输入区", "Antigravity 重度用户", "按 README 安装插件", "依赖 Antigravity 平台，平台变更可能影响可用性"], "gh:NVlabs/nanolize": ["把任意仓库瘦身成一半代码的工具", "宣称代码量减半且保留选定行为|出自 NVIDIA NVlabs，面向 coding agent 工作流", "维护臃肿仓库、想给 AI 减上下文负担的团队", "挑一个小仓库试跑并对比行为测试", "减半代码是否保真需用自有测试验证，简介未给评测"], "gh:alesha-pro/llm.asm": ["不用操作系统，纯汇编在显卡上跑大模型", "绕开 Linux 与 CUDA，UEFI 裸机 Ring-0 直接运行|单张 RTX 3090 宣称 150 tok/s、64K 上下文、22GB 显存|纯 x86-64 NASM 与 SM86 SASS 手写，含热重载", "系统底层与推理优化极客", "先看 README 的硬件与启动要求，只在备用机上试", "速度为作者宣称、未经独立验证；裸机运行有数据与刷机风险"], "gh:aporiafox/AI-Xue": ["免费高中 AI 与大模型数学教材《AI学》", "中英双语：中文版 1–2 卷 178 页，英文版 71 页|Typst 排版加交互实验，文本 CC BY-NC-SA 授权", "高中生、教师与自学 AI 数学的人", "直接下载中文卷 PDF 或在线阅读", "非商业授权，商用需另行确认"], "gh:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning": ["用类脑器官电信号指导 LLM 智能体学习", "离线类脑器官神经记录作为策略输入|在 Godot 生存游戏里做配对评估", "脑机接口与强化学习研究者", "先读仓库的实验设计与数据说明", "偏研究原型，离可用产品很远；结论需看论文级证据"], "gh:erkamyaman/sleepytoken": ["你睡觉时替你把剩余 AI 额度花掉", "把笔记里的想法自动推进成项目|Rust 写的 CLI，支持 Claude Code 与 Codex", "有订阅额度用不完、想法很多的人", "clone 后把笔记目录指给它，先小范围试", "自动跑任务会真实消耗额度与改文件，先设好边界"], "gh:jackson-cmd/risk-aware-trading-agents": ["防偷看未来的美股 AI 交易智能体擂台", "回测用冻结的历史时点数据，每次运行做 look-ahead 检查|公开排行榜 rta-bench-1|支持 10 家券商的模拟/实盘", "量化与 AI 交易研究者", "先看排行榜与回测口径，再决定是否接模拟盘", "涉及真实资金，简介不构成投资建议；实盘风险自担"], "gh:l0K1ngg/how-to-train-your-gpt-zh": ["从零手写 GPT 的中文教程，每行有注释", "覆盖分词、注意力、训练、推理到 LoRA/QLoRA/DPO|Notebook 形式，跟着跑就能学", "想真正搞懂大模型原理的中文学习者", "从第一个 Notebook 开始逐节运行", "需要基础 Python 与一点算力，简介未说明硬件要求"], "gh:liebridunin1973/meshmuse": ["在 Blender 里聊天建模的 AI 助手", "对话生成物体、材质与灯光，直接进你的场景|同时是 MCP 桥，外部 AI 客户端也能连进来操作", "Blender 用户与 3D 创作者", "按 README 安装 Blender 插件并接本地或云端模型", "新建一周，插件稳定性与 Blender 版本兼容需实测"], "gh:logitcai/tinybrain": ["从零开源的中文小模型全套工程", "600 亿 token 开放数据集与分词器一并开源|mHC + Engram + MoE 架构，预训练到 RL 全流程 PyTorch", "想学模型训练全链路、做中文小模型的人", "先看数据与训练脚本的规模说明再决定复现范围", "全流程复现成本不低，先确认算力预算"], "gh:mankidev/antialgorithm": ["专治 AI 创意太平均的反套路技能", "在起名、点子、Logo、海报、UI 上避开模型的第一顺位平庸答案|支持 Claude Code 与 Codex", "做品牌、设计与创意工作的人", "装进编程/写作助手后在创意任务里触发", "效果主观，建议与不用技能的版本并排对比"], "gh:opensetlabs/openset-llm": ["没显卡也能跑的本地大模型推理引擎", "纯 CPU 推理，8GB 内存即可|提供 OpenAI 兼容接口，现有代码几乎不用改|支持 GGUF 与 AVX512", "只有普通电脑、想本地跑模型的人", "clone 后按 README 下载 GGUF 模型启动服务", "CPU 推理速度取决于机型，简介未给出基准数字"], "gh:pierridotite/mobile-agent-testers": ["让 20 个 AI 智能体替你测手机 App", "20 台 iOS/Android 设备并行，像真人一样操作 App|自动报告流程断裂、翻译、布局与无障碍问题|跑在 GitHub Actions 上，可接入 CI", "移动端开发与 QA 团队", "clone 后按 README 接入自己的 App 先跑一轮", "依赖 Claude Code 与真机/模拟器资源，成本与稳定性需实测"], "gh:sous-labs/songe": ["用闲置算力训练你自己的本地模型", "本地微调引擎，含蒸馏与 LoRA（topics）|闲时算力再利用，不必租云 GPU", "想微调小模型又不想上云的人", "clone 后看 README 的数据与训练流程", "简介未说明支持的模型规模与硬件门槛，需看 README"], "gh:sybil-solutions/inference-optimisation-skill": ["帮你把本地模型推理速度榨干的技能包", "系统化爬坡优化 decode、投机解码、prefill、KV 与 TTFT|适配任意硬件与量化方案", "自己部署模型、嫌速度慢的工程师", "装进 Claude Code 后让它对你的部署做一轮优化", "优化效果强依赖硬件与模型，需自己留基准对比"], "gh:wzc520pyfm/open-intelligent-ui": ["不用组件库、让模型自己生成页面", "模型依据 UI SDK 与 DESIGN.md 直接构建界面|生成式 UI 路线，无预置组件目录", "探索生成式 UI 的前端与产品人", "clone 后跑示例页面看生成效果", "近两周未推送，活跃度需观察；生成质量需实测"], "gh:ysunyang4/Nexus": ["带检查点与回滚的本地智能体运行时", "任务、记忆、检查点都存在自己机器上|同时支持网页 AI、本地模型与 MCP 客户端", "跑长任务智能体、怕中断丢进度的人", "clone 后按 README 起本地运行时", "新建一个月，生态与稳定性仍在早期"], "model:Amazon-FMR/Ergo": ["亚马逊出品的 MoE 对话模型", "大厂研究团队 FMR 的开源权重|下载近 4 万、点赞近 3000", "关注大厂开源动向与 MoE 架构的人", "看模型卡确认规模与许可证后试跑", "简介信息少，能力边界需看模型卡"], "model:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF": ["去掉审查的 Qwen4 量化版", "abliteration 处理后限制更少|GGUF 格式可直接本地运行，下载已超 600 万", "需要无限制本地模型的研究者", "确认用途合规后再下载对应量化档", "无审查输出风险与合规责任在使用者"], "model:CohereLabs/cohere-transcribe-2.0": ["Cohere 开源语音转文字模型", "登上 HF ASR 排行榜（标签所示）|transformers 生态，配套在线 Space 可试", "做会议转录、字幕与语音产品的人", "先在 Space 上传一段音频试准确率", "中文与方言表现简介未说明，需实测"], "model:GensPI/Vidu-S3": ["Vidu S3 视频生成模型权重", "面向数字人与视频编辑，含音视频生成标签|创建一周点赞 554", "做数字人视频与视频编辑的人", "先看模型卡的推理代码与许可证", "下载量为 0，生态与可用性未经验证"], "model:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": ["混合精度量化的 Qwen4，体积与精度折中", "GSQ-RCO 混合精度方案，非一刀切压缩|出自量化研究团队 ISTA-DASLab", "在意量化精度损失的本地部署者", "对比同体积档位与普通 GGUF 的实测", "新方案生态支持需确认推理框架版本"], "model:Lightricks/LTX-2.5": ["Lightricks 的图生视频大模型", "图生视频、文生视频、视频转视频全覆盖|点赞 1.5 万，是本期模型点赞王", "做 AI 视频生成与编辑的人", "先看模型卡的显存要求与示例", "权重体积与推理成本高，本地慎入"], "model:Nanbeige/Nanbeige4.3-3B": ["30 亿参数的国产小模型，面向智能体", "小体积、标签含 agent，主打端侧与低成本|创建仅 3 天点赞已 670", "想在低配设备跑智能体的人", "下载后用 transformers 快速验证对话质量", "新建模型，评测与生态都还很少"], "model:Qwen/Qwen4-35B-A3B": ["通义 Qwen4 旗舰开源多模态模型", "350 亿参数 MoE、激活 30 亿，图文输入输出|官方原版权重，趋势分本期最高档|生态衍生版本已成片出现", "要本地或私有化部署强模型的人", "先看模型卡的硬件要求与许可证", "完整权重体积大，本地部署先算显存"], "model:Qwen/Qwen4-35B-A3B-FP8": ["Qwen4 官方 FP8 版，服务端部署向", "FP8 精度压缩，适合高吞吐推理服务|官方出品，兼容 endpoints 部署", "在服务器上规模化部署 Qwen4 的团队", "确认推理框架对 FP8 与 qwen4_moe 的支持", "需要支持 FP8 的硬件才能吃到收益"], "model:SC117/Qwen4-35B-A3B-abliterated-UD-GGUF": ["去审查 Qwen4 的 UD 量化版", "下载 356 万，是去审查版本里最热的|llama.cpp 生态直接可用", "本地无审查模型使用者", "按显存挑量化档位下载", "无审查风险自担"], "model:baidu/Unlimited-SVG": ["百度开源的 SVG 生成多模态模型", "面向矢量图生成，基于 DeepSeek-VL2 架构|点赞 3000 多，国内大厂少见的该方向开源", "做图标、插画与设计工具的人", "先去配套 Space 在线试生成效果", "简介未说明生成质量基准，需实测"], "model:black-forest-labs/flung-8b": ["Black Forest Labs 的 80 亿语言模型", "图像大厂 BFL 少见的文本模型开源|含 language-flow 等新标签，值得看模型卡", "关注 BFL 与新架构的研究者", "先读模型卡了解架构与用途", "简介未说明定位与评测，别凭名气下单"], "model:ideogram-ai/Ideogram-4.6-dev": ["Ideogram 新一代图像生成/编辑模型", "文生图与图像编辑一体，diffusers 生态|以文字渲染见长的 Ideogram 家族新版", "做海报、带字图片的设计与产品人", "看模型卡的推理示例与许可证", "dev 版定位，商用条款需查模型卡"], "model:ideogram-ai/Ideogram-4.6-dev-Comfy": ["Ideogram 4.6 的 ComfyUI 适配版", "单文件权重，开箱进 ComfyUI 工作流|创建 4 天下载已近 3 万", "ComfyUI 玩家与图像工作流搭建者", "按模型卡把权重放进 ComfyUI 目录", "dev 版，节点兼容性随版本变化"], "model:jesdga/Qwen4-35B-A3B-Basalt": ["Basalt 格式的 Qwen4 社区版", "下载已超 300 万，社区采用度高|MoE 架构，面向本地推理", "在用 Basalt 生态的人", "确认格式与你的推理工具兼容", "非官方格式，兼容性与更新节奏看社区"], "model:openbmb/MiniCPM5-15B-A2.5B": ["面壁 MiniCPM5，150 亿 MoE 小钢炮", "总参 15B、激活 2.5B，端侧友好路线延续|点赞 1200 多，国产小模型代表作之一", "端侧与低成本部署场景", "看模型卡的量化与部署建议", "与 Qwen4 同期竞争，选型建议同题实测"], "model:orcarouter/Qwen4-35B-A3B-abliterated-GGUF": ["又一个去审查 Qwen4 量化版", "abliterated 处理加 GGUF 本地格式|点赞 1400 多，社区热度不低", "对比不同去审查版本的研究者", "与 AtomicChat 版同题对比输出再选", "无审查风险自担；版本差异需实测"], "model:sliderforthewin/Looped-Qwen4-35B-A3B": ["循环深度改造版 Qwen4，实验性架构", "looped transformer 加 recurrent depth 的社区实验|标签含 apple-silicon，面向 Mac 本地", "架构实验与 Apple Silicon 玩家", "先读模型卡的实验说明再下载", "下载量为 0，纯实验性质，效果未验证"], "model:strata-engine/Qwen4-35B-A3B-Strata": ["Strata 引擎优化的 Qwen4 量化版", "为 Strata 推理引擎调校的 GGUF|下载已超 130 万", "在用 Strata 引擎部署的人", "确认你的推理栈与该格式匹配再下载", "引擎专属优化，换框架可能无收益"], "model:unsloth/Qwen4-35B-A3B-GGUF": ["Qwen4 的 GGUF 量化版，本地跑首选", "Unsloth 出品，适配 llama.cpp 生态|近 30 天下载 2200 万次，是原版的百倍量级", "想在个人电脑上跑 Qwen4 的人", "用 hf download 拉适合你显存的量化档位", "量化会损失精度，档位越低越明显"], "news:50760520": ["GCP 账单 7.6 万美元，AI 告警迟到 10 小时", "云成本失控的真实事故帖，627 HN 分|AI 告警可靠性被公开质疑", "用云服务与做成本治理的人", "读原帖看账单构成与申诉结果", "来源为 Reddit 个人叙述，细节未独立核实"], "news:50762585": ["AI 是否重发现了 NSA 早已知晓的密码攻击", "1009 HN 分、680 评论，本期 HN 热度最高|密码学与 AI 能力边界的标志性讨论", "关注 AI 安全与密码学的人", "先读原文，再看 HN 高赞评论的质疑", "标题是疑问句，结论需读原文核实"], "news:50769052": ["让 AI 在真实世界开公司赚钱的基准", "289 HN 分，Andon Labs 的实测型评测|从答题走向经营结果", "关注智能体真实能力边界的人", "看实验规则与资金规模", "样本小、周期短，结论别外推"], "news:50773867": ["AI 诈骗经济：说服知识与消费者脆弱性", "155 HN 分，学术期刊论文|把 AI 诈骗当经济系统来研究", "做反诈与风控的人", "读摘要与框架图", "学术文，落地需自行转化"], "news:50777949": ["巴西向谷歌开罚单：YouTube 上的假 AI 医生", "206 HN 分，AI 诈骗广告的监管案例|平台责任的最新样本", "做内容平台与广告合规的人", "读报道看处罚依据", "单一国家案例，规则不可直接套用"], "news:50787397": ["NSA 考虑限制 AI 密码学研究", "480 HN 分，路透社报道|与本期密码攻击帖互为注脚", "关注 AI 监管与安全的人", "读路透原文确认限制范围", "政策未落地，后续需跟踪"], "news:50792109": ["AI 数学长什么样：次 n log n 乘法算法", "266 HN 分，Vitalik 的技术解读|看 AI 辅助数学发现的真实形态", "对算法与 AI 科研感兴趣的人", "读原文的算法直觉部分", "需要一定数学背景"], "news:50796504": ["Ask HN：AI「技能」已经无关紧要了吗", "505 HN 分，与本期技能类大热形成对照|一线工程师对技能贬值的讨论", "靠 AI 技能吃饭或正在学的人", "读高赞回答看论据", "讨论帖，结论见仁见智"], "news:50810899": ["OpenRouter 发布《2026 年 AI 现状》", "630 HN 分，基于真实 API 调用数据的年度报告|看模型份额与用量趋势的一手材料", "做 AI 选型与行业分析的人", "打开报告看模型份额变化图", "数据来自单一平台，口径有偏"], "news:50812260": ["我很好奇反 AI 情绪的动机是什么", "522 HN 分 的社区自省帖|理解公众情绪对产品与传播都有用", "做 AI 产品与公关的人", "看 HN 评论里的真实声音", "观点帖，无数据结论"], "news:50822944": ["为什么我们要认真对待 AI 高管的言论", "843 HN 分 的行业反思帖|HN 社区对 AI 话语权的集体吐槽", "关注 AI 行业叙事的人", "直接看 HN 讨论串", "观点类帖子，无新事实，价值在社区情绪"], "news:50828791": ["AI 到底用多少水和电", "259 HN 分，OpenAI 官方口径文章|能耗议题的当事人表态", "关注 AI 能耗与 ESG 的人", "读原文数字并与第三方估算对比", "官方口径，注意选择性披露"], "news:50828982": ["教室装空气净化器后孩子缺课变少", "734 HN 分，实证研究类报道|与 AI 无关但 HN 高热，反映社区口味", "关注公共健康实证的人", "读原文看研究设计", "非 AI 资讯，因 HN 热度入选"], "news:50833479": ["美国国会前沿 AI 联邦监管法案文本", "438 HN 分，法案原文 PDF|监管从讨论进入文本阶段", "做合规与出海业务的人", "看摘要与适用门槛条款", "法案未必通过，勿当现行法规"], "news:50840177": ["YC 还收非 AI 创业公司吗", "139 HN 分，创业生态的温度计问题|Hype 周期里的资源配置讨论", "创业者与投资人", "看评论里的亲历者回答", "讨论帖，样本偏差明显"], "news:50842509": ["两项法案瞄准开源权重：KYC 与禁发权重", "201 HN 分，与今日开源政策帖同主题|监管压力在立法层面具体化", "依赖开源权重部署的团队", "追原文与法案编号核实", "来源为社交媒体，需核实法案文本"], "news:50847856": ["美政府与前沿实验室被指要扼杀开源权重模型", "594 HN 分 且发布于今天，时效性最强|开源模型政策风向标", "所有依赖开源模型的人", "先看原文出处，再追 HN 讨论", "来源为社交媒体帖子，传闻性质需核实"], "news:50848787": ["你的儿子是开源 AI 黑客吗", "434 HN 分，今天发布的文化梗帖|开源社区文化的轻松一面", "想感受社区氛围的人", "打开看原文与评论", "娱乐向，信息密度低"], "paper:2609.38492": ["在 Lean 4 里机器验证的计算群论", "置换群算法的形式化实现，代码 v0.2.0 已发布|可执行算法与证明结合", "形式化方法与数学软件研究者", "看代码仓库与定理清单", "极垂直方向，非该领域可跳过"], "paper:2611.40844": ["用真实日常轨迹评测个人智能体", "长周期真实用户数据，而非合成任务（JARVIS-Bench）|考偏好学习与主动服务", "做个人助手与智能体评测的人", "看轨迹数据构造与隐私处理", "涉及真实用户数据，方法伦理需细看"], "paper:2612.07307": ["用真实代码审查评测 AI 写代码的可维护性", "指出只看测试通过率会养出难维护代码|评测来自真实 PR 审查意见（GoodCodeBench）", "做编程智能体评测与选型的团队", "看基准构造方法与榜单", "点赞仅 1，但问题意识对工程团队很实际"], "paper:2612.13730": ["本地微调万亿级 MoE 的异构系统", "直面 GPU-CPU 卸载的 PCIe 带宽瓶颈|布局感知加调度优化（KT-FT）", "做大模型本地微调的工程师", "看硬件配置与吞吐对比口径", "8 月的论文本期入选，注意版本时效"], "paper:2612.15230": ["不改权重、靠进化外壳提升搜索智能体", "测试时递归自我改进 harness（Harness RSI）|点赞 23，呼应本期 harness 热", "做智能体工程与搜索代理的人", "看失败模式分析与改进循环设计", "自我改进的稳定性与成本需细读"], "paper:2612.15277": ["用可控性预训练放大世界-动作模型", "任务级推理与精确执行分工（Steer-S1）|面向机器人操作", "具身智能与机器人学习研究者", "看预训练设计与真机结果", "新论文，规模与复现成本需评估"], "paper:2612.16118": ["抑制遥感图像变化描述的幻觉", "针对把不存在的地物编进描述的问题|语义引导框架提升可信度", "遥感与多模态研究者", "看幻觉评测指标与消融", "垂直领域，方法可迁移性需自评"], "paper:2612.16400": ["让智能体靠谱复用过去的经验技能", "把经验蒸馏成技能并在推理时检索|针对直接塞进上下文导致的误用问题（B-MEM）", "做智能体记忆与技能库的人", "先看它与常规 RAG 的对比实验", "新论文，效果需看完整评测"], "paper:2612.16694": ["只算要改的区域，图像编辑推理大提速", "局部编辑不再全图重算，只处理选中 token 与上下文|无需重训编辑模型（SLICE 方法）", "做图像编辑推理优化的研究者", "读摘要与方法图，确认加速比口径", "点赞仅 4，结论待社区复现"], "paper:2612.16851": ["一张平面布局生成逼真 3D 城市", "在保真布局的同时生成细节几何（Planopolis）|点赞 27，本期论文热度靠前", "3D 生成与城市仿真研究者", "看生成效果图与布局保真评测", "效果图好看不等于可用，查可编辑性"], "paper:2612.17132": ["带世界模型预判的实时机器人控制", "针对视觉-语言-动作模型延迟导致动作过时的问题|异步分块加前瞻预测", "机器人与具身智能研究者", "看真机实验与延迟数据", "实验室结果，迁移到真实场景需验证"], "paper:2612.17162": ["多人共享世界状态的世界模型", "多玩家视角一致且动作后果保留（DONK）|生成式世界状态而非隐式物理", "游戏 AI 与世界模型研究者", "看多人一致性演示与评测", "研究原型，离可玩产品距离远"], "paper:2612.17246": ["模型懂但说不出的潜在知识研究", "换个问法就答不出、不用图也能答对视觉题|定义并测量潜在知识，点赞 76 为本期论文最高", "模型可解释性与评测研究者", "先读摘要与核心实验设计", "结论对评测设计的启示大于直接应用"], "paper:2612.17336": ["用点轨迹改视频里发生的动作", "改的是事件本身（如传球改道）而非画面风格|智能体式运动编辑", "视频编辑与生成研究者", "看示例视频与轨迹控制方式", "新方法，复杂场景成功率需看论文"], "skill:JuliusBrussee/caveman": ["让智能体少说话、省 token 的技能", "更短的回答与更小的工具输出，原文可恢复|技能加本地代理双形态，Go 实现", "被 token 账单和啰嗦输出困扰的人", "装上后对比同一任务的 token 消耗", "极简输出可能牺牲可读性，团队协作慎用"], "skill:K-Dense-AI/scientific-agent-skills": ["把智能体变成 AI 科学家的技能库", "177 个已验证技能加 100 多个科学数据库|覆盖生物、化学、医药与药物发现", "科研工作者与生信/化学信息学从业者", "按你的学科挑对应技能先装", "宣称用户数来自简介，未独立核实；科研结论需复核"], "skill:Leonxlnx/taste-skill": ["给编程智能体装上审美的技能", "用美术指导、参考图与浏览器检查替代千篇一律的 AI 页面|专治模板感与渐变套路", "用 AI 做网页、嫌成品太 AI 味的人", "装进助手后让它重做一个现有页面对比", "审美判断仍需人把关，技能只是抬高下限"], "skill:OpenMontageInc/OpenMontage": ["开源的智能体视频生产系统", "12 条生产流水线、100 多个工具、700 多个技能文件|把编程助手变成视频工作室", "想用 AI 做视频又不想被平台绑定的创作者", "先看流水线清单，挑一条最短的试跑", "系统庞大，上手成本高；产出质量需实测"], "skill:Shubhamsaboo/awesome-llm-apps": ["100 多个可直接跑的 AI 应用合集", "智能体、技能与 RAG 应用一网打尽，免费开源|适合找灵感与抄作业起步", "想快速做 AI 应用原型的人", "挑一个与你场景最像的应用 clone 下来改", "合集类仓库质量参差，逐个看维护状态"], "skill:addyosmani/agent-skills": ["生产级工程规范的智能体技能集", "出自 Addy Osmani，面向真实工程交付|兼容多家编程助手", "想把 AI 编码纳入正式工程流程的团队", "先挑代码审查与测试类技能试点", "规范类技能需要与团队现有流程对齐"], "skill:affaan-m/ECC": ["优化智能体外壳性能的系统级技能包", "覆盖技能、本能、记忆、安全与研究优先开发|兼容 Claude Code、Codex、Cursor 等多家", "多工具并用、想统一智能体行为的人", "先装核心包，在一个仓库里对比前后表现", "功能面很广，逐项开启、别一次全开"], "skill:anthropics/skills": ["Anthropic 官方 Agent Skills 公开仓库", "官方出品，技能格式的源头参考|20 万星，学技能写法先看它", "想自己写技能或选型的人", "clone 后读官方示例技能的结构", "官方仓库偏规范与示例，实战技能需再补社区包"], "skill:ayghri/i-have-adhd": ["不让智能体把答案埋在废话里", "ADHD 友好的输出格式，结论先行|专治长篇铺垫找不到重点", "受够智能体啰嗦输出的所有人", "装上后问一个复杂问题看结构变化", "极简结构不适合需要完整论证的场景"], "skill:blader/humanizer": ["去掉文本里的 AI 写作痕迹", "专门识别并改写 AI 腔表达|近 8 万星，需求真实存在", "写对外文案、怕被看穿是 AI 写的", "拿一段自己的 AI 草稿试改并对比", "近三周未推送；改写后仍要人工校对事实"], "skill:cloudflare/security-audit-skill": ["Cloudflare 出品的多阶段安全审计技能", "审计发现独立验证且机器可读|官方安全团队背书", "做代码安全审查的工程师", "在测试仓库上先跑一轮看报告格式", "审计结论仍需人工复核，不能替代专业渗透"], "skill:coreyhaines31/marketingskills": ["营销全流程的智能体技能包", "覆盖 CRO、文案、SEO、分析与增长工程|出自营销圈知名作者 Corey Haines", "做增长与内容营销的人", "挑 SEO 或文案技能先在一个页面上试", "营销打法需结合自身渠道验证，别照搬"], "skill:mattpocock/skills": ["工程师实战派的 Agent 技能合集", "来自作者自己的 .agents 目录，真实工作流沉淀|34 万星、近 3 万 fork，是本期技能类天花板", "用 AI 写代码的工程师", "挑与你工作流最接近的几个技能先装", "数量多，先小范围试用再全量引入"], "skill:mvanhorn/last30days-skill": ["跨平台搜最近 30 天舆情的调研技能", "聚合 Reddit、X、YouTube、TikTok、HN 等 15 多个源|让智能体做带时效的选题调研", "做选题、竞品与舆情研究的人", "装上后对一个正在热议的话题试搜", "抓取类技能受平台规则与接口变化影响大"], "skill:obra/superpowers": ["给编程智能体的一整套开发方法论", "技能框架加软件开发流程，含头脑风暴到交付|33 万星，社区验证充分", "想让 AI 编程更守规矩的团队", "按 README 装进你的编程助手并跑一个小需求", "方法论较重，小任务可能显得繁琐"], "skill:tt-a1i/archify": ["把想法和代码库变成交互式图表", "10 种图表类型，含架构诊断与 PR 讲解|一页式回答，适合汇报与交接", "需要画架构图、讲清代码库的人", "装进助手后对一个真实仓库生成架构图", "图表准确性需人工核对，别直接当文档发布"], "space:CohereLabs/cohere-transcribe-2.0": ["Cohere 语音转文字在线试用", "上传音频即转文字，验证中文表现最快路径|官方配套演示", "评估 ASR 选型的人", "用一段真实会议录音试准确率", "演示时长限制以页面为准"], "space:MiniMaxAI/minimax-h3-image": ["MiniMax H3 图像生成在线演示", "国产大厂 MiniMax 的图像模型试玩|点赞 603", "评估国产图像模型的人", "打开生成几张不同风格对比", "11 月后未更新，模型版本需确认"], "space:alesha-pro/moe-blogpost-ru": ["俄语 MoE 训练全指南（长文）", "llm.asm 作者写的 MoE 训练教程|静态页面，适合系统阅读", "读俄语、想深入 MoE 训练的人", "打开通读目录再决定是否精读", "俄语内容；作者观点需与主流资料交叉验证"], "space:amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer": ["一站式图像编辑工具箱演示", "换装、换脸、打光、扩图、细节增强全塞进一个 Space|点赞 312，功能密度极高", "想一处试遍图像编辑玩法的人", "逐个功能用同一张图试效果", "功能多而杂，单项质量参差；注意上传隐私"], "space:baidu/Unlimited-SVG": ["百度 SVG 生成模型的在线演示", "不用部署，网页直接生成矢量图|与模型页配套，先试后下", "评估 SVG 生成质量的设计师", "打开输入描述生成并导出对比", "演示排队与限额以页面为准"], "space:google/cellgemma": ["谷歌 CellGemma 单细胞研究演示", "把 Gemma 用到细胞扰动预测的研究工具|出自 Google，跨界信号明确", "生物信息与 AI for Science 研究者", "打开看示例数据与预测流程", "研究原型，结论不可直接用于实验决策"], "space:harness-hub/harness-leaderboard": ["智能体外壳（harness）排行榜", "横向比较不同 harness 的表现|点赞 767，选型参考价值高", "给智能体选外壳/框架的工程师", "打开看榜单口径与参评对象", "榜单方法论需看页面说明，勿只看名次"], "space:hf-Asdqqq/wan2-2-i2v-v3": ["Wan2.2 14B 图生视频快速预览", "大参数视频模型在线试玩|点赞 178", "想体验 Wan2.2 效果的人", "上传图片生成短视频试手感", "8 月后未更新，可能是旧版本演示"], "space:hugging-apps/bfs-best-face-swap": ["在线换脸演示，点赞 1260", "HF 官方应用账号出品，稳定可用|换脸效果开箱可试", "做图像编辑产品调研的人", "用自己的照片试一张看融合度", "换脸涉及肖像与合规，勿用于他人照片"], "space:kandinskylab/Kandinsky-ImageSR-2.0-Demo": ["Kandinsky 图像超分在线演示", "老牌图像团队的超分辨率新版|点赞 420", "做图片放大与修复的人", "上传一张低清图看修复效果", "超分效果对人像与文字需分别验证"], "space:rdata92/LTX-2.3-10Eros": ["LTX 2.3 图生视频社区演示", "点赞 501，社区自发维护的试玩入口|浏览器打开即生成，无需本地部署大模型", "想试 LTX 系列视频效果的人", "打开上传图片生成对比", "10 月后未更新，版本可能落后于 LTX-2.5"], "space:rdata92/qwen-image-21-uncensored": ["在线试玩的无审查 Qwen 图像生成", "浏览器打开就能生成，无需本地部署|点赞 509，社区热度靠前", "想先体验再决定是否本地部署的人", "打开 Space 输入提示词试一张", "无审查生成内容合规风险自担；近月未更新"], "space:webml-community/Qwen4-WebGPU": ["在浏览器里直接跑 Qwen4", "WebGPU 本地推理，数据不出浏览器|WebML 社区出品，零安装体验", "想感受端侧推理与隐私部署的人", "用支持 WebGPU 的浏览器打开试聊", "速度与可用模型规模受浏览器限制"], "space:zerogpu-aoti/wan2-2-fp8da-aoti-faster": ["Wan2.2 视频生成加速演示", "FP8 加 AOTI 编译优化，点赞近 4000 为本期 Space 最高|ZeroGPU 托管", "对比视频生成速度与质量的人", "生成同提示词与普通版对比耗时", "8 月后未更新，优化方案可能已被官方吸收"]};
+var ESSENCE_BOOST={"gh:alesha-pro/llm.asm":18,"gh:pierridotite/mobile-agent-testers":8,"model:Qwen/Qwen4-35B-A3B":6,"skill:anthropics/skills":12,"skill:mattpocock/skills":10,"paper:2612.17246":6,"gh:opensetlabs/openset-llm":5,"model:Lightricks/LTX-2.5":4,"gh:HKUDS/Game-Anything":6,"gh:51bodila/all-uncensored-ai":-10};
+var ESSENCE_CATW={gh:6,skill:6,model:6,space:2,news:-10};
+var TOPIC_ZH={"agent":"智能体","ai-agents":"智能体","agentic-ai":"智能体","llm":"大模型","mcp":"MCP 工具协议","rag":"检索增强（RAG）","claude-code":"Claude Code","codex":"Codex","cursor":"Cursor","inference":"推理优化","quantization":"量化","gguf":"GGUF 本地格式","blender":"Blender 三维","trading":"交易","education":"教育","chinese":"中文","video":"视频","image":"图像","audio":"音频","speech":"语音","robotics":"机器人","benchmark":"评测基准","security":"安全","marketing":"营销","scientific":"科研","local-llm":"本地模型","local-ai":"本地 AI","fine-tuning":"微调","lora":"LoRA 微调","distillation":"蒸馏","agent-skills":"智能体技能","agent-skill":"智能体技能","claude-skills":"Claude 技能","skills":"技能包","developer-tools":"开发工具","automation":"自动化","cli":"命令行工具","uncensored":"无审查","abliterated":"去审查","abliteration":"去审查","moe":"MoE 混合专家","mixture-of-experts":"MoE 混合专家","textbook":"教材","game":"游戏","3d-modeling":"三维建模","testing":"测试","ai-testing":"AI 测试","cpu-inference":"CPU 推理","edge-ai":"边缘 AI","from-scratch":"从零实现","dataset":"数据集","design":"设计","creative-writing":"创意写作","seo":"SEO","copywriting":"文案","bioinformatics":"生物信息","drug-discovery":"药物发现","architecture-diagram":"架构图","code-analysis":"代码分析","productivity":"效率","memory":"记忆","context-window":"上下文窗口","generative-ai":"生成式 AI","multimodal":"多模态","vision":"视觉","nlp":"自然语言处理","transformers":"Transformers","diffusers":"Diffusers","comfyui":"ComfyUI","gradio":"Gradio 演示","docker":"Docker","static":"静态页面","image-editing":"图像编辑","text-to-image":"文生图","image-to-video":"图生视频","text-to-video":"文生视频","face-swap":"换脸","super-resolution":"超分辨率","image-text-to-text":"图文多模态","text-generation":"文本生成","automatic-speech-recognition":"语音转文字","image-to-image":"图像编辑","video-to-video":"视频转视频","audio-to-video":"音生视频","image-text-to-video":"图文生视频","feature-extraction":"特征提取","conversational":"对话","endpoints_compatible":"可部署接口","eval-results":"含评测结果","mixed-precision":"混合精度","browser-games":"浏览器游戏","edtech":"教育科技","game-based-learning":"游戏化学习","game-development":"游戏开发","anti-slop":"反套路","artificial-intelligence":"人工智能","data-science":"数据科学","command-line":"命令行","machine-learning":"机器学习","bare-metal":"裸机","assembly":"汇编","vision-language":"视觉语言","diffusion-single-file":"扩散单文件","hf-asr-leaderboard":"ASR 排行榜","claude-code-plugin":"Claude Code 插件","ai-seo":"AI SEO","ai-humanizer":"去 AI 腔","ai-writing":"AI 写作","ai-scientist":"AI 科学家","chemoinformatics":"化学信息学","medicine":"医药","accessibility-testing":"无障碍测试","android-emulator":"安卓模拟器","inference-engine":"推理引擎","speculative-decoding":"投机解码","hot-reload":"热重载","persistent":"持久化","checkpoint":"检查点","rollback":"回滚","quota-monitor":"额度监控","sdlc":"软件开发生命周期","brainstorming":"头脑风暴","copilot":"Copilot","bot":"机器人","local":"本地","tensor-transplant":"张量移植","looped-transformer":"循环变换器","recurrent-depth":"递归深度","apple-silicon":"Apple 芯片","outpainting":"扩图","uncrop":"扩图","detail-enhancer":"细节增强","ml-intern":"机器学习实习","mcp-server":"MCP 服务","daily-paper":"每日论文"};
+var PIPE_ZH={"text-generation":"文本生成大模型","image-text-to-text":"图文多模态模型","image-to-image":"图像生成/编辑模型","text-to-image":"文生图模型","image-to-video":"图生视频模型","text-to-video":"文生视频模型","automatic-speech-recognition":"语音转文字模型","text-to-speech":"语音合成模型","feature-extraction":"特征提取模型","sentence-similarity":"语义相似度模型","object-detection":"目标检测模型","image-classification":"图像分类模型","translation":"翻译模型","summarization":"摘要模型","question-answering":"问答模型","audio-classification":"音频分类模型","video-classification":"视频分类模型","depth-estimation":"深度估计模型","image-segmentation":"图像分割模型","reinforcement-learning":"强化学习模型","tabular-classification":"表格分类模型"};
+function topicZh(tags){
+  var out=[];
+  (tags||[]).forEach(function(t){var z=TOPIC_ZH[String(t).toLowerCase()];if(z&&out.indexOf(z)===-1)out.push(z);});
+  return out.slice(0,3);
+}
+function maturityNotes(it){
+  var notes=[],age=Math.round(daysAgo(it.createdAt)),idle=Math.round(daysAgo(it.activityAt));
+  if(age<=3)notes.push("创建仅 "+age+" 天，成熟度未经时间验证");
+  if((it.cat==="gh"||it.cat==="skill")&&it.stars&&age>=1&&it.stars/Math.max(1,age)>900)
+    notes.push("星标增速异常高（约 "+fmt(Math.round(it.stars/Math.max(1,age)))+" ★/天），建议核实来源与真实采用情况");
+  if(idle>90)notes.push("已 "+idle+" 天没有更新，可能停滞或已被新版本替代");
+  else if(idle>45&&it.sub!=="paper"&&it.cat!=="news")notes.push("最近活动在 "+idle+" 天前，活跃度需观察");
+  if(it.cat==="model"&&!it.downloads)notes.push("下载量为 0，可用性与生态未经验证");
+  if(it.sub==="paper"&&(it.likes||0)<=2)notes.push("社区关注度尚低，结论待同行复现");
+  if(it.cat==="news")notes.push("仅依据标题与讨论数据加工，事实细节以原文为准");
+  if(!it.desc||it.desc.length<24)notes.push("原始简介信息很少，细节需看原站说明");
+  return notes.slice(0,3);
+}
+function autoEd(it){
+  var tz=topicZh(it.tags),pos,adv=[],who,start;
+  if(it.cat==="gh"||it.cat==="skill"){
+    var kind=it.cat==="skill"?"给 AI 编程助手用的技能包":"开源项目";
+    pos=(tz.length?"围绕"+tz.join("、")+"的":"新出现的")+kind+(it.language?"（"+it.language+"）":"");
+    adv.push("已获 "+fmtFull(it.stars)+" 星标、"+fmtFull(it.forks)+" 次复刻，社区采用度有真实数据支撑");
+    if(tz.length)adv.push("方向标签："+tz.join("、"));
+    adv.push("最近推送于"+ago(it.activityAt)+"，"+(daysAgo(it.createdAt)<=30?"创建仅 "+Math.max(1,Math.round(daysAgo(it.createdAt)))+" 天，属新生信号":"仍在持续维护"));
+    who=it.cat==="skill"?"使用 AI 编程助手、想扩展其能力的工程师":"关注"+(tz[0]||"AI")+"方向的开发者";
+    start=it.cat==="skill"?"clone 后按 README 装进你的编程助手，先在一个小任务上试":"clone 仓库，先跑通 README 的最小示例";
+  }else if(it.cat==="model"){
+    var pipe=PIPE_ZH[it.pipeline]||"开源模型";
+    var mods=[];
+    if((it.tags||[]).indexOf("gguf")!==-1)mods.push("GGUF 量化、本地可跑");
+    if((it.tags||[]).some(function(t){return /uncensored|abliterat/.test(t);}))mods.push("去审查版本");
+    if((it.tags||[]).indexOf("fp8")!==-1)mods.push("FP8 精度、服务端向");
+    pos=pipe+(mods.length?"（"+mods.join("，")+"）":"");
+    adv.push("近 30 天下载 "+fmtFull(it.downloads)+" 次、点赞 "+fmtFull(it.likes));
+    if(it.trending>50)adv.push("HF 趋势分 "+fmt(Math.round(it.trending))+"，正处在上升通道");
+    if(tz.length)adv.push("标签方向："+tz.join("、"));
+    who="做模型选型与本地/私有化部署的人";
+    start="先看模型卡的许可证与硬件要求，再用下方命令下载";
+  }else if(it.sub==="space"){
+    pos="可在线试玩的 AI 应用演示"+(tz.length?"（"+tz.join("、")+"）":"");
+    adv.push("浏览器打开即用，无需本地部署，先验证效果再决定是否深入");
+    adv.push("社区点赞 "+fmtFull(it.likes)+"，最近更新于"+ago(it.activityAt));
+    who="想快速体验该能力、评估是否值得引入的人";
+    start="打开原站直接试，注意上传内容的隐私";
+  }else if(it.sub==="paper"){
+    pos="入选 HF 每日论文的研究工作（标题见上方，摘要原文在详情折叠区）";
+    adv.push(fmtFull(it.authors)+" 位作者，发表于"+ago(it.createdAt));
+    adv.push("社区点赞 "+fmtFull(it.likes)+"，是当日被挑出的论文之一");
+    who="该方向的研究者与工程师";
+    start="先读摘要与实验设计，再决定是否精读全文";
+  }else{
+    pos="Hacker News 热议话题（标题见上方，中文解读以原文为准）";
+    adv.push("拿到 "+fmtFull(it.points)+" 分与 "+fmtFull(it.comments)+" 条评论，讨论热度本身就是信号");
+    if(it.domain)adv.push("来源站点："+it.domain);
+    who="关注 AI 行业动态的人";
+    start="先读原文，再看 HN 评论区的高赞观点";
+  }
+  return {pos:pos,adv:adv.slice(0,3),who:who,start:start,note:"",src:"自动摘要"};
+}
+function enrich(it){
+  var e=EDITORIAL[it.id];
+  if(e)it.ed={pos:e[0],adv:e[1].split("|"),who:e[2],start:e[3],note:e[4]||"",src:"编辑加工"};
+  else it.ed=autoEd(it);
+  return it;
+}
+function edBadge(it){
+  return "<span class='ed-badge"+(it.ed.src==="编辑加工"?" manual":"")+"'>"+it.ed.src+"</span>";
+}
+/* ---- 今日精华 selection: heat + novelty + editorial weight, cross-category ---- */
+function essenceReason(it){
+  var sameCat=state.items.filter(function(x){return x.cat===it.cat;}).sort(function(a,b){return b.heat-a.heat;});
+  var rank=sameCat.indexOf(it)+1,age=Math.max(1,Math.round(daysAgo(it.createdAt))),bits=[];
+  if(age<=7)bits.push("创建仅 "+age+" 天即冲进精华");
+  if(rank===1)bits.push("本期"+CATS[it.cat].label+"热度第一");
+  else if(rank<=3)bits.push("本期"+CATS[it.cat].label+"热度第 "+rank);
+  if(it.cat==="gh"||it.cat==="skill")bits.push(fmt(it.stars)+" ★ · 约 "+fmt(Math.round(it.stars/age))+" ★/天");
+  else if(it.cat==="model")bits.push("下载 "+fmt(it.downloads)+" · 点赞 "+fmt(it.likes));
+  else if(it.cat==="news")bits.push(it.points+" HN 分 · "+it.comments+" 评论");
+  else bits.push("点赞 "+fmt(it.likes)+" · 热度 "+it.heat);
+  if(ESSENCE_BOOST[it.id])bits.push("编辑加权推荐");
+  return bits.join("；");
+}
+function pickEssence(){
+  var pool=state.items.filter(function(it){return daysAgo(it.activityAt)<=60;});
+  if(pool.length<5)pool=state.items.slice();
+  var scored=pool.map(function(it){
+    var age=daysAgo(it.createdAt);
+    var novelty=age<=7?18:age<=30?10:age<=90?4:0;
+    return {it:it,s:it.heat*0.6+novelty+(it.ed.src==="编辑加工"?8:0)+(ESSENCE_CATW[it.cat]||0)+(ESSENCE_BOOST[it.id]||0)};
+  });
+  var picks=[];
+  while(picks.length<5&&scored.length){
+    var best=null,bestS=-1e9;
+    scored.forEach(function(x){
+      var pen=0;
+      picks.forEach(function(p){
+        if(p.cat===x.it.cat)pen+=20;
+        if(/qwen4/i.test(p.title)&&/qwen4/i.test(x.it.title))pen+=18;
+        var po=p.title.split("/")[0].toLowerCase(),xo=x.it.title.split("/")[0].toLowerCase();
+        if(po&&po===xo)pen+=10;
+      });
+      if(x.s-pen>bestS){bestS=x.s-pen;best=x;}
+    });
+    picks.push(best.it);
+    scored=scored.filter(function(x){return x!==best;});
+  }
+  return picks;
+}
+function observations(){
+  var out=[],items=state.items;
+  var models=items.filter(function(i){return i.cat==="model";});
+  var qwen=models.filter(function(i){return /qwen4/i.test(i.title);});
+  if(models.length&&qwen.length>=3){
+    var qdl=qwen.reduce(function(a,i){return a+(i.downloads||0);},0);
+    var mdl=models.reduce(function(a,i){return a+(i.downloads||0);},0);
+    out.push({t:"一个模型，半壁江山",p:"Qwen4-35B-A3B 的衍生版本（量化、去审查、FP8、社区格式）占满模型榜，生态繁荣度本身就是竞争力；选型时先分清官方原版与社区加工版。",
+      basis:"依据：模型类 "+models.length+" 条中 Qwen4 相关 "+qwen.length+" 条，下载合计 "+fmt(qdl)+"，占模型类总下载 "+(mdl?Math.round(qdl/mdl*100):0)+"%"});
+  }
+  var skills=items.filter(function(i){return i.cat==="skill";});
+  if(skills.length){
+    var avg=function(a){return a.length?Math.round(a.reduce(function(s,i){return s+i.heat;},0)/a.length):0;};
+    var top=skills.slice().sort(function(a,b){return (b.stars||0)-(a.stars||0);})[0];
+    out.push({t:"技能包已成独立赛道",p:"Agent Skill 不再是附属品：头部技能仓库星标量级已超过绝大多数开源项目，「给智能体装能力」正在变成和写代码同等重要的工作。",
+      basis:"依据：技能类 "+skills.length+" 条，平均热度 "+avg(skills)+"（全站平均 "+avg(items)+"）；最高 "+top.title+" 已达 "+fmt(top.stars)+" ★"});
+  }
+  var fresh=items.filter(function(i){return daysAgo(i.createdAt)<=7&&(i.cat==="gh"||i.cat==="skill");});
+  if(fresh.length){
+    var hot=fresh.slice().sort(function(a,b){return (b.stars||0)-(a.stars||0);})[0];
+    out.push({t:"新生项目一周定生死",p:"新仓库在头一周就能冲到数千星，窗口期极短；但增速异常高也意味着要核实真实采用，别只看星标下单。",
+      basis:"依据：7 天内新建的项目/技能 "+fresh.length+" 条，其中 "+hot.title+" 已达 "+fmt(hot.stars)+" ★"});
+  }
+  if(out.length<3){
+    var unc=items.filter(function(i){return /uncensored|abliterat/i.test(i.title+" "+(i.tags||[]).join(" "));});
+    if(unc.length>=3)out.push({t:"去审查版本成批出现",p:"主流模型一发布，去审查与量化版本立刻成批跟上，本地无限制运行已是刚需；合规与输出风险随之转移到使用者一侧。",
+      basis:"依据：本期含去审查/无审查标记的条目 "+unc.length+" 条"});
+  }
+  return out.slice(0,3);
+}
+function countUp(scope){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  scope.querySelectorAll("[data-count]").forEach(function(el){
+    var target=+el.dataset.count,t0=null;
+    function step(ts){
+      if(!t0)t0=ts;
+      var p=Math.min(1,(ts-t0)/720),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ================= fetching ================= */
+function fetchJSON(url,timeoutMs){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||12000):null;
+  return fetch(url,{signal:ctrl?ctrl.signal:undefined,headers:{"Accept":"application/json"}})
+    .then(function(r){
+      if(timer)clearTimeout(timer);
+      if(r.status===403||r.status===429)throw new Error("触发限流（HTTP "+r.status+"），请稍后重试");
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.json();
+    }).catch(function(e){if(timer)clearTimeout(timer);
+      if(e&&e.name==="AbortError")throw new Error("请求超时（12 秒无响应，网络可能不可达）");
+      if(e instanceof TypeError)throw new Error("网络请求被拦截或不可达（Failed to fetch，常见于跨域策略 CSP / 网络限制）");
+      throw e;});
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+function ghItem(r,cat){
+  return scoreItem({
+    id:cat+":"+r.full_name, cat:cat, sub:cat,
+    title:r.full_name, desc:r.description||"（仓库未填写简介）",
+    url:r.html_url, createdAt:r.created_at, activityAt:r.pushed_at||r.updated_at,
+    stars:r.stargazers_count, forks:r.forks_count, language:r.language||"",
+    tags:(r.topics||[]).slice(0,6), owner:r.owner?r.owner.login:"",
+    cmd:"git clone "+r.clone_url
+  });
+}
+function fetchGitHub(){
+  /* GitHub search rejects parenthesised OR topic groups; single-topic queries verified live. */
+  var qNew="topic:llm created:>"+isoDaysAgo(30)+" stars:>20";
+  var qHot="topic:agent pushed:>"+isoDaysAgo(7)+" stars:>800";
+  var base="https://api.github.com/search/repositories?sort=stars&order=desc&per_page=30&q=";
+  return fetchJSON(base+encodeURIComponent(qNew))
+    .then(function(a){return sleep(700).then(function(){return fetchJSON(base+encodeURIComponent(qHot));})
+      .then(function(b){return (a.items||[]).concat(b.items||[]);})
+      .catch(function(){return a.items||[];});})
+    .then(function(items){
+      var seen={},out=[];
+      items.forEach(function(r){if(!seen[r.full_name]){seen[r.full_name]=1;out.push(ghItem(r,"gh"));}});
+      return out;
+    });
+}
+function fetchSkills(){
+  /* topic:agent-skills is heavily spammed; keyword-in-name/description verified cleaner. */
+  var base="https://api.github.com/search/repositories?sort=stars&order=desc&per_page=30&q=";
+  var qHot="agent skills in:name,description stars:>50 pushed:>"+isoDaysAgo(120);
+  var qNew="claude skills in:name,description created:>"+isoDaysAgo(60)+" stars:>20";
+  return fetchJSON(base+encodeURIComponent(qHot)).then(function(a){
+    return sleep(700).then(function(){return fetchJSON(base+encodeURIComponent(qNew));})
+      .then(function(b){
+        var seen={},items=[];
+        (a.items||[]).concat(b.items||[]).forEach(function(r){
+          if(!seen[r.full_name]){seen[r.full_name]=1;items.push(r);}
+        });
+        return items;
+      }).catch(function(){return a.items||[];});
+  }).then(function(items){return items.map(function(r){return ghItem(r,"skill");});});
+}
+function fetchModels(){
+  var u1="https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30&full=true";
+  var u2="https://huggingface.co/api/models?sort=downloads&direction=-1&limit=15&full=true&pipeline_tag=text-generation";
+  return Promise.allSettled([fetchJSON(u1),fetchJSON(u2)]).then(function(rs){
+    var seen={},out=[],err=null;
+    rs.forEach(function(r){
+      if(r.status==="rejected"){err=r.reason;return;}
+      (r.value||[]).forEach(function(m){
+        if(seen[m.id]||m.private)return;seen[m.id]=1;
+        out.push(scoreItem({
+          id:"model:"+m.id,cat:"model",sub:"model",title:m.id,
+          desc:(m.cardData&&m.cardData.description)||((m.pipeline_tag||"模型")+" · "+(m.library_name||"")+" · 标签："+(m.tags||[]).filter(function(t){return t.indexOf(":")===-1;}).slice(0,5).join(" / ")),
+          url:"https://huggingface.co/"+m.id,
+          createdAt:m.createdAt,activityAt:m.lastModified||m.createdAt,
+          downloads:m.downloads||0,likes:m.likes||0,trending:m.trendingScore||0,
+          pipeline:m.pipeline_tag||"",tags:(m.tags||[]).filter(function(t){return t.indexOf(":")===-1;}).slice(0,6),
+          cmd:"hf download "+m.id
+        }));
+      });
+    });
+    if(!out.length&&err)throw err;
+    return out;
+  });
+}
+function fetchSpaces(){
+  return fetchJSON("https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=24&full=true")
+    .then(function(list){
+      return (list||[]).filter(function(s){return !s.private;}).map(function(s){
+        var title=(s.cardData&&s.cardData.title)||s.id;
+        return scoreItem({
+          id:"space:"+s.id,cat:"space",sub:"space",title:title,
+          desc:s.id+" · SDK: "+(s.sdk||"—")+" · 可在线试玩的 AI 应用",
+          url:"https://huggingface.co/spaces/"+s.id,
+          createdAt:s.createdAt,activityAt:s.lastModified||s.createdAt,
+          likes:s.likes||0,trending:s.trendingScore||0,
+          tags:(s.tags||[]).filter(function(t){return t.indexOf(":")===-1;}).slice(0,6),
+          cmd:"git clone https://huggingface.co/spaces/"+s.id
+        });
+      });
+    });
+}
+function fetchPapers(){
+  return fetchJSON("https://huggingface.co/api/daily_papers").then(function(list){
+    return (list||[]).slice(0,24).map(function(x){
+      var p=x.paper||{};
+      return scoreItem({
+        id:"paper:"+p.id,cat:"space",sub:"paper",title:p.title||("论文 "+p.id),
+        desc:(p.summary||"").replace(/\s+/g," ").slice(0,320),
+        url:"https://huggingface.co/papers/"+p.id,
+        createdAt:p.publishedAt||x.publishedAt,activityAt:p.submittedOnDailyAt||p.publishedAt||x.publishedAt,
+        likes:p.upvotes||0,authors:(p.authors||[]).length,
+        tags:["daily-paper"],cmd:"https://arxiv.org/abs/"+p.id
+      });
+    });
+  });
+}
+function fetchNews(){
+  /* Algolia ANDs query terms, so run two single-term queries and merge. */
+  var since=Math.floor((Date.now()-7*864e5)/1000);
+  function q(term,minPts){
+    return "https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=40&query="+term+
+      "&numericFilters="+encodeURIComponent("points>"+minPts+",created_at_i>"+since);
+  }
+  return Promise.allSettled([fetchJSON(q("AI",40)),fetchJSON(q("LLM",20))]).then(function(rs){
+    var seen={},hits=[],err=null;
+    rs.forEach(function(r){
+      if(r.status==="rejected"){err=r.reason;return;}
+      (r.value.hits||[]).forEach(function(h){if(!seen[h.objectID]){seen[h.objectID]=1;hits.push(h);}});
+    });
+    if(!hits.length&&err)throw err;
+    return hits.filter(function(h){return h.title;}).map(function(h){
+      var domain="";try{domain=h.url?new URL(h.url).hostname.replace(/^www\./,""):"news.ycombinator.com";}catch(e){domain="";}
+      return scoreItem({
+        id:"news:"+h.objectID,cat:"news",sub:"news",title:h.title,
+        desc:"Hacker News 社区讨论 · 作者 "+(h.author||"—")+" · 来源 "+domain,
+        url:h.url||("https://news.ycombinator.com/item?id="+h.objectID),
+        hnUrl:"https://news.ycombinator.com/item?id="+h.objectID,
+        createdAt:h.created_at,activityAt:h.created_at,
+        points:h.points||0,comments:h.num_comments||0,domain:domain,
+        tags:[],cmd:h.url||("https://news.ycombinator.com/item?id="+h.objectID)
+      });
+    });
+  });
+}
+var FETCHERS={gh:fetchGitHub,skill:fetchSkills,model:fetchModels,space:fetchSpaces,paper:fetchPapers,news:fetchNews};
+
+function setSource(id,status,count,error){
+  state.sources[id]={status:status,count:count||0,error:error||""};
+  renderTicker();renderRail();
+}
+function runSource(id){
+  setSource(id,"load",state.sources[id].count);
+  return FETCHERS[id]().then(function(items){
+    items=(items||[]).filter(function(it){return it&&it.id&&it.title;});
+    if(!items.length)throw new Error("接口返回 0 条，已保留快照");
+    state.items=state.items.filter(function(it){return it.sub!==id&&!(id==="gh"&&it.cat==="gh")&&!(id==="skill"&&it.cat==="skill");}).concat(items);
+    setSource(id,"ok",items.length);
+    return true;
+  }).catch(function(e){
+    setSource(id,"err",state.sources[id].count,e.message||String(e));
+    return false;
+  });
+}
+function refreshAll(force){
+  if(state.loading)return Promise.resolve();
+  state.loading=true;
+  var btn=$("#refreshBtn");btn.disabled=true;btn.classList.add("spin");
+  renderBanners();
+  /* GitHub first (rate-limited, sequential inside), others in parallel */
+  var ghChain=runSource("gh").then(function(){return sleep(600);}).then(function(){return runSource("skill");});
+  var others=["model","space","paper","news"].map(runSource);
+  return Promise.all([ghChain].concat(others)).then(function(){
+    state.loading=false;btn.disabled=false;btn.classList.remove("spin");
+    var anyOk=SOURCE_DEFS.some(function(s){return state.sources[s.id].status==="ok";});
+    var allOk=SOURCE_DEFS.every(function(s){return state.sources[s.id].status==="ok";});
+    state.fromSnapshot=!allOk;
+    if(anyOk){
+      state.updatedAt=Date.now();
+      lsSet(CACHE_KEY,{ts:state.updatedAt,items:state.items});
+    }
+    renderAll();
+  });
+}
+function loadSeed(){
+  try{
+    state.items=SEED.items.map(function(it){return scoreItem(JSON.parse(JSON.stringify(it)));});
+    state.seedAt=new Date(SEED.fetchedAt).getTime();
+    state.updatedAt=state.seedAt;state.fromSnapshot=true;
+    SOURCE_DEFS.forEach(function(s){
+      state.sources[s.id]={status:"idle",count:state.items.filter(function(it){return it.sub===s.id;}).length,error:""};
+    });
+  }catch(e){state.items=[];}
+}
+function loadCache(){
+  var c=lsGet(CACHE_KEY,null);
+  if(c&&c.items&&c.items.length&&(!state.seedAt||c.ts>state.seedAt)){
+    state.items=c.items.map(function(it){return enrich(it);});state.updatedAt=c.ts;state.fromSnapshot=true;
+    SOURCE_DEFS.forEach(function(s){
+      var n=c.items.filter(function(it){return it.sub===s.id;}).length;
+      state.sources[s.id]={status:n?"ok":"idle",count:n,error:""};
+    });
+    return c;
+  }
+  return null;
+}
+
+/* ================= filtering ================= */
+function filtered(){
+  var q=state.query.trim().toLowerCase();
+  var cutoff=state.win?Date.now()-state.win*864e5:0;
+  var list=state.items.filter(function(it){
+    if(state.tab!=="all"&&it.cat!==state.tab)return false;
+    if(cutoff&&new Date(it.activityAt).getTime()<cutoff)return false;
+    if(state.favOnly&&!favs.has(it.id))return false;
+    if(q){
+      var hay=(it.title+" "+it.desc+" "+(it.ed?it.ed.pos+" "+it.ed.adv.join(" ")+" "+it.ed.who:"")+" "+(it.tags||[]).join(" ")+" "+(it.language||"")+" "+(it.pipeline||"")).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.sort==="new")return new Date(b.activityAt)-new Date(a.activityAt);
+    if(state.sort==="scale")return b.scale-a.scale;
+    return b.heat-a.heat;
+  });
+  return list;
+}
+
+/* ================= rendering ================= */
+function numsHTML(it){
+  var h="";
+  if(it.cat==="gh"||it.cat==="skill"){
+    h+="<span><b>"+fmt(it.stars)+"</b> ★ 星标</span><span><b>"+fmt(it.forks)+"</b> 复刻</span>";
+    if(it.language)h+="<span>"+esc(it.language)+"</span>";
+    h+="<span>创建 "+dateStr(it.createdAt)+"</span><span class='hl'>"+ago(it.activityAt)+"推送</span>";
+  }else if(it.cat==="model"){
+    h+="<span>下载 <b>"+fmt(it.downloads)+"</b></span><span><b>"+fmt(it.likes)+"</b> ♥</span>";
+    if(it.pipeline)h+="<span>"+esc(PIPE_ZH[it.pipeline]||it.pipeline)+"</span>";
+    h+="<span class='hl'>趋势分 "+fmt(Math.round(it.trending||0))+"</span><span>"+ago(it.activityAt)+"更新</span>";
+  }else if(it.sub==="space"){
+    h+="<span><b>"+fmt(it.likes)+"</b> ♥</span><span class='hl'>趋势分 "+fmt(Math.round(it.trending||0))+"</span><span>"+ago(it.activityAt)+"更新</span>";
+  }else if(it.sub==="paper"){
+    h+="<span><b>"+fmt(it.likes)+"</b> ♥</span><span>"+fmt(it.authors)+" 位作者</span><span class='hl'>"+ago(it.activityAt)+"入选</span>";
+  }else{
+    h+="<span><b>"+fmt(it.points)+"</b> HN 分</span><span><b>"+fmt(it.comments)+"</b> 评论</span>";
+    if(it.domain)h+="<span>"+esc(it.domain)+"</span>";
+    h+="<span class='hl'>"+ago(it.activityAt)+"</span>";
+  }
+  return h;
+}
+function catLabel(it){
+  return it.sub==="paper"?"每日论文":it.sub==="space"?"HF 在线演示":CATS[it.cat].label;
+}
+function isNew(it){return daysAgo(it.createdAt)<=7;}
+
+function renderLead(){
+  var el=$("#lead");
+  if(!state.items.length){el.innerHTML="";el.style.display="none";return;}
+  el.style.display="";
+  var picks=pickEssence();
+  state.essencePicks=picks;
+  state.essenceIds={};picks.forEach(function(p){state.essenceIds[p.id]=1;});
+  var sig=picks.map(function(p){return p.id;}).join(",");
+  var animate=sig!==state.essenceSig;
+  state.essenceSig=sig;
+  var it=picks[0],rest=picks.slice(1);
+  el.innerHTML=
+    "<div class='ess-lead"+(animate?" rise":"")+"' style='--d:80ms'><span class='scan'></span><span class='ruler'></span>"+
+      "<div class='lead-kicker'>今日精华 · 第 1 条 / 共 5 条 · "+esc(catLabel(it))+(isNew(it)?" · 新生信号":"")+"</div>"+
+      "<h2 data-open='"+esc(it.id)+"' tabindex='0' role='button' aria-label='打开精华头条详情'>"+esc(it.title)+"</h2>"+
+      "<p class='ess-pos'>"+esc(it.ed.pos)+"</p>"+
+      "<ul class='adv-list'>"+it.ed.adv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+
+      "<div class='lead-nums'>"+leadNums(it)+
+        "<div><div class='v'><em data-count='"+it.heat+"'>"+it.heat+"</em></div><div class='k'>热度评分 / 100</div></div></div>"+
+      "<p class='reason'><b>入选理由</b>　"+esc(essenceReason(it))+"。适合："+esc(it.ed.who)+"。</p>"+
+      "<div class='lead-actions'>"+
+        "<button class='btn primary' data-open='"+esc(it.id)+"'>看完整解读</button>"+
+        "<a class='btn' href='"+esc(it.url)+"' target='_blank' rel='noopener'>打开原站 ↗</a>"+
+        "<button class='btn' data-fav='"+esc(it.id)+"' aria-pressed='"+favs.has(it.id)+"'>"+(favs.has(it.id)?"★ 已收藏":"☆ 收藏")+"</button>"+
+        edBadge(it)+
+      "</div>"+
+    "</div>"+
+    "<div class='ess-side'>"+
+      "<div class='ess-side-head'><span>精华续列 · 第 2–5 条</span><span>跨分类精选</span></div>"+
+      rest.map(function(p,i){
+        return "<article class='ess-item"+(animate?" rise":"")+"' style='--d:"+(180+i*90)+"ms' data-open='"+esc(p.id)+"' tabindex='0' role='button' aria-label='打开精华详情 "+esc(p.title)+"'>"+
+          "<div class='ess-rank'>0"+(i+2)+"</div>"+
+          "<div><div class='row-meta'><span class='cat-tick "+p.cat+"'></span><span>"+esc(catLabel(p))+"</span>"+
+            (isNew(p)?"<span class='badge-new'>新生</span>":"")+edBadge(p)+"</div>"+
+            "<h3>"+esc(p.title)+"</h3>"+
+            "<p class='pos'>"+esc(p.ed.pos)+"</p>"+
+            "<p class='rsn'><b>入选理由</b> "+esc(essenceReason(p))+"</p></div>"+
+          "<div class='heat'><div class='n' data-count='"+p.heat+"'>"+p.heat+"</div><div class='k'>热度</div>"+
+            "<div class='heatbar'><i style='--w:"+Math.min(100,p.heat)+"%'></i></div></div>"+
+        "</article>";
+      }).join("")+
+    "</div>";
+  if(animate)countUp(el);
+}
+
+function leadNums(it){
+  var pairs=[];
+  if(it.cat==="gh"||it.cat==="skill")pairs=[["星标",fmt(it.stars)+" ★"],["复刻",fmt(it.forks)],["创建",dateStr(it.createdAt)],["最近推送",ago(it.activityAt)]];
+  else if(it.cat==="model")pairs=[["下载",fmt(it.downloads)],["点赞",fmt(it.likes)+" ♥"],["趋势分",fmt(Math.round(it.trending||0))],["更新",ago(it.activityAt)]];
+  else if(it.sub==="paper")pairs=[["点赞",fmt(it.likes)+" ♥"],["作者",fmt(it.authors)],["发表",dateStr(it.createdAt)],["入选",ago(it.activityAt)]];
+  else if(it.sub==="space")pairs=[["点赞",fmt(it.likes)+" ♥"],["趋势分",fmt(Math.round(it.trending||0))],["创建",dateStr(it.createdAt)],["更新",ago(it.activityAt)]];
+  else pairs=[["HN 分",fmt(it.points)],["评论",fmt(it.comments)],["来源",it.domain||"HN"],["发布",ago(it.activityAt)]];
+  return pairs.map(function(p){return "<div><div class='v'>"+esc(p[1])+"</div><div class='k'>"+esc(p[0])+"</div></div>";}).join("");
+}
+
+function renderList(list){
+  var el=$("#list");
+  $("#listTitle").textContent="完整信号 · "+CATS[state.tab].label+" · "+(state.win===1?"今日":state.win===7?"本周":state.win===30?"本月":"全部时间");
+  $("#listCount").textContent=list.length+" 条信号";
+  if(state.loading&&!state.items.length){
+    el.innerHTML=Array(6).join("<div class='skel'><i style='width:32%'></i><i style='width:78%'></i><i style='width:56%'></i></div>");
+    $("#loadMore").hidden=true;return;
+  }
+  if(!list.length){
+    el.innerHTML="<div class='state'><div class='big'>这一格暂时没有信号</div>"+
+      "<p>"+(state.favOnly?"你还没有收藏符合当前条件的信号。":state.query?"没有匹配「"+esc(state.query)+"」的信号，换个关键词试试。":"当前分类与时间窗下没有数据，可能是数据源拉取失败或时间窗太窄。")+"</p>"+
+      "<button class='btn primary' id='resetFilters'>重置全部筛选</button></div>";
+    $("#loadMore").hidden=true;
+    var rb=$("#resetFilters");if(rb)rb.addEventListener("click",resetFilters);
+    return;
+  }
+  var animate=state.animateList;state.animateList=false;
+  var rows=list.slice(0,state.shown);
+  el.innerHTML=rows.map(function(it,i){
+    var rank=i+1;
+    return "<article class='row"+(reads.has(it.id)?" read":"")+(state.focusIdx===i?" focused":"")+(animate?" rise":"")+"' style='--d:"+Math.min(i*35,320)+"ms' data-row='"+esc(it.id)+"' data-idx='"+i+"' tabindex='-1' aria-label='"+esc(it.title)+"'>"+
+      "<div class='rank'>"+String(rank).padStart(2,"0")+"</div>"+
+      "<div>"+
+        "<div class='row-meta'><span class='cat-tick "+it.cat+"'></span><span>"+esc(catLabel(it))+"</span>"+
+        (state.essenceIds[it.id]?"<span class='badge-ess'>今日精华</span>":"")+
+        (isNew(it)?"<span class='badge-new'>新生</span>":"")+edBadge(it)+
+        "<span>"+ago(it.activityAt)+"</span></div>"+
+        "<h3>"+esc(it.title)+"</h3>"+
+        "<p class='row-pos'>"+esc(it.ed.pos)+"</p>"+
+        (rank<=6&&it.ed.adv[0]?"<p class='row-adv'>"+esc(it.ed.adv[0])+"</p>":"")+
+        "<div class='row-nums'>"+numsHTML(it)+"</div>"+
+        ((it.tags&&it.tags.length)?"<div class='tags'>"+it.tags.map(function(t){return "<span class='tag'>"+esc(TOPIC_ZH[String(t).toLowerCase()]||t)+"</span>";}).join("")+"</div>":"")+
+      "</div>"+
+      "<div class='row-side'>"+
+        "<div class='heat'><div class='n'>"+it.heat+"</div><div class='k'>热度</div><div class='heatbar'><i style='--w:"+Math.min(100,it.heat)+"%'></i></div></div>"+
+        "<button class='fav-btn"+(favs.has(it.id)?" on":"")+"' data-fav='"+esc(it.id)+"' aria-label='"+(favs.has(it.id)?"取消收藏":"收藏")+" "+esc(it.title)+"' aria-pressed='"+favs.has(it.id)+"'>"+(favs.has(it.id)?"★":"☆")+"</button>"+
+      "</div>"+
+    "</article>";
+  }).join("");
+  var more=list.length-state.shown;
+  var lm=$("#loadMore");
+  lm.hidden=more<=0;
+  if(more>0)lm.textContent="展开更多信号（还剩 "+more+" 条）↓";
+}
+
+function resetFilters(){
+  state.tab="all";state.win=30;state.query="";state.favOnly=false;state.shown=40;
+  $("#search").value="";syncControls();renderAll();
+}
+function renderBanners(){
+  var h="";
+  var errs=SOURCE_DEFS.filter(function(s){return state.sources[s.id].status==="err";});
+  errs.forEach(function(s){
+    h+="<div class='err-banner' role='alert'><span><b>"+esc(s.label)+"</b> 实时拉取失败："+esc(state.sources[s.id].error)+"。已保留该源快照条目，其余信号不受影响。</span>"+
+       "<button data-retry='"+s.id+"'>重试该源</button></div>";
+  });
+  if(state.widenedNote){
+    h+="<div class='snap-note'>"+esc(state.widenedNote)+"</div>";
+  }
+  if(state.fromSnapshot&&state.seedAt&&!state.loading){
+    var failed=SOURCE_DEFS.filter(function(s){return state.sources[s.id].status==="err";});
+    h+="<div class='snap-note'>当前含构建快照内容（抓取于 "+new Date(state.seedAt).toLocaleString("zh-CN")+"）"+
+      (failed.length?"；实时拉取失败的源："+failed.map(function(s){return esc(s.label);}).join("、")+"，已保留其快照条目，原因见上方逐源提示。":"。")+
+      "点「立即刷新」可重试实时拉取。</div>";
+  }
+  $("#banners").innerHTML=h;
+}
+function renderTicker(){
+  var parts=[];
+  state.essencePicks.forEach(function(p,i){
+    parts.push("<span>精华 0"+(i+1)+" <b>"+esc(p.title)+"</b> <b class='up'>热度 "+p.heat+"</b></span>");
+  });
+  SOURCE_DEFS.forEach(function(s){
+    var st=state.sources[s.id];
+    var cls=st.status==="ok"?"st-ok":st.status==="err"?"st-err":st.status==="load"?"st-load":"";
+    var txt=st.status==="ok"?st.count+" 条":st.status==="err"?"拉取失败 · 已保留快照":st.status==="load"?"拉取中…":"待拉取";
+    parts.push("<span>"+esc(s.label)+" <b class='"+cls+"'>"+txt+"</b></span>");
+  });
+  var newCount=state.items.filter(isNew).length;
+  parts.push("<span>新生信号（7 天内创建）<b class='up'>"+newCount+"</b></span>");
+  parts.push("<span>收藏 <b>"+favs.size+"</b></span><span>已读 <b>"+reads.size+"</b></span>");
+  var sig=parts.join("");
+  if(sig===state.tickerSig)return;
+  state.tickerSig=sig;
+  $("#ticker").innerHTML="<div class='ticker-track'>"+sig+"<span aria-hidden='true' style='display:contents'>"+sig+"</span></div>";
+}
+
+function renderRail(){
+  var obs=observations();
+  $("#railObs").innerHTML=obs.length?obs.map(function(o,i){
+    return "<div class='obs'><h4><span class='no'>观察 "+(i+1)+"</span>"+esc(o.t)+"</h4><p>"+esc(o.p)+"</p><div class='basis'>"+esc(o.basis)+"</div></div>";
+  }).join(""):"<div class='obs'><p>数据到达后生成观察。</p></div>";
+  var counts={};state.items.forEach(function(it){counts[it.cat]=(counts[it.cat]||0)+1;});
+  $("#railCounts").innerHTML=
+    "<div class='stat'><span>信号总数</span><b>"+state.items.length+"</b></div>"+
+    Object.keys(CATS).filter(function(k){return k!=="all";}).map(function(k){
+      return "<div class='stat'><span>"+CATS[k].label+"</span><b>"+(counts[k]||0)+"</b></div>";
+    }).join("")+
+    "<div class='stat'><span>新生（≤7 天）</span><b>"+state.items.filter(isNew).length+"</b></div>"+
+    "<div class='stat'><span>我的收藏</span><b>"+favs.size+"</b></div>";
+  $("#railSources").innerHTML=SOURCE_DEFS.map(function(s){
+    var st=state.sources[s.id];
+    return "<div class='src-row'><span><span class='dot "+st.status+"'></span>"+esc(s.label)+"</span>"+
+      (st.status==="err"?"<button class='src-retry' data-retry='"+s.id+"'>重试</button>":
+       "<span>"+(st.status==="load"?"拉取中":st.count+" 条")+"</span>")+"</div>";
+  }).join("");
+  /* hot words from real tags */
+  var freq={};
+  state.items.forEach(function(it){(it.tags||[]).forEach(function(t){
+    t=String(t).toLowerCase();if(t.length<2||t==="daily-paper")return;freq[t]=(freq[t]||0)+1;
+  });});
+  var words=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,14);
+  $("#hotwords").innerHTML=words.length?words.map(function(w){
+    return "<button class='hotword' data-word='"+esc(w)+"'>"+esc(w)+" <b>"+freq[w]+"</b></button>";
+  }).join(""):"<span class='mono' style='font-size:12px;color:var(--paper-faint)'>数据到达后统计</span>";
+}
+function renderTabs(){
+  var counts={all:state.items.length};
+  state.items.forEach(function(it){counts[it.cat]=(counts[it.cat]||0)+1;});
+  var nav=$("#tabs");
+  nav.innerHTML=Object.keys(CATS).map(function(k){
+    return "<button class='tab' role='tab' data-tab='"+k+"' aria-selected='"+(state.tab===k)+"'>"+CATS[k].label+
+      "<span class='cnt'>"+(counts[k]||0)+"</span></button>";
+  }).join("")+"<span class='tab-ink' id='tabInk'></span>";
+  requestAnimationFrame(function(){
+    var act=nav.querySelector("[aria-selected='true']"),ink=$("#tabInk");
+    if(act&&ink){ink.style.left=act.offsetLeft+"px";ink.style.width=act.offsetWidth+"px";}
+  });
+}
+
+function renderUpdated(){
+  $("#updatedAt").textContent=state.updatedAt?new Date(state.updatedAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"尚未拉取";
+  $("#cacheNote").textContent=state.fromSnapshot?"（缓存快照）":"";
+}
+function renderAll(){
+  var list=filtered();
+  if(!list.length&&state.items.length&&!state.query.trim()&&!state.favOnly){
+    var steps=[1,7,30,0],labels={1:"今日",7:"本周",30:"本月",0:"全部时间"};
+    var fromWin=state.win,idx=steps.indexOf(state.win);
+    while(!list.length&&idx<steps.length-1){idx++;state.win=steps[idx];list=filtered();}
+    if(list.length&&state.win!==fromWin){
+      state.widenedNote="「"+labels[fromWin]+"」时间窗内暂无信号，已自动放宽至「"+labels[state.win]+"」显示 "+list.length+" 条，避免空白页。";
+    }
+    if(!list.length&&state.tab!=="all"){
+      state.tab="all";list=filtered();
+      if(list.length)state.widenedNote="该分类暂无信号，已自动切换到「全部信号」显示 "+list.length+" 条。";
+    }
+    if(list.length)syncControls();
+  }
+  renderTabs();renderLead();renderList(list);renderTicker();renderRail();renderBanners();renderUpdated();
+}
+
+/* ================= drawer ================= */
+function openDrawer(id){
+  var it=state.items.find(function(x){return x.id===id;});
+  if(!it)return;
+  state.drawerId=id;
+  if(!reads.has(id)){reads.add(id);lsSet(READ_KEY,Array.from(reads));}
+  var d=$("#drawer");
+  var cmdLabel=it.cat==="news"?"原文链接":it.sub==="paper"?"arXiv 链接":"一键获取命令";
+  var notes=(it.ed.note?[it.ed.note]:[]).concat(maturityNotes(it));
+  d.innerHTML=
+    "<button class='drawer-close' id='drawerClose' aria-label='关闭详情'>✕</button>"+
+    "<div class='row-meta rise' style='--d:0ms'><span class='cat-tick "+it.cat+"'></span><span>"+esc(catLabel(it))+"</span>"+
+      (state.essenceIds[it.id]?"<span class='badge-ess'>今日精华</span>":"")+
+      (isNew(it)?"<span class='badge-new'>新生</span>":"")+edBadge(it)+
+      "<span>创建 "+dateStr(it.createdAt)+"</span><span>活动 "+ago(it.activityAt)+"</span></div>"+
+    "<h2 class='rise' style='--d:40ms'>"+esc(it.title)+"</h2>"+
+    "<p class='d-pos rise' style='--d:80ms'>"+esc(it.ed.pos)+"</p>"+
+    "<h4>核心优势 · 解决什么问题</h4>"+
+    "<ul class='adv-list'>"+it.ed.adv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+
+    "<div class='d-grid'>"+
+      "<div><div class='k'>适合谁</div><div class='v'>"+esc(it.ed.who)+"</div></div>"+
+      "<div><div class='k'>怎么上手 · 第一步</div><div class='v'>"+esc(it.ed.start)+"</div></div>"+
+    "</div>"+
+    "<h4>"+cmdLabel+"</h4>"+
+    "<div class='cmd'><code id='cmdText'>"+esc(it.cmd)+"</code><button id='copyCmd'>复制</button></div>"+
+    (notes.length?"<h4>注意事项 · 成熟度信号</h4><ul class='note-list'>"+notes.map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+"</ul>":"")+
+    "<details class='orig'><summary>原文简介（核对用，默认折叠）</summary><p>"+esc(it.desc)+"</p>"+
+    ((it.tags&&it.tags.length)?"<div class='tags'>"+it.tags.map(function(t){return "<span class='tag'>"+esc(TOPIC_ZH[String(t).toLowerCase()]||t)+"</span>";}).join("")+"</div>":"")+"</details>"+
+    "<h4>关键数字</h4><div class='d-nums'>"+drawerNums(it)+"</div>"+
+    "<h4>为什么值得看 · 热度证据</h4><p class='why' style='font-size:14.5px'>"+whyText(it)+"</p>"+
+    "<h4>热度评分构成 · 总分 "+it.heat+" / 100</h4>"+
+    (it.scoreParts||[]).map(function(p){
+      return "<div class='score-row'><span>"+esc(p.label)+"<br><span class='raw'>原始值："+esc(p.raw)+"</span></span>"+
+        "<span class='pts'>+"+p.pts+" / "+p.max+"</span>"+
+        "<span class='score-bar'><i style='--w:"+Math.min(100,p.max?p.pts/p.max*100:0)+"%'></i></span></div>";
+    }).join("")+
+    "<p class='mono' style='font-size:11px;color:var(--paper-faint)'>评分由上列真实字段按对数刻度合成，无黑箱项；增速为「总量÷年龄」的代理指标，非官方数据。</p>"+
+    "<div class='drawer-actions'>"+
+      "<a class='btn primary' href='"+esc(it.url)+"' target='_blank' rel='noopener'>打开原站 ↗</a>"+
+      (it.hnUrl?"<a class='btn' href='"+esc(it.hnUrl)+"' target='_blank' rel='noopener'>HN 讨论 ↗</a>":"")+
+      "<button class='btn' data-fav='"+esc(it.id)+"' aria-pressed='"+favs.has(it.id)+"'>"+(favs.has(it.id)?"★ 已收藏":"☆ 收藏")+"</button>"+
+    "</div>";
+  d.hidden=false;
+  requestAnimationFrame(function(){d.classList.add("open");$("#scrim").classList.add("open");});
+  $("#drawerClose").addEventListener("click",closeDrawer);
+  $("#copyCmd").addEventListener("click",function(){
+    var btn=this;
+    function done(){btn.textContent="已复制 ✓";setTimeout(function(){btn.textContent="复制";},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(it.cmd).then(done).catch(function(){fallbackCopy(it.cmd);done();});
+    }else{fallbackCopy(it.cmd);done();}
+  });
+  state.animateList=false;renderList(filtered());renderTicker();
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();
+}
+function drawerNums(it){
+  var pairs=[];
+  if(it.cat==="gh"||it.cat==="skill")pairs=[["星标",fmtFull(it.stars)],["复刻（Fork）",fmtFull(it.forks)],["语言",it.language||"—"],["作者",it.owner||"—"],["创建",dateStr(it.createdAt)],["最近推送",ago(it.activityAt)]];
+  else if(it.cat==="model")pairs=[["下载（30天）",fmtFull(it.downloads)],["点赞",fmtFull(it.likes)],["趋势分",fmt(Math.round(it.trending||0))],["任务",PIPE_ZH[it.pipeline]||it.pipeline||"—"],["创建",dateStr(it.createdAt)],["更新",ago(it.activityAt)]];
+  else if(it.sub==="space")pairs=[["点赞",fmtFull(it.likes)],["趋势分",fmt(Math.round(it.trending||0))],["创建",dateStr(it.createdAt)],["更新",ago(it.activityAt)]];
+  else if(it.sub==="paper")pairs=[["点赞",fmtFull(it.likes)],["作者数",fmtFull(it.authors)],["发表",dateStr(it.createdAt)],["入选每日",ago(it.activityAt)]];
+  else pairs=[["HN 分",fmtFull(it.points)],["评论",fmtFull(it.comments)],["来源",it.domain||"—"],["发布",ago(it.activityAt)]];
+  return pairs.map(function(p){return "<div><div class='v'>"+esc(p[1])+"</div><div class='k'>"+esc(p[0])+"</div></div>";}).join("");
+}
+function closeDrawer(){
+  var d=$("#drawer");d.classList.remove("open");$("#scrim").classList.remove("open");
+  state.drawerId=null;
+  setTimeout(function(){d.hidden=true;},260);
+}
+
+/* ================= controls ================= */
+function syncControls(){
+  document.querySelectorAll("#windowSeg button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.win===state.win);});
+  document.querySelectorAll("#sortSeg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.sort===state.sort);});
+  $("#favToggle").setAttribute("aria-pressed",state.favOnly);
+  $("#densityToggle").setAttribute("aria-pressed",state.compact);
+  $("#densityToggle").textContent=state.compact?"舒展阅读":"紧凑扫描";
+  document.body.classList.toggle("compact",state.compact);
+}
+function toggleFav(id){
+  if(favs.has(id))favs.delete(id);else favs.add(id);
+  lsSet(FAV_KEY,Array.from(favs));
+  renderAll();
+  if(state.drawerId===id)openDrawer(id);
+}
+document.addEventListener("click",function(e){
+  var fav=e.target.closest("[data-fav]");
+  if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return;}
+  var open=e.target.closest("[data-open]");
+  if(open){openDrawer(open.dataset.open);return;}
+  var retry=e.target.closest("[data-retry]");
+  if(retry){runSource(retry.dataset.retry).then(function(){state.fromSnapshot=!SOURCE_DEFS.every(function(s){return state.sources[s.id].status==="ok";});renderAll();});return;}
+  var word=e.target.closest("[data-word]");
+  if(word){state.query=word.dataset.word;$("#search").value=state.query;state.shown=40;renderAll();
+    $("#toolbar").scrollIntoView({behavior:"smooth"});return;}
+  var tab=e.target.closest("[data-tab]");
+  if(tab){state.tab=tab.dataset.tab;state.widenedNote="";state.shown=40;state.focusIdx=-1;state.animateList=true;renderAll();return;}
+  var row=e.target.closest("[data-row]");
+  if(row){state.focusIdx=+row.dataset.idx;openDrawer(row.dataset.row);}
+});
+$("#windowSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  state.win=+b.dataset.win;state.widenedNote="";state.shown=40;state.focusIdx=-1;state.animateList=true;syncControls();renderAll();
+});
+$("#sortSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  state.sort=b.dataset.sort;state.focusIdx=-1;state.animateList=true;syncControls();renderAll();
+});
+var searchTimer=null;
+$("#search").addEventListener("input",function(){
+  clearTimeout(searchTimer);var v=this.value;
+  searchTimer=setTimeout(function(){state.query=v;state.shown=40;state.focusIdx=-1;state.animateList=true;renderAll();},160);
+});
+$("#favToggle").addEventListener("click",function(){state.favOnly=!state.favOnly;state.shown=40;state.animateList=true;syncControls();renderAll();});
+$("#densityToggle").addEventListener("click",function(){state.compact=!state.compact;syncControls();});
+$("#loadMore").addEventListener("click",function(){state.shown+=40;state.animateList=true;renderList(filtered());});
+$("#refreshBtn").addEventListener("click",function(){refreshAll(true);});
+$("#scrim").addEventListener("click",closeDrawer);
+$("#exportBtn").addEventListener("click",function(){
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="ai-frontier-observatory.html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+document.addEventListener("keydown",function(e){
+  var typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==="Escape"){if(state.drawerId)closeDrawer();else if(typing)document.activeElement.blur();return;}
+  if(typing)return;
+  if(e.key==="/"){e.preventDefault();$("#search").focus();return;}
+  var list=filtered();
+  if(e.key==="j"||e.key==="k"){
+    e.preventDefault();
+    state.focusIdx=e.key==="j"?Math.min(list.length-1,state.focusIdx+1):Math.max(0,state.focusIdx-1);
+    if(state.focusIdx>=state.shown)state.shown=state.focusIdx+20;
+    state.animateList=false;renderList(list);
+    var row=document.querySelector("[data-idx='"+state.focusIdx+"']");
+    if(row)row.scrollIntoView({block:"center",behavior:"smooth"});
+    else if(state.focusIdx===0)$("#lead").scrollIntoView({behavior:"smooth"});
+  }else if(e.key==="Enter"&&state.focusIdx>=0&&list[state.focusIdx]){
+    openDrawer(list[state.focusIdx].id);
+  }else if(e.key==="f"&&state.focusIdx>=0&&list[state.focusIdx]){
+    toggleFav(list[state.focusIdx].id);
+  }
+});
+
+/* ================= boot ================= */
+(function boot(){
+  var now=new Date();
+  var start=new Date(now.getFullYear(),0,0);
+  var issue=Math.floor((now-start)/864e5);
+  var week=["日","一","二","三","四","五","六"][now.getDay()];
+  $("#issueLine").textContent=now.getFullYear()+" 年 "+(now.getMonth()+1)+" 月 "+now.getDate()+" 日 · 星期"+week+" · 第 "+issue+" 期";
+  syncControls();
+  loadSeed(); /* snapshot first: page always has content, even offline */
+  renderAll();
+  var cache=loadCache(); /* only replaces seed when newer than snapshot */
+  renderAll();
+  if(!cache||Date.now()-cache.ts>CACHE_TTL||cache.ts<=state.seedAt){
+    refreshAll(false); /* then live-refresh each source; failures keep snapshot */
+  }
+})();
+</script>
+</body>
+</html>
