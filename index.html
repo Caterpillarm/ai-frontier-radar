@@ -113,7 +113,7 @@ a{color:inherit}
 .rail .stat b{color:var(--paper)}
 .src-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;padding:6px 0;border-bottom:1px dotted var(--line);color:var(--paper-dim)}
 .src-row .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;background:var(--paper-faint)}
-.src-row .dot.ok{background:var(--ok)} .src-row .dot.err{background:var(--err)} .src-row .dot.load{background:var(--warn)}
+.src-row .dot.ok{background:var(--ok)} .src-row .dot.err{background:var(--err)} .src-row .dot.load{background:var(--warn)} .src-row .dot.snap{background:var(--warn)}
 .src-retry{color:var(--signal);font-family:var(--mono);font-size:11px;text-decoration:underline;padding:4px 2px;min-height:36px}
 .hotwords{display:flex;flex-wrap:wrap;gap:6px}
 .hotword{border:1px solid var(--line-strong);padding:5px 10px;font-family:var(--mono);font-size:11.5px;color:var(--paper-dim);min-height:36px}
@@ -324,11 +324,11 @@ details.orig p{color:var(--paper-faint);font-size:13px;line-height:1.65;margin:6
     </div>
     <h1>前沿观测日志<span class="dot">.</span><br><span class="en">AI FRONTIER</span></h1>
     <div class="mast-sub">
-      <p>每天打开一次，先看编辑加工过的今日精华：每个项目是做什么的、优势在哪、适合谁、怎么上手，一句话说清。再往下是完整信号列表。打开先展示最近一次真实快照保证有内容，再实时拉取公开接口刷新；某个源拉取失败时保留该源快照并标注原因。</p>
+      <p>每天打开一次，先看编辑加工过的今日精华：每个项目是做什么的、优势在哪、适合谁、怎么上手，一句话说清。再往下是完整信号列表。数据每日由 GitHub Actions 抓取 GitHub、Hugging Face 与 Hacker News 生成；无每日数据时显示内嵌快照，来源与抓取时间见右侧。</p>
       <div class="updated">
-        <div>最后更新 <span class="t" id="updatedAt">尚未拉取</span></div>
+        <div>数据更新于 <span class="t" id="updatedAt">—</span></div>
         <div id="cacheNote"></div>
-        <button class="refresh-btn" id="refreshBtn" aria-label="立即刷新全部数据源"><span class="ric">↻</span> 立即刷新</button>
+        <button class="refresh-btn" id="refreshBtn" aria-label="重新加载每日数据并尝试实时拉取"><span class="ric">↻</span> 刷新数据</button>
       </div>
     </div>
   </header>
@@ -405,7 +405,7 @@ details.orig p{color:var(--paper-faint);font-size:13px;line-height:1.65;margin:6
         数据源：<a href="https://docs.github.com/en/rest/search" target="_blank" rel="noopener">GitHub Search API</a> ·
         <a href="https://huggingface.co/docs/hub/api" target="_blank" rel="noopener">Hugging Face API</a> ·
         <a href="https://hn.algolia.com/api" target="_blank" rel="noopener">Hacker News Algolia API</a><br>
-        收藏、已读与缓存仅保存在本机浏览器。GitHub 未认证搜索限流 10 次/分钟，本页已合并请求并复用 20 分钟缓存。
+        数据来源口径：优先同源 data.json（GitHub Actions 每日抓取，GitHub Pages 部署）；其次内嵌快照；外部接口直连仅作增强尝试，失败静默保留现有数据。Muse 分享页的安全策略不允许页面向外部接口发请求，在该环境显示快照属预期。收藏与已读仅保存在本机浏览器。
       </div>
       <button class="export-btn" id="exportBtn">下载单文件版 · 可部署到 Vercel / Netlify</button>
     </div>
@@ -423,7 +423,7 @@ var FAV_KEY="frontier-observatory-favs-v1";
 var READ_KEY="frontier-observatory-read-v1";
 var CACHE_TTL=20*60*1000;
 var state={
-  items:[], sources:{}, updatedAt:null, fromSnapshot:false, seedAt:null, widenedNote:"",
+  items:[], sources:{}, updatedAt:null, fromSnapshot:true, seedAt:null, widenedNote:"", origin:"snapshot", liveOk:0,
   tab:"all", win:30, sort:"heat", query:"", favOnly:false, compact:false,
   focusIdx:-1, shown:40, loading:false, drawerId:null, animateList:true, essenceSig:"", essenceIds:{}, essencePicks:[], tickerSig:""
 };
@@ -690,7 +690,7 @@ function countUp(scope){
 /* ================= fetching ================= */
 function fetchJSON(url,timeoutMs){
   var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||12000):null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||6000):null;
   return fetch(url,{signal:ctrl?ctrl.signal:undefined,headers:{"Accept":"application/json"}})
     .then(function(r){
       if(timer)clearTimeout(timer);
@@ -698,8 +698,8 @@ function fetchJSON(url,timeoutMs){
       if(!r.ok)throw new Error("HTTP "+r.status);
       return r.json();
     }).catch(function(e){if(timer)clearTimeout(timer);
-      if(e&&e.name==="AbortError")throw new Error("请求超时（12 秒无响应，网络可能不可达）");
-      if(e instanceof TypeError)throw new Error("网络请求被拦截或不可达（Failed to fetch，常见于跨域策略 CSP / 网络限制）");
+      if(e&&e.name==="AbortError")throw new Error("请求超时（6 秒无响应）");
+      if(e instanceof TypeError)throw new Error("外部请求被页面环境拦截或不可达（Failed to fetch）");
       throw e;});
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
@@ -831,9 +831,19 @@ function fetchNews(){
 }
 var FETCHERS={gh:fetchGitHub,skill:fetchSkills,model:fetchModels,space:fetchSpaces,paper:fetchPapers,news:fetchNews};
 
-function setSource(id,status,count,error){
-  state.sources[id]={status:status,count:count||0,error:error||""};
+function setSource(id,status,count,error,path,at){
+  var prev=state.sources[id]||{};
+  state.sources[id]={status:status,count:count||0,error:error||"",
+    path:path||prev.path||"快照",at:at||prev.at||state.updatedAt};
   renderTicker();renderRail();
+}
+function originLabel(){
+  var t=state.updatedAt?new Date(state.updatedAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+  if(state.origin==="actions")return "GitHub Actions 每日抓取 · "+t;
+  if(state.origin==="live")return "实时拉取 · "+t;
+  if(state.origin==="mixed")return "部分实时 · 其余为"+(state.baseOrigin==="actions"?"每日抓取":"快照")+"数据 · "+t;
+  if(state.origin==="cache")return "本机缓存 · 抓取于 "+t;
+  return "快照数据 · 抓取于 "+t;
 }
 function runSource(id){
   setSource(id,"load",state.sources[id].count);
@@ -841,10 +851,11 @@ function runSource(id){
     items=(items||[]).filter(function(it){return it&&it.id&&it.title;});
     if(!items.length)throw new Error("接口返回 0 条，已保留快照");
     state.items=state.items.filter(function(it){return it.sub!==id&&!(id==="gh"&&it.cat==="gh")&&!(id==="skill"&&it.cat==="skill");}).concat(items);
-    setSource(id,"ok",items.length);
+    setSource(id,"ok",items.length,"","实时直连",Date.now());
     return true;
   }).catch(function(e){
-    setSource(id,"err",state.sources[id].count,e.message||String(e));
+    /* silent: enhancement only — keep current data, keep its origin label */
+    setSource(id,state.sources[id].count?"snap":"idle",state.sources[id].count,e.message||String(e));
     return false;
   });
 }
@@ -858,10 +869,12 @@ function refreshAll(force){
   var others=["model","space","paper","news"].map(runSource);
   return Promise.all([ghChain].concat(others)).then(function(){
     state.loading=false;btn.disabled=false;btn.classList.remove("spin");
-    var anyOk=SOURCE_DEFS.some(function(s){return state.sources[s.id].status==="ok";});
-    var allOk=SOURCE_DEFS.every(function(s){return state.sources[s.id].status==="ok";});
-    state.fromSnapshot=!allOk;
-    if(anyOk){
+    var okCount=SOURCE_DEFS.filter(function(s){return state.sources[s.id].status==="ok";}).length;
+    state.liveOk=okCount;
+    state.fromSnapshot=okCount<SOURCE_DEFS.length;
+    if(okCount){
+      if(state.origin!=="live"&&state.origin!=="mixed")state.baseOrigin=state.origin;
+      state.origin=okCount===SOURCE_DEFS.length?"live":"mixed";
       state.updatedAt=Date.now();
       lsSet(CACHE_KEY,{ts:state.updatedAt,items:state.items});
     }
@@ -874,21 +887,93 @@ function loadSeed(){
     state.seedAt=new Date(SEED.fetchedAt).getTime();
     state.updatedAt=state.seedAt;state.fromSnapshot=true;
     SOURCE_DEFS.forEach(function(s){
-      state.sources[s.id]={status:"idle",count:state.items.filter(function(it){return it.sub===s.id;}).length,error:""};
+      state.sources[s.id]={status:"snap",count:state.items.filter(function(it){return it.sub===s.id;}).length,error:"",path:"内嵌快照",at:state.seedAt};
     });
   }catch(e){state.items=[];}
 }
 function loadCache(){
   var c=lsGet(CACHE_KEY,null);
   if(c&&c.items&&c.items.length&&(!state.seedAt||c.ts>state.seedAt)){
-    state.items=c.items.map(function(it){return enrich(it);});state.updatedAt=c.ts;state.fromSnapshot=true;
+    state.items=c.items.map(function(it){return enrich(it);});state.updatedAt=c.ts;state.fromSnapshot=true;state.origin="cache";
     SOURCE_DEFS.forEach(function(s){
       var n=c.items.filter(function(it){return it.sub===s.id;}).length;
-      state.sources[s.id]={status:n?"ok":"idle",count:n,error:""};
+      state.sources[s.id]={status:n?"snap":"idle",count:n,error:"",path:"本机缓存",at:c.ts};
     });
     return c;
   }
   return null;
+}
+
+/* ================= daily data.json (GitHub Actions) =================
+   Priority: 1) same-origin data.json generated daily by GitHub Actions
+   (GitHub Pages deployment)  2) embedded seed snapshot  3) direct external
+   API fetch as silent enhancement only.
+   data.json format:
+   { generated_at: ISO8601,
+     sources: { github|skill|model|spaces|papers|news:
+       { status: "ok"|"error", items: [ {
+           id, source, title, url, description,
+           created_at, updated_at,
+           metrics: {stars,forks,downloads,likes,points,comments,trending},
+           language, topics: [], pipeline_tag,
+           owner?, domain?, authors?, hn_url?, cmd? } ] } } }
+   Editorial (Chinese) fields merge by id, then by URL; new items get the
+   rule-based Chinese auto summary via enrich(). A source with no items
+   keeps its current (snapshot) items instead of blanking. */
+var DATA_SOURCE_MAP={github:["gh","gh"],gh:["gh","gh"],skill:["skill","skill"],
+  model:["model","model"],spaces:["space","space"],space:["space","space"],
+  papers:["space","paper"],paper:["space","paper"],news:["news","news"]};
+function dataItem(raw,cat,sub,urlToId){
+  var m=raw.metrics||{};
+  var id=raw.id&&String(raw.id).indexOf(":")>-1?String(raw.id):sub+":"+(raw.id||raw.title);
+  if(urlToId[raw.url])id=urlToId[raw.url]; /* keep editorial + favorites */
+  var domain=raw.domain||"";
+  if(!domain&&cat==="news"){try{domain=new URL(raw.url).hostname.replace(/^www\./,"");}catch(e){}}
+  var cmd=raw.cmd||raw.command||"";
+  if(!cmd){
+    if(cat==="gh"||cat==="skill")cmd="git clone "+raw.url+".git";
+    else if(cat==="model")cmd="hf download "+raw.title;
+    else if(sub==="space")cmd="git clone "+raw.url;
+    else cmd=raw.url;
+  }
+  return scoreItem({
+    id:id,cat:cat,sub:sub,title:raw.title,
+    desc:raw.description||raw.desc||"（未填写简介）",url:raw.url,
+    hnUrl:raw.hn_url||raw.hnUrl||"",
+    createdAt:raw.created_at||raw.createdAt,activityAt:raw.updated_at||raw.updatedAt||raw.created_at,
+    stars:m.stars||0,forks:m.forks||0,downloads:m.downloads||0,likes:m.likes||0,
+    points:m.points||0,comments:m.comments||0,
+    trending:m.trending||raw.trending_score||0,authors:raw.authors||0,
+    language:raw.language||"",pipeline:raw.pipeline_tag||raw.pipeline||"",
+    tags:(raw.topics||raw.tags||[]).slice(0,6),owner:raw.owner||"",domain:domain,cmd:cmd
+  });
+}
+function loadDailyData(){
+  return fetchJSON("data.json",6000).then(function(data){
+    if(!data||!data.sources)throw new Error("data.json 格式不符");
+    var genAt=new Date(data.generated_at).getTime();
+    if(isNaN(genAt))throw new Error("data.json 缺 generated_at");
+    if(state.updatedAt&&genAt<=state.updatedAt)return false; /* snapshot/cache is newer */
+    var urlToId={};
+    SEED.items.forEach(function(it){if(it.url)urlToId[it.url]=it.id;});
+    state.items.forEach(function(it){if(it.url&&!urlToId[it.url])urlToId[it.url]=it.id;});
+    var applied=0;
+    Object.keys(data.sources).forEach(function(key){
+      var map=DATA_SOURCE_MAP[key];if(!map)return;
+      var src=data.sources[key]||{},rawItems=src.items||[];
+      if(!rawItems.length)return; /* keep snapshot items for this source */
+      var items=rawItems.filter(function(r){return r&&r.title&&r.url;})
+        .map(function(r){return dataItem(r,map[0],map[1],urlToId);});
+      if(!items.length)return;
+      state.items=state.items.filter(function(it){return it.sub!==map[1];}).concat(items);
+      state.sources[map[1]]={status:"snap",count:items.length,error:"",path:"Actions 每日抓取",at:genAt};
+      applied++;
+    });
+    if(!applied)return false;
+    state.updatedAt=genAt;state.origin="actions";state.fromSnapshot=false;state.liveOk=0;
+    renderAll();
+    return true;
+  }).catch(function(){return false;}); /* silent: fall back to snapshot */
 }
 
 /* ================= filtering ================= */
@@ -1046,19 +1131,19 @@ function resetFilters(){
 }
 function renderBanners(){
   var h="";
-  var errs=SOURCE_DEFS.filter(function(s){return state.sources[s.id].status==="err";});
-  errs.forEach(function(s){
-    h+="<div class='err-banner' role='alert'><span><b>"+esc(s.label)+"</b> 实时拉取失败："+esc(state.sources[s.id].error)+"。已保留该源快照条目，其余信号不受影响。</span>"+
-       "<button data-retry='"+s.id+"'>重试该源</button></div>";
-  });
-  if(state.widenedNote){
-    h+="<div class='snap-note'>"+esc(state.widenedNote)+"</div>";
-  }
-  if(state.fromSnapshot&&state.seedAt&&!state.loading){
-    var failed=SOURCE_DEFS.filter(function(s){return state.sources[s.id].status==="err";});
-    h+="<div class='snap-note'>当前含构建快照内容（抓取于 "+new Date(state.seedAt).toLocaleString("zh-CN")+"）"+
-      (failed.length?"；实时拉取失败的源："+failed.map(function(s){return esc(s.label);}).join("、")+"，已保留其快照条目，原因见上方逐源提示。":"。")+
-      "点「立即刷新」可重试实时拉取。</div>";
+  if(state.widenedNote)h+="<div class='snap-note'>"+esc(state.widenedNote)+"</div>";
+  if(!state.loading){
+    var when=state.updatedAt?new Date(state.updatedAt).toLocaleString("zh-CN"):"—";
+    var note;
+    if(state.origin==="actions")
+      note="数据更新于 "+when+"（GitHub Actions 每日抓取 data.json），共 "+state.items.length+" 条；中文编辑加工按条目匹配保留，新条目为自动摘要。";
+    else if(state.origin==="live")
+      note="实时数据 · 拉取于 "+when+"，共 "+state.items.length+" 条。";
+    else if(state.origin==="mixed")
+      note="部分数据源已实时更新（"+state.liveOk+"/6），其余保留"+(state.baseOrigin==="actions"?"每日抓取":"快照")+"数据 · "+when+"，共 "+state.items.length+" 条。";
+    else
+      note="快照数据 · 抓取于 "+when+"，共 "+state.items.length+" 条（6 个数据源齐全）。每日数据 data.json 由 GitHub Actions 生成并随 GitHub Pages 部署；当前环境未取到 data.json 时显示此快照。";
+    h+="<div class='snap-note'>"+esc(note)+"</div>";
   }
   $("#banners").innerHTML=h;
 }
@@ -1069,8 +1154,8 @@ function renderTicker(){
   });
   SOURCE_DEFS.forEach(function(s){
     var st=state.sources[s.id];
-    var cls=st.status==="ok"?"st-ok":st.status==="err"?"st-err":st.status==="load"?"st-load":"";
-    var txt=st.status==="ok"?st.count+" 条":st.status==="err"?"拉取失败 · 已保留快照":st.status==="load"?"拉取中…":"待拉取";
+    var cls=st.status==="ok"?"st-ok":st.status==="load"?"st-load":"";
+    var txt=st.status==="ok"?"实时 · "+st.count+" 条":st.status==="load"?"拉取中…":st.count+" 条 · "+(st.path||"快照");
     parts.push("<span>"+esc(s.label)+" <b class='"+cls+"'>"+txt+"</b></span>");
   });
   var newCount=state.items.filter(isNew).length;
@@ -1098,8 +1183,7 @@ function renderRail(){
   $("#railSources").innerHTML=SOURCE_DEFS.map(function(s){
     var st=state.sources[s.id];
     return "<div class='src-row'><span><span class='dot "+st.status+"'></span>"+esc(s.label)+"</span>"+
-      (st.status==="err"?"<button class='src-retry' data-retry='"+s.id+"'>重试</button>":
-       "<span>"+(st.status==="load"?"拉取中":st.count+" 条")+"</span>")+"</div>";
+      "<span>"+(st.status==="load"?"拉取中…":st.count+" 条 · "+esc(st.path||"快照"))+"</span></div>";
   }).join("");
   /* hot words from real tags */
   var freq={};
@@ -1127,7 +1211,7 @@ function renderTabs(){
 
 function renderUpdated(){
   $("#updatedAt").textContent=state.updatedAt?new Date(state.updatedAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"尚未拉取";
-  $("#cacheNote").textContent=state.fromSnapshot?"（缓存快照）":"";
+  $("#cacheNote").textContent=originLabel();
 }
 function renderAll(){
   var list=filtered();
@@ -1266,7 +1350,7 @@ $("#search").addEventListener("input",function(){
 $("#favToggle").addEventListener("click",function(){state.favOnly=!state.favOnly;state.shown=40;state.animateList=true;syncControls();renderAll();});
 $("#densityToggle").addEventListener("click",function(){state.compact=!state.compact;syncControls();});
 $("#loadMore").addEventListener("click",function(){state.shown+=40;state.animateList=true;renderList(filtered());});
-$("#refreshBtn").addEventListener("click",function(){refreshAll(true);});
+$("#refreshBtn").addEventListener("click",function(){loadDailyData().then(function(){return refreshAll(true);});});
 $("#scrim").addEventListener("click",closeDrawer);
 $("#exportBtn").addEventListener("click",function(){
   var html="<!doctype html>\n"+document.documentElement.outerHTML;
@@ -1305,13 +1389,15 @@ document.addEventListener("keydown",function(e){
   var week=["日","一","二","三","四","五","六"][now.getDay()];
   $("#issueLine").textContent=now.getFullYear()+" 年 "+(now.getMonth()+1)+" 月 "+now.getDate()+" 日 · 星期"+week+" · 第 "+issue+" 期";
   syncControls();
-  loadSeed(); /* snapshot first: page always has content, even offline */
+  loadSeed(); /* embedded snapshot first: page always has content */
   renderAll();
-  var cache=loadCache(); /* only replaces seed when newer than snapshot */
+  loadCache(); /* only replaces seed when newer than snapshot */
   renderAll();
-  if(!cache||Date.now()-cache.ts>CACHE_TTL||cache.ts<=state.seedAt){
-    refreshAll(false); /* then live-refresh each source; failures keep snapshot */
-  }
+  /* 1) same-origin daily data.json (Actions/Pages); 2) silent live
+     enhancement. Both fail silently — snapshot stays, no error banners. */
+  loadDailyData().then(function(applied){
+    if(!applied)refreshAll(false);
+  });
 })();
 </script>
 </body>

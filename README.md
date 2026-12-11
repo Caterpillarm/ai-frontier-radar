@@ -4,9 +4,10 @@
 
 ## 使用
 
-- 直接用浏览器打开 `index.html`，或把本仓库开启 GitHub Pages 后访问站点根目录。
-- 零依赖、单文件。打开页面时在浏览器端实时拉取各数据源的公开 API，无需后端、无需密钥。
-- 收藏与已读状态保存在浏览器 localStorage；数据源失败时逐源提示重试，并回退到最近一次缓存快照（标注时间）。
+- 线上访问：GitHub Pages 站点根目录（仓库 Settings → Pages → Deploy from a branch `main` / root）。
+- 数据更新：GitHub Actions 每天北京时间 08:30 运行 `scripts/fetch-data.mjs` 抓取 6 个数据源，生成同源 `data.json` 并提交；也可在 Actions 页手动触发「每日更新资讯数据」。
+- 页面优先读取同源 `data.json`，取不到时显示内嵌快照（标注抓取时间），外部 API 直连仅作静默增强。
+- 直接用浏览器打开 `index.html` 也可看内嵌快照。收藏与已读状态保存在浏览器 localStorage。
 
 ## 功能
 
