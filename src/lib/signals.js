@@ -1,0 +1,296 @@
+// 信号模型：分类、热度评分、中文编辑加工/自动摘要、今日精华与观察。
+// 逻辑与 v1 单文件版保持一致，见 README「评分与选题」。
+import { fmt, fmtFull, daysAgo, ago, dateStr } from './format.js';
+import EDITORIAL_ZH from '../data/editorial-zh.json';
+import topics from '../data/topics.json';
+
+export const TOPIC_ZH = topics.topicZh;
+export const PIPE_ZH = topics.pipeZh;
+
+export const CATS = {
+  all: { label: '全部信号' },
+  gh: { label: 'GitHub 项目' },
+  skill: { label: 'SKILL' },
+  model: { label: '开源模型' },
+  space: { label: 'Spaces 与论文' },
+  news: { label: 'AI 资讯' },
+};
+export const SOURCE_DEFS = [
+  { id: 'gh', label: 'GitHub 项目' },
+  { id: 'skill', label: 'GitHub SKILL' },
+  { id: 'model', label: 'HF 模型' },
+  { id: 'space', label: 'HF Spaces' },
+  { id: 'paper', label: 'HF 每日论文' },
+  { id: 'news', label: 'Hacker News' },
+];
+export function catLabel(it) {
+  return it.sub === 'paper' ? '每日论文' : it.sub === 'space' ? 'HF 在线演示' : CATS[it.cat].label;
+}
+export function isNew(it) { return daysAgo(it.createdAt) <= 7; }
+
+function logScore(v, max) {
+  if (!v || v <= 0) return 0;
+  return Math.min(max, (Math.log10(v + 1) / Math.log10(1e6)) * max);
+}
+function recencyScore(d, max, halfLifeDays) {
+  return max * Math.pow(0.5, daysAgo(d) / halfLifeDays);
+}
+
+export function scoreItem(it) {
+  const parts = [];
+  const add = (label, raw, pts, max) => parts.push({ label, raw, pts: Math.round(pts * 10) / 10, max });
+  if (it.cat === 'gh' || it.cat === 'skill') {
+    const ageD = Math.max(1, daysAgo(it.createdAt));
+    const vel = it.stars / ageD;
+    add('星标规模', fmtFull(it.stars) + ' ★', logScore(it.stars, 34), 34);
+    add('星标增速代理（星标÷年龄）', fmt(Math.round(vel)) + ' ★/天', Math.min(30, (Math.log10(vel + 1) / Math.log10(3000)) * 30), 30);
+    add('复刻（Fork）参与度', fmtFull(it.forks) + ' forks', logScore(it.forks, 12), 12);
+    add('近期活跃（最近推送）', ago(it.activityAt), recencyScore(it.activityAt, 14, 5), 14);
+    add('新生加成（创建 ≤30 天）', Math.round(ageD) + ' 天前创建', ageD <= 30 ? 10 * (1 - ageD / 30) : 0, 10);
+  } else if (it.cat === 'model') {
+    add('下载量（近 30 天）', fmtFull(it.downloads), logScore(it.downloads, 34), 34);
+    add('社区点赞', fmtFull(it.likes) + ' ♥', logScore(it.likes, 22), 22);
+    add('HF 趋势分', fmt(Math.round(it.trending || 0)), Math.min(30, (Math.log10((it.trending || 0) + 1) / Math.log10(5000)) * 30), 30);
+    add('近期更新', ago(it.activityAt), recencyScore(it.activityAt, 14, 10), 14);
+  } else if (it.sub === 'space') {
+    add('社区点赞', fmtFull(it.likes) + ' ♥', logScore(it.likes, 36), 36);
+    add('HF 趋势分', fmt(Math.round(it.trending || 0)), Math.min(40, (Math.log10((it.trending || 0) + 1) / Math.log10(600)) * 40), 40);
+    add('近期更新', ago(it.activityAt), recencyScore(it.activityAt, 24, 10), 24);
+  } else if (it.sub === 'paper') {
+    add('社区点赞', fmtFull(it.likes) + ' ♥', logScore(it.likes, 44), 44);
+    add('发表新鲜度', ago(it.activityAt), recencyScore(it.activityAt, 36, 3), 36);
+    add('作者规模', fmtFull(it.authors) + ' 位作者', Math.min(20, (it.authors || 0) * 2), 20);
+  } else if (it.cat === 'news') {
+    add('HN 热度分', fmtFull(it.points) + ' 分', Math.min(44, (Math.log10((it.points || 0) + 1) / Math.log10(1500)) * 44), 44);
+    add('讨论量（评论）', fmtFull(it.comments) + ' 条评论', Math.min(30, (Math.log10((it.comments || 0) + 1) / Math.log10(1200)) * 30), 30);
+    add('发布新鲜度', ago(it.activityAt), recencyScore(it.activityAt, 26, 2.5), 26);
+  }
+  it.scoreParts = parts;
+  it.heat = Math.round(parts.reduce((a, p) => a + p.pts, 0));
+  it.scale = it.stars || it.downloads || it.likes || it.points || 0;
+  return enrich(it);
+}
+
+export function whyText(it) {
+  const bits = [];
+  if (it.cat === 'gh' || it.cat === 'skill') {
+    const ageD = Math.max(1, Math.round(daysAgo(it.createdAt)));
+    if (ageD <= 30) bits.push(`创建仅 ${ageD} 天，已积累 ${fmtFull(it.stars)} ★（约 ${fmt(Math.round(it.stars / ageD))} ★/天）`);
+    else bits.push(`老牌项目仍在活跃：${fmtFull(it.stars)} ★，最近推送于 ${ago(it.activityAt)}`);
+    if (it.forks > 100) bits.push(`${fmtFull(it.forks)} 次复刻（Fork）说明有人在真正拿它改东西`);
+    if (it.language) bits.push(`主要语言 ${it.language}`);
+  } else if (it.cat === 'model') {
+    bits.push(`近 30 天下载 ${fmtFull(it.downloads)} 次，社区点赞 ${fmtFull(it.likes)}`);
+    if (it.trending > 100) bits.push(`HF 趋势分 ${fmt(Math.round(it.trending))}，正处在上升通道`);
+    if (it.pipeline) bits.push(`任务类型 ${it.pipeline}`);
+  } else if (it.sub === 'space') {
+    bits.push(`可直接在浏览器里试玩的在线 Demo，点赞 ${fmtFull(it.likes)}，趋势分 ${fmt(Math.round(it.trending || 0))}`);
+  } else if (it.sub === 'paper') {
+    bits.push(`入选 Hugging Face 每日论文，${fmtFull(it.authors)} 位作者，发表于 ${ago(it.activityAt)}`);
+  } else if (it.cat === 'news') {
+    bits.push(`在 Hacker News 拿到 ${fmtFull(it.points)} 分与 ${fmtFull(it.comments)} 条评论，讨论热度本身就是信号`);
+    if (it.domain) bits.push(`来源 ${it.domain}`);
+  }
+  return bits.join('；') + '。';
+}
+
+/* ---------- 中文编辑加工 / 自动摘要 ---------- */
+const ESSENCE_BOOST = {
+  'gh:alesha-pro/llm.asm': 18, 'gh:pierridotite/mobile-agent-testers': 8,
+  'model:Qwen/Qwen4-35B-A3B': 6, 'skill:anthropics/skills': 12, 'skill:mattpocock/skills': 10,
+  'paper:2612.17246': 6, 'gh:opensetlabs/openset-llm': 5, 'model:Lightricks/LTX-2.5': 4,
+  'gh:HKUDS/Game-Anything': 6, 'gh:51bodila/all-uncensored-ai': -10,
+};
+const ESSENCE_CATW = { gh: 6, skill: 6, model: 6, space: 2, news: -10 };
+
+export function topicZh(tags) {
+  const out = [];
+  (tags || []).forEach((t) => {
+    const z = TOPIC_ZH[String(t).toLowerCase()];
+    if (z && !out.includes(z)) out.push(z);
+  });
+  return out.slice(0, 3);
+}
+export function maturityNotes(it) {
+  const notes = [], age = Math.round(daysAgo(it.createdAt)), idle = Math.round(daysAgo(it.activityAt));
+  if (age <= 3) notes.push(`创建仅 ${age} 天，成熟度未经时间验证`);
+  if ((it.cat === 'gh' || it.cat === 'skill') && it.stars && age >= 1 && it.stars / Math.max(1, age) > 900)
+    notes.push(`星标增速异常高（约 ${fmt(Math.round(it.stars / Math.max(1, age)))} ★/天），建议核实来源与真实采用情况`);
+  if (idle > 90) notes.push(`已 ${idle} 天没有更新，可能停滞或已被新版本替代`);
+  else if (idle > 45 && it.sub !== 'paper' && it.cat !== 'news') notes.push(`最近活动在 ${idle} 天前，活跃度需观察`);
+  if (it.cat === 'model' && !it.downloads) notes.push('下载量为 0，可用性与生态未经验证');
+  if (it.sub === 'paper' && (it.likes || 0) <= 2) notes.push('社区关注度尚低，结论待同行复现');
+  if (it.cat === 'news') notes.push('仅依据标题与讨论数据加工，事实细节以原文为准');
+  if (!it.desc || it.desc.length < 24) notes.push('原始简介信息很少，细节需看原站说明');
+  return notes.slice(0, 3);
+}
+function autoEd(it) {
+  const tz = topicZh(it.tags);
+  let pos, who, start;
+  const adv = [];
+  if (it.cat === 'gh' || it.cat === 'skill') {
+    const kind = it.cat === 'skill' ? '给 AI 编程助手用的技能包' : '开源项目';
+    pos = (tz.length ? `围绕${tz.join('、')}的` : '新出现的') + kind + (it.language ? `（${it.language}）` : '');
+    adv.push(`已获 ${fmtFull(it.stars)} 星标、${fmtFull(it.forks)} 次复刻，社区采用度有真实数据支撑`);
+    if (tz.length) adv.push(`方向标签：${tz.join('、')}`);
+    adv.push(`最近推送于${ago(it.activityAt)}，` + (daysAgo(it.createdAt) <= 30 ? `创建仅 ${Math.max(1, Math.round(daysAgo(it.createdAt)))} 天，属新生信号` : '仍在持续维护'));
+    who = it.cat === 'skill' ? '使用 AI 编程助手、想扩展其能力的工程师' : `关注${tz[0] || 'AI'}方向的开发者`;
+    start = it.cat === 'skill' ? 'clone 后按 README 装进你的编程助手，先在一个小任务上试' : 'clone 仓库，先跑通 README 的最小示例';
+  } else if (it.cat === 'model') {
+    const pipe = PIPE_ZH[it.pipeline] || '开源模型';
+    const mods = [];
+    if ((it.tags || []).includes('gguf')) mods.push('GGUF 量化、本地可跑');
+    if ((it.tags || []).some((t) => /uncensored|abliterat/.test(t))) mods.push('去审查版本');
+    if ((it.tags || []).includes('fp8')) mods.push('FP8 精度、服务端向');
+    pos = pipe + (mods.length ? `（${mods.join('，')}）` : '');
+    adv.push(`近 30 天下载 ${fmtFull(it.downloads)} 次、点赞 ${fmtFull(it.likes)}`);
+    if (it.trending > 50) adv.push(`HF 趋势分 ${fmt(Math.round(it.trending))}，正处在上升通道`);
+    if (tz.length) adv.push(`标签方向：${tz.join('、')}`);
+    who = '做模型选型与本地/私有化部署的人';
+    start = '先看模型卡的许可证与硬件要求，再用下方命令下载';
+  } else if (it.sub === 'space') {
+    pos = '可在线试玩的 AI 应用演示' + (tz.length ? `（${tz.join('、')}）` : '');
+    adv.push('浏览器打开即用，无需本地部署，先验证效果再决定是否深入');
+    adv.push(`社区点赞 ${fmtFull(it.likes)}，最近更新于${ago(it.activityAt)}`);
+    who = '想快速体验该能力、评估是否值得引入的人';
+    start = '打开原站直接试，注意上传内容的隐私';
+  } else if (it.sub === 'paper') {
+    pos = '入选 HF 每日论文的研究工作（标题见上方，摘要原文在详情折叠区）';
+    adv.push(`${fmtFull(it.authors)} 位作者，发表于${ago(it.createdAt)}`);
+    adv.push(`社区点赞 ${fmtFull(it.likes)}，是当日被挑出的论文之一`);
+    who = '该方向的研究者与工程师';
+    start = '先读摘要与实验设计，再决定是否精读全文';
+  } else {
+    pos = 'Hacker News 热议话题（标题见上方，中文解读以原文为准）';
+    adv.push(`拿到 ${fmtFull(it.points)} 分与 ${fmtFull(it.comments)} 条评论，讨论热度本身就是信号`);
+    if (it.domain) adv.push(`来源站点：${it.domain}`);
+    who = '关注 AI 行业动态的人';
+    start = '先读原文，再看 HN 评论区的高赞观点';
+  }
+  return { pos, adv: adv.slice(0, 3), who, start, note: '', src: '自动摘要' };
+}
+export function enrich(it) {
+  const e = EDITORIAL_ZH[it.id];
+  it.ed = e
+    ? { pos: e[0], adv: e[1].split('|'), who: e[2], start: e[3], note: e[4] || '', src: '编辑加工' }
+    : autoEd(it);
+  return it;
+}
+
+/* ---------- 今日精华 / 今日观察 ---------- */
+export function essenceReason(it, items, deep) {
+  const sameCat = items.filter((x) => x.cat === it.cat).sort((a, b) => b.heat - a.heat);
+  const rank = sameCat.indexOf(it) + 1;
+  const age = Math.max(1, Math.round(daysAgo(it.createdAt)));
+  const bits = [];
+  if (deep && deep.items && idVariants(it.id).some((v) => deep.items[v])) bits.push('编辑部深度加工选入');
+  if (age <= 7) bits.push(`创建仅 ${age} 天即冲进精华`);
+  if (rank === 1) bits.push(`本期${CATS[it.cat].label}热度第一`);
+  else if (rank <= 3) bits.push(`本期${CATS[it.cat].label}热度第 ${rank}`);
+  if (it.cat === 'gh' || it.cat === 'skill') bits.push(`${fmt(it.stars)} ★ · 约 ${fmt(Math.round(it.stars / age))} ★/天`);
+  else if (it.cat === 'model') bits.push(`下载 ${fmt(it.downloads)} · 点赞 ${fmt(it.likes)}`);
+  else if (it.cat === 'news') bits.push(`${it.points} HN 分 · ${it.comments} 评论`);
+  else bits.push(`点赞 ${fmt(it.likes)} · 热度 ${it.heat}`);
+  if (ESSENCE_BOOST[it.id]) bits.push('编辑加权推荐');
+  return bits.join('；');
+}
+export function idVariants(id) {
+  const out = [id];
+  const swap = [['github:', 'gh:'], ['gh:', 'github:'], ['spaces:', 'space:'], ['space:', 'spaces:'], ['papers:', 'paper:'], ['paper:', 'papers:']];
+  swap.forEach(([a, b]) => { if (id.startsWith(a)) out.push(b + id.slice(a.length)); });
+  return out;
+}
+export function pickEssence(items, deep) {
+  const byId = {}, picks = [], seen = {};
+  items.forEach((it) => { idVariants(it.id).forEach((v) => { byId[v] = it; }); });
+  if (deep && Array.isArray(deep.picks)) {
+    deep.picks.forEach((id) => {
+      const hit = byId[id]; if (hit && !seen[hit.id] && picks.length < 5) { picks.push(hit); seen[hit.id] = 1; }
+    });
+  }
+  if (picks.length >= 5) return picks;
+  let pool = items.filter((it) => daysAgo(it.activityAt) <= 60);
+  if (pool.length < 5) pool = items.slice();
+  let scored = pool.map((it) => {
+    const age = daysAgo(it.createdAt);
+    const novelty = age <= 7 ? 18 : age <= 30 ? 10 : age <= 90 ? 4 : 0;
+    return { it, s: it.heat * 0.6 + novelty + (it.ed.src === '编辑加工' ? 8 : 0) + (ESSENCE_CATW[it.cat] || 0) + (ESSENCE_BOOST[it.id] || 0) };
+  }).filter((x) => !seen[x.it.id]);
+  while (picks.length < 5 && scored.length) {
+    let best = null, bestS = -1e9;
+    scored.forEach((x) => {
+      let pen = 0;
+      picks.forEach((p) => {
+        if (p.cat === x.it.cat) pen += 20;
+        if (/qwen4/i.test(p.title) && /qwen4/i.test(x.it.title)) pen += 18;
+        const po = p.title.split('/')[0].toLowerCase(), xo = x.it.title.split('/')[0].toLowerCase();
+        if (po && po === xo) pen += 10;
+      });
+      if (x.s - pen > bestS) { bestS = x.s - pen; best = x; }
+    });
+    picks.push(best.it);
+    scored = scored.filter((x) => x !== best);
+  }
+  return picks;
+}
+export function buildObservations(items, deep) {
+  if (deep && deep.observations && deep.observations.length) {
+    return deep.observations.slice(0, 5).map((o) => ({
+      t: o.title || '今日观察', p: o.body || '',
+      basis: o.evidence ? '依据：' + o.evidence : '',
+    }));
+  }
+  const out = [];
+  const models = items.filter((i) => i.cat === 'model');
+  const qwen = models.filter((i) => /qwen4/i.test(i.title));
+  if (models.length && qwen.length >= 3) {
+    const qdl = qwen.reduce((a, i) => a + (i.downloads || 0), 0);
+    const mdl = models.reduce((a, i) => a + (i.downloads || 0), 0);
+    out.push({
+      t: '一个模型，半壁江山',
+      p: 'Qwen4-35B-A3B 的衍生版本（量化、去审查、FP8、社区格式）占满模型榜，生态繁荣度本身就是竞争力；选型时先分清官方原版与社区加工版。',
+      basis: `依据：模型类 ${models.length} 条中 Qwen4 相关 ${qwen.length} 条，下载合计 ${fmt(qdl)}，占模型类总下载 ${mdl ? Math.round((qdl / mdl) * 100) : 0}%`,
+    });
+  }
+  const skills = items.filter((i) => i.cat === 'skill');
+  if (skills.length) {
+    const avg = (a) => (a.length ? Math.round(a.reduce((s, i) => s + i.heat, 0) / a.length) : 0);
+    const top = skills.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0))[0];
+    out.push({
+      t: '技能包已成独立赛道',
+      p: 'Agent Skill 不再是附属品：头部技能仓库星标量级已超过绝大多数开源项目，「给智能体装能力」正在变成和写代码同等重要的工作。',
+      basis: `依据：技能类 ${skills.length} 条，平均热度 ${avg(skills)}（全站平均 ${avg(items)}）；最高 ${top.title} 已达 ${fmt(top.stars)} ★`,
+    });
+  }
+  const fresh = items.filter((i) => daysAgo(i.createdAt) <= 7 && (i.cat === 'gh' || i.cat === 'skill'));
+  if (fresh.length) {
+    const hot = fresh.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0))[0];
+    out.push({
+      t: '新生项目一周定生死',
+      p: '新仓库在头一周就能冲到数千星，窗口期极短；但增速异常高也意味着要核实真实采用，别只看星标下单。',
+      basis: `依据：7 天内新建的项目/技能 ${fresh.length} 条，其中 ${hot.title} 已达 ${fmt(hot.stars)} ★`,
+    });
+  }
+  if (out.length < 3) {
+    const unc = items.filter((i) => /uncensored|abliterat/i.test(i.title + ' ' + (i.tags || []).join(' ')));
+    if (unc.length >= 3) out.push({
+      t: '去审查版本成批出现',
+      p: '主流模型一发布，去审查与量化版本立刻成批跟上，本地无限制运行已是刚需；合规与输出风险随之转移到使用者一侧。',
+      basis: `依据：本期含去审查/无审查标记的条目 ${unc.length} 条`,
+    });
+  }
+  return out.slice(0, 3);
+}
+
+/* ---------- 数字行（列表/精华/抽屉共用） ---------- */
+export function leadNums(it) {
+  if (it.cat === 'gh' || it.cat === 'skill')
+    return [['星标', fmt(it.stars) + ' ★'], ['复刻', fmt(it.forks)], ['创建', dateStr(it.createdAt)], ['最近推送', ago(it.activityAt)]];
+  if (it.cat === 'model')
+    return [['下载', fmt(it.downloads)], ['点赞', fmt(it.likes) + ' ♥'], ['趋势分', fmt(Math.round(it.trending || 0))], ['更新', ago(it.activityAt)]];
+  if (it.sub === 'paper')
+    return [['点赞', fmt(it.likes) + ' ♥'], ['作者', fmt(it.authors)], ['发表', dateStr(it.createdAt)], ['入选', ago(it.activityAt)]];
+  if (it.sub === 'space')
+    return [['点赞', fmt(it.likes) + ' ♥'], ['趋势分', fmt(Math.round(it.trending || 0))], ['创建', dateStr(it.createdAt)], ['更新', ago(it.activityAt)]];
+  return [['HN 分', fmt(it.points)], ['评论', fmt(it.comments)], ['来源', it.domain || 'HN'], ['发布', ago(it.activityAt)]];
+}
