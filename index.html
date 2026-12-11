@@ -240,6 +240,27 @@ footer a{color:var(--paper-dim)}
 .ess-item .rsn b{color:var(--signal);font-weight:700}
 .ed-badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;border:1px solid var(--line-strong);color:var(--paper-faint);padding:1px 6px;white-space:nowrap}
 .ed-badge.manual{color:var(--signal);border-color:var(--signal-dim)}
+.ed-badge.deep{background:var(--signal);border-color:var(--signal);color:#140b06;font-weight:700}
+.vlabel{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--signal);border:1px solid var(--signal-dim);padding:1px 6px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.ess-positioning{margin:2px 0 0;color:var(--paper-faint);font-size:14px;line-height:1.55}
+.ess-item .pos.verdict{color:var(--paper)}
+.row-pos.verdict{color:var(--paper)}
+.d-verdict{border-top:2px solid var(--signal);border-bottom:1px solid var(--line);padding:14px 0 12px;margin:12px 0 4px}
+.d-verdict p{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5;margin:8px 0 0}
+.d-positioning{color:var(--paper-dim);font-size:15px;line-height:1.65;margin:10px 0 0}
+.d-sec{color:var(--paper-dim);font-size:14.5px;line-height:1.75;margin:0}
+.ev-list,.lim-list,.watch-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.ev-list li,.lim-list li,.watch-list li{position:relative;padding-left:18px;color:var(--paper-dim);font-size:14px;line-height:1.65}
+.ev-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--ok)}
+.lim-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--warn)}
+.watch-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border:1px solid var(--signal)}
+.conf-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--paper-dim)}
+.conf-chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;border:1px solid var(--line-strong);padding:2px 9px;color:var(--paper)}
+.conf-chip.high{border-color:var(--ok);color:var(--ok)}
+.conf-chip.low{border-color:var(--warn);color:var(--warn)}
+.src-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.src-links a{font-family:var(--mono);font-size:12.5px;color:var(--paper-dim);text-decoration:underline;text-decoration-color:var(--signal-dim);text-underline-offset:3px;word-break:break-all}
+.src-links a:hover{color:var(--signal)}
 .badge-ess{color:var(--ink);background:var(--paper);padding:1px 6px;font-weight:700;letter-spacing:.1em}
 .row::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.25,1)}
 .row:hover::after{transform:scaleX(1)}
@@ -324,7 +345,7 @@ details.orig p{color:var(--paper-faint);font-size:13px;line-height:1.65;margin:6
     </div>
     <h1>前沿观测日志<span class="dot">.</span><br><span class="en">AI FRONTIER</span></h1>
     <div class="mast-sub">
-      <p>每天打开一次，先看编辑加工过的今日精华：每个项目是做什么的、优势在哪、适合谁、怎么上手，一句话说清。再往下是完整信号列表。数据每日由 GitHub Actions 抓取 GitHub、Hugging Face 与 Hacker News 生成；无每日数据时显示内嵌快照，来源与抓取时间见右侧。</p>
+      <p>每天打开一次，先看编辑部深度加工过的今日精华：读完一手材料后的判断、硬证据与局限，一句话说清值不值得关注。再往下是完整信号列表。数据每日由 GitHub Actions 抓取 GitHub、Hugging Face 与 Hacker News 生成；无每日数据时显示内嵌快照，来源与抓取时间见右侧。</p>
       <div class="updated">
         <div>数据更新于 <span class="t" id="updatedAt">—</span></div>
         <div id="cacheNote"></div>
@@ -361,7 +382,7 @@ details.orig p{color:var(--paper-faint);font-size:13px;line-height:1.65;margin:6
       <button class="toggle" id="favToggle" aria-pressed="false">★ 只看收藏</button>
       <button class="toggle" id="densityToggle" aria-pressed="false">紧凑扫描</button>
     </div>
-    <div class="scope-note">口径：时间窗按「最近活动时间」过滤；「新生」为 7 天内创建。「编辑加工」为人工撰写的中文解读，「自动摘要」为实时新条目按真实字段规则生成的中文摘要，英文原文只在详情里折叠保留。今日精华精选分 = 热度×60% + 新颖度 + 分类权重 + 编辑加权，跨分类去重（资讯类降权，避免传闻帖压过项目本身）。</div>
+    <div class="scope-note">口径：时间窗按「最近活动时间」过滤；「新生」为 7 天内创建。「深度加工」为编辑部深读 README / 模型卡 / 论文 / 原文后给出的判断、证据与局限（editorial.json，每日更新）；「编辑加工」为人工中文解读，「自动摘要」为规则生成的中文摘要，英文原文只在详情里折叠保留。今日精华优先按编辑部 picks 选序，不足 5 条再按精选分（热度×60% + 新颖度 + 分类权重 + 编辑加权）补齐。</div>
   </div>
 
   <div class="main">
@@ -405,7 +426,7 @@ details.orig p{color:var(--paper-faint);font-size:13px;line-height:1.65;margin:6
         数据源：<a href="https://docs.github.com/en/rest/search" target="_blank" rel="noopener">GitHub Search API</a> ·
         <a href="https://huggingface.co/docs/hub/api" target="_blank" rel="noopener">Hugging Face API</a> ·
         <a href="https://hn.algolia.com/api" target="_blank" rel="noopener">Hacker News Algolia API</a><br>
-        数据来源口径：优先同源 data.json（GitHub Actions 每日抓取，GitHub Pages 部署）；其次内嵌快照；外部接口直连仅作增强尝试，失败静默保留现有数据。Muse 分享页的安全策略不允许页面向外部接口发请求，在该环境显示快照属预期。收藏与已读仅保存在本机浏览器。
+        数据来源口径：优先同源 data.json（GitHub Actions 每日抓取）与 editorial.json（编辑部深度加工），GitHub Pages 部署；其次内嵌快照；外部接口直连仅作增强尝试，失败静默保留现有数据。Muse 分享页的安全策略不允许页面向外部接口发请求，在该环境显示快照属预期。收藏与已读仅保存在本机浏览器。
       </div>
       <button class="export-btn" id="exportBtn">下载单文件版 · 可部署到 Vercel / Netlify</button>
     </div>
@@ -425,7 +446,7 @@ var CACHE_TTL=20*60*1000;
 var state={
   items:[], sources:{}, updatedAt:null, fromSnapshot:true, seedAt:null, widenedNote:"", origin:"snapshot", liveOk:0,
   tab:"all", win:30, sort:"heat", query:"", favOnly:false, compact:false,
-  focusIdx:-1, shown:40, loading:false, drawerId:null, animateList:true, essenceSig:"", essenceIds:{}, essencePicks:[], tickerSig:""
+  focusIdx:-1, shown:40, loading:false, drawerId:null, animateList:true, essenceSig:"", essenceIds:{}, essencePicks:[], tickerSig:"", deep:null, deepAt:null
 };
 var CATS={
   all:{label:"全部信号"}, gh:{label:"GitHub 项目"}, skill:{label:"SKILL"},
@@ -600,13 +621,19 @@ function enrich(it){
   else it.ed=autoEd(it);
   return it;
 }
+/* ---- 深度加工层（editorial.json，编辑部深读一手材料后产出） ---- */
+function deepOf(it){
+  return (state.deep&&state.deep.items&&state.deep.items[it.id])||null;
+}
 function edBadge(it){
+  if(deepOf(it))return "<span class='ed-badge deep'>深度加工</span>";
   return "<span class='ed-badge"+(it.ed.src==="编辑加工"?" manual":"")+"'>"+it.ed.src+"</span>";
 }
 /* ---- 今日精华 selection: heat + novelty + editorial weight, cross-category ---- */
 function essenceReason(it){
   var sameCat=state.items.filter(function(x){return x.cat===it.cat;}).sort(function(a,b){return b.heat-a.heat;});
   var rank=sameCat.indexOf(it)+1,age=Math.max(1,Math.round(daysAgo(it.createdAt))),bits=[];
+  if(deepOf(it))bits.push("编辑部深度加工选入");
   if(age<=7)bits.push("创建仅 "+age+" 天即冲进精华");
   if(rank===1)bits.push("本期"+CATS[it.cat].label+"热度第一");
   else if(rank<=3)bits.push("本期"+CATS[it.cat].label+"热度第 "+rank);
@@ -618,6 +645,15 @@ function essenceReason(it){
   return bits.join("；");
 }
 function pickEssence(){
+  /* 编辑部 picks 优先（按其顺序，匹配到的条目）；不足 5 条再用原规则补齐 */
+  var byId={},picks=[],seen={};
+  state.items.forEach(function(it){byId[it.id]=it;});
+  if(state.deep&&Array.isArray(state.deep.picks)){
+    state.deep.picks.forEach(function(id){
+      if(byId[id]&&!seen[id]&&picks.length<5){picks.push(byId[id]);seen[id]=1;}
+    });
+  }
+  if(picks.length>=5)return picks;
   var pool=state.items.filter(function(it){return daysAgo(it.activityAt)<=60;});
   if(pool.length<5)pool=state.items.slice();
   var scored=pool.map(function(it){
@@ -625,7 +661,7 @@ function pickEssence(){
     var novelty=age<=7?18:age<=30?10:age<=90?4:0;
     return {it:it,s:it.heat*0.6+novelty+(it.ed.src==="编辑加工"?8:0)+(ESSENCE_CATW[it.cat]||0)+(ESSENCE_BOOST[it.id]||0)};
   });
-  var picks=[];
+  scored=scored.filter(function(x){return !seen[x.it.id];});
   while(picks.length<5&&scored.length){
     var best=null,bestS=-1e9;
     scored.forEach(function(x){
@@ -645,6 +681,11 @@ function pickEssence(){
 }
 function observations(){
   var out=[],items=state.items;
+  if(state.deep&&state.deep.observations&&state.deep.observations.length){
+    return state.deep.observations.slice(0,5).map(function(o){
+      return {t:o.title||"今日观察",p:o.body||"",basis:o.evidence?("依据："+o.evidence):"编辑部深度加工"};
+    });
+  }
   var models=items.filter(function(i){return i.cat==="model";});
   var qwen=models.filter(function(i){return /qwen4/i.test(i.title);});
   if(models.length&&qwen.length>=3){
@@ -976,6 +1017,34 @@ function loadDailyData(){
   }).catch(function(){return false;}); /* silent: fall back to snapshot */
 }
 
+/* ================= editorial.json（深度加工服务） =================
+   Same-origin editorial.json produced daily by the editorial desk after
+   reading primary sources (README / model card / paper / original post):
+   { generated_at, date, picks:[id...],
+     observations:[{title,body,evidence}],
+     items:{ id:{verdict,positioning,what,how_it_works,evidence[],
+       advantages[],limitations[],who_should_care,try_it,watch_signals[],
+       confidence,sources[{label,url}]} } }
+   Missing / malformed / stale (>72h) editorial data degrades silently to
+   the existing 编辑加工 / 自动摘要 logic — never an error banner. */
+function loadEditorial(){
+  return fetchJSON("editorial.json",6000).then(function(data){
+    if(!data||typeof data!=="object")return false;
+    var genAt=new Date(data.generated_at).getTime();
+    if(isNaN(genAt))return false;
+    if(Date.now()-genAt>72*3600*1000)return false; /* 过期：静默降级 */
+    var items=(data.items&&typeof data.items==="object")?data.items:{};
+    var picks=Array.isArray(data.picks)?data.picks.filter(function(x){return typeof x==="string";}):[];
+    var obs=Array.isArray(data.observations)?data.observations.filter(function(o){return o&&(o.title||o.body);}):[];
+    if(!Object.keys(items).length&&!picks.length&&!obs.length)return false;
+    state.deep={generated_at:data.generated_at,date:data.date||"",picks:picks,observations:obs,items:items};
+    state.deepAt=genAt;
+    renderAll();
+    if(state.drawerId)openDrawer(state.drawerId);
+    return true;
+  }).catch(function(){return false;}); /* silent: keep existing logic */
+}
+
 /* ================= filtering ================= */
 function filtered(){
   var q=state.query.trim().toLowerCase();
@@ -986,6 +1055,8 @@ function filtered(){
     if(state.favOnly&&!favs.has(it.id))return false;
     if(q){
       var hay=(it.title+" "+it.desc+" "+(it.ed?it.ed.pos+" "+it.ed.adv.join(" ")+" "+it.ed.who:"")+" "+(it.tags||[]).join(" ")+" "+(it.language||"")+" "+(it.pipeline||"")).toLowerCase();
+      var dp=deepOf(it);
+      if(dp)hay+=" "+[dp.verdict,dp.positioning,dp.what,dp.how_it_works,dp.who_should_care].join(" ").toLowerCase();
       if(hay.indexOf(q)===-1)return false;
     }
     return true;
@@ -1032,19 +1103,24 @@ function renderLead(){
   var picks=pickEssence();
   state.essencePicks=picks;
   state.essenceIds={};picks.forEach(function(p){state.essenceIds[p.id]=1;});
-  var sig=picks.map(function(p){return p.id;}).join(",");
+  var sig=picks.map(function(p){return p.id;}).join(",")+"|"+(state.deepAt||0);
   var animate=sig!==state.essenceSig;
   state.essenceSig=sig;
   var it=picks[0],rest=picks.slice(1);
+  var dit=deepOf(it);
+  var leadPos=(dit&&dit.verdict)?dit.verdict:it.ed.pos;
+  var leadAdv=(dit&&dit.advantages&&dit.advantages.length)?dit.advantages:it.ed.adv;
+  var leadWho=(dit&&dit.who_should_care)?dit.who_should_care:it.ed.who;
   el.innerHTML=
     "<div class='ess-lead"+(animate?" rise":"")+"' style='--d:80ms'><span class='scan'></span><span class='ruler'></span>"+
       "<div class='lead-kicker'>今日精华 · 第 1 条 / 共 5 条 · "+esc(catLabel(it))+(isNew(it)?" · 新生信号":"")+"</div>"+
       "<h2 data-open='"+esc(it.id)+"' tabindex='0' role='button' aria-label='打开精华头条详情'>"+esc(it.title)+"</h2>"+
-      "<p class='ess-pos'>"+esc(it.ed.pos)+"</p>"+
-      "<ul class='adv-list'>"+it.ed.adv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+
+      "<p class='ess-pos'>"+(dit?"<span class='vlabel'>判断</span>":"")+esc(leadPos)+"</p>"+
+      ((dit&&dit.positioning)?"<p class='ess-positioning'>定位："+esc(dit.positioning)+"</p>":"")+
+      "<ul class='adv-list'>"+leadAdv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+
       "<div class='lead-nums'>"+leadNums(it)+
         "<div><div class='v'><em data-count='"+it.heat+"'>"+it.heat+"</em></div><div class='k'>热度评分 / 100</div></div></div>"+
-      "<p class='reason'><b>入选理由</b>　"+esc(essenceReason(it))+"。适合："+esc(it.ed.who)+"。</p>"+
+      "<p class='reason'><b>入选理由</b>　"+esc(essenceReason(it))+"。适合："+esc(leadWho)+"。</p>"+
       "<div class='lead-actions'>"+
         "<button class='btn primary' data-open='"+esc(it.id)+"'>看完整解读</button>"+
         "<a class='btn' href='"+esc(it.url)+"' target='_blank' rel='noopener'>打开原站 ↗</a>"+
@@ -1053,14 +1129,14 @@ function renderLead(){
       "</div>"+
     "</div>"+
     "<div class='ess-side'>"+
-      "<div class='ess-side-head'><span>精华续列 · 第 2–5 条</span><span>跨分类精选</span></div>"+
+      "<div class='ess-side-head'><span>精华续列 · 第 2–5 条</span><span>"+(state.deep?"编辑部深度加工选序":"跨分类精选")+"</span></div>"+
       rest.map(function(p,i){
         return "<article class='ess-item"+(animate?" rise":"")+"' style='--d:"+(180+i*90)+"ms' data-open='"+esc(p.id)+"' tabindex='0' role='button' aria-label='打开精华详情 "+esc(p.title)+"'>"+
           "<div class='ess-rank'>0"+(i+2)+"</div>"+
           "<div><div class='row-meta'><span class='cat-tick "+p.cat+"'></span><span>"+esc(catLabel(p))+"</span>"+
             (isNew(p)?"<span class='badge-new'>新生</span>":"")+edBadge(p)+"</div>"+
             "<h3>"+esc(p.title)+"</h3>"+
-            "<p class='pos'>"+esc(p.ed.pos)+"</p>"+
+            (deepOf(p)&&deepOf(p).verdict?"<p class='pos verdict'><span class='vlabel'>判断</span>"+esc(deepOf(p).verdict)+"</p>":"<p class='pos'>"+esc(p.ed.pos)+"</p>")+
             "<p class='rsn'><b>入选理由</b> "+esc(essenceReason(p))+"</p></div>"+
           "<div class='heat'><div class='n' data-count='"+p.heat+"'>"+p.heat+"</div><div class='k'>热度</div>"+
             "<div class='heatbar'><i style='--w:"+Math.min(100,p.heat)+"%'></i></div></div>"+
@@ -1100,6 +1176,7 @@ function renderList(list){
   var rows=list.slice(0,state.shown);
   el.innerHTML=rows.map(function(it,i){
     var rank=i+1;
+    var dp=deepOf(it);
     return "<article class='row"+(reads.has(it.id)?" read":"")+(state.focusIdx===i?" focused":"")+(animate?" rise":"")+"' style='--d:"+Math.min(i*35,320)+"ms' data-row='"+esc(it.id)+"' data-idx='"+i+"' tabindex='-1' aria-label='"+esc(it.title)+"'>"+
       "<div class='rank'>"+String(rank).padStart(2,"0")+"</div>"+
       "<div>"+
@@ -1108,8 +1185,8 @@ function renderList(list){
         (isNew(it)?"<span class='badge-new'>新生</span>":"")+edBadge(it)+
         "<span>"+ago(it.activityAt)+"</span></div>"+
         "<h3>"+esc(it.title)+"</h3>"+
-        "<p class='row-pos'>"+esc(it.ed.pos)+"</p>"+
-        (rank<=6&&it.ed.adv[0]?"<p class='row-adv'>"+esc(it.ed.adv[0])+"</p>":"")+
+        (dp&&dp.verdict?"<p class='row-pos verdict'><span class='vlabel'>判断</span>"+esc(dp.verdict)+"</p>":"<p class='row-pos'>"+esc(it.ed.pos)+"</p>")+
+        (rank<=6&&((dp&&dp.advantages&&dp.advantages[0])||it.ed.adv[0])?"<p class='row-adv'>"+esc((dp&&dp.advantages&&dp.advantages[0])||it.ed.adv[0])+"</p>":"")+
         "<div class='row-nums'>"+numsHTML(it)+"</div>"+
         ((it.tags&&it.tags.length)?"<div class='tags'>"+it.tags.map(function(t){return "<span class='tag'>"+esc(TOPIC_ZH[String(t).toLowerCase()]||t)+"</span>";}).join("")+"</div>":"")+
       "</div>"+
@@ -1143,6 +1220,11 @@ function renderBanners(){
       note="部分数据源已实时更新（"+state.liveOk+"/6），其余保留"+(state.baseOrigin==="actions"?"每日抓取":"快照")+"数据 · "+when+"，共 "+state.items.length+" 条。";
     else
       note="快照数据 · 抓取于 "+when+"，共 "+state.items.length+" 条（6 个数据源齐全）。每日数据 data.json 由 GitHub Actions 生成并随 GitHub Pages 部署；当前环境未取到 data.json 时显示此快照。";
+    if(state.deep){
+      var deepWhen=new Date(state.deepAt).toLocaleString("zh-CN");
+      var deepCount=state.items.filter(function(it){return !!deepOf(it);}).length;
+      note+=" 深度加工更新于 "+deepWhen+"（编辑部深读一手材料，覆盖本期 "+deepCount+" 条，精华按编辑部选序）。";
+    }
     h+="<div class='snap-note'>"+esc(note)+"</div>";
   }
   $("#banners").innerHTML=h;
@@ -1160,6 +1242,7 @@ function renderTicker(){
   });
   var newCount=state.items.filter(isNew).length;
   parts.push("<span>新生信号（7 天内创建）<b class='up'>"+newCount+"</b></span>");
+  if(state.deep)parts.push("<span>深度加工 <b class='up'>"+state.items.filter(function(it){return !!deepOf(it);}).length+" 条</b> · "+esc(new Date(state.deepAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}))+"</span>");
   parts.push("<span>收藏 <b>"+favs.size+"</b></span><span>已读 <b>"+reads.size+"</b></span>");
   var sig=parts.join("");
   if(sig===state.tickerSig)return;
@@ -1211,7 +1294,7 @@ function renderTabs(){
 
 function renderUpdated(){
   $("#updatedAt").textContent=state.updatedAt?new Date(state.updatedAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"尚未拉取";
-  $("#cacheNote").textContent=originLabel();
+  $("#cacheNote").textContent=originLabel()+(state.deep?(" · 深度加工 "+new Date(state.deepAt).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})):"");
 }
 function renderAll(){
   var list=filtered();
@@ -1232,6 +1315,36 @@ function renderAll(){
 }
 
 /* ================= drawer ================= */
+function deepDrawerHTML(dp){
+  function sec(title,inner){return inner?"<h4>"+title+"</h4>"+inner:"";}
+  function para(t){return t?"<p class='d-sec'>"+esc(t)+"</p>":"";}
+  function ul(cls,arr){
+    arr=(arr||[]).filter(function(x){return x;});
+    return arr.length?"<ul class='"+cls+"'>"+arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>":"";
+  }
+  var confMap={high:"高",medium:"中",low:"低"};
+  var conf=confMap[dp.confidence]||dp.confidence||"";
+  var srcs=(dp.sources||[]).filter(function(x){return x&&/^https?:\/\//.test(x.url||"");});
+  return (dp.verdict?"<div class='d-verdict'><span class='vlabel'>编辑部判断</span><p>"+esc(dp.verdict)+"</p></div>":"")+
+    sec("定位",dp.positioning?"<p class='d-positioning'>"+esc(dp.positioning)+"</p>":"")+
+    sec("它到底做什么",para(dp.what))+
+    sec("核心机制 · 与同类有何不同",para(dp.how_it_works))+
+    sec("硬证据",ul("ev-list",dp.evidence))+
+    sec("优势 · 带对照",ul("adv-list",dp.advantages))+
+    sec("局限与风险",ul("lim-list",dp.limitations))+
+    ((dp.who_should_care||dp.try_it)?
+      "<div class='d-grid' style='margin-top:22px'>"+
+        "<div><div class='k'>适合谁 · 不适合谁</div><div class='v'>"+esc(dp.who_should_care||"—")+"</div></div>"+
+        "<div><div class='k'>上手路径 · 成本</div><div class='v'>"+esc(dp.try_it||"—")+"</div></div>"+
+      "</div>":"")+
+    sec("观察信号 · 成了还是凉了看什么",ul("watch-list",dp.watch_signals))+
+    sec("置信度与来源",
+      "<div class='conf-row'>"+(conf?"<span class='conf-chip "+esc(dp.confidence||"")+"'>置信度 "+esc(conf)+"</span>":"")+
+      "<span>编辑部深读一手材料后判断，营销宣称已降格标注；数字口径见硬证据。</span></div>"+
+      (srcs.length?"<div class='src-links'>"+srcs.map(function(x){
+        return "<a href='"+esc(x.url)+"' target='_blank' rel='noopener'>"+esc(x.label||x.url)+" ↗</a>";
+      }).join("")+"</div>":""));
+}
 function openDrawer(id){
   var it=state.items.find(function(x){return x.id===id;});
   if(!it)return;
@@ -1239,6 +1352,7 @@ function openDrawer(id){
   if(!reads.has(id)){reads.add(id);lsSet(READ_KEY,Array.from(reads));}
   var d=$("#drawer");
   var cmdLabel=it.cat==="news"?"原文链接":it.sub==="paper"?"arXiv 链接":"一键获取命令";
+  var dp=deepOf(it);
   var notes=(it.ed.note?[it.ed.note]:[]).concat(maturityNotes(it));
   d.innerHTML=
     "<button class='drawer-close' id='drawerClose' aria-label='关闭详情'>✕</button>"+
@@ -1247,13 +1361,15 @@ function openDrawer(id){
       (isNew(it)?"<span class='badge-new'>新生</span>":"")+edBadge(it)+
       "<span>创建 "+dateStr(it.createdAt)+"</span><span>活动 "+ago(it.activityAt)+"</span></div>"+
     "<h2 class='rise' style='--d:40ms'>"+esc(it.title)+"</h2>"+
-    "<p class='d-pos rise' style='--d:80ms'>"+esc(it.ed.pos)+"</p>"+
-    "<h4>核心优势 · 解决什么问题</h4>"+
-    "<ul class='adv-list'>"+it.ed.adv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+
-    "<div class='d-grid'>"+
-      "<div><div class='k'>适合谁</div><div class='v'>"+esc(it.ed.who)+"</div></div>"+
-      "<div><div class='k'>怎么上手 · 第一步</div><div class='v'>"+esc(it.ed.start)+"</div></div>"+
-    "</div>"+
+    (dp?deepDrawerHTML(dp):(
+      "<p class='d-pos rise' style='--d:80ms'>"+esc(it.ed.pos)+"</p>"+
+      "<h4>核心优势 · 解决什么问题</h4>"+
+      "<ul class='adv-list'>"+it.ed.adv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+
+      "<div class='d-grid'>"+
+        "<div><div class='k'>适合谁</div><div class='v'>"+esc(it.ed.who)+"</div></div>"+
+        "<div><div class='k'>怎么上手 · 第一步</div><div class='v'>"+esc(it.ed.start)+"</div></div>"+
+      "</div>"
+    ))+
     "<h4>"+cmdLabel+"</h4>"+
     "<div class='cmd'><code id='cmdText'>"+esc(it.cmd)+"</code><button id='copyCmd'>复制</button></div>"+
     (notes.length?"<h4>注意事项 · 成熟度信号</h4><ul class='note-list'>"+notes.map(function(n){return "<li>"+esc(n)+"</li>";}).join("")+"</ul>":"")+
@@ -1350,7 +1466,7 @@ $("#search").addEventListener("input",function(){
 $("#favToggle").addEventListener("click",function(){state.favOnly=!state.favOnly;state.shown=40;state.animateList=true;syncControls();renderAll();});
 $("#densityToggle").addEventListener("click",function(){state.compact=!state.compact;syncControls();});
 $("#loadMore").addEventListener("click",function(){state.shown+=40;state.animateList=true;renderList(filtered());});
-$("#refreshBtn").addEventListener("click",function(){loadDailyData().then(function(){return refreshAll(true);});});
+$("#refreshBtn").addEventListener("click",function(){loadEditorial();loadDailyData().then(function(){return refreshAll(true);});});
 $("#scrim").addEventListener("click",closeDrawer);
 $("#exportBtn").addEventListener("click",function(){
   var html="<!doctype html>\n"+document.documentElement.outerHTML;
@@ -1395,6 +1511,7 @@ document.addEventListener("keydown",function(e){
   renderAll();
   /* 1) same-origin daily data.json (Actions/Pages); 2) silent live
      enhancement. Both fail silently — snapshot stays, no error banners. */
+  loadEditorial(); /* 深度加工层：取不到/过期静默降级 */
   loadDailyData().then(function(applied){
     if(!applied)refreshAll(false);
   });
