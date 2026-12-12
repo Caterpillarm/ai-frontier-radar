@@ -4,7 +4,7 @@
 
 线上访问：https://caterpillarm.github.io/ai-frontier-radar/
 
-## 架构（v2，2026-12-11 起）
+## 架构（v3，2026-12-12 起；v2 为 Vue 工程化首版）
 
 Vue 3 + Vite 工程化，动画由 Motion（motion-v）驱动，图标用 Lucide（@lucide/vue）。v1 纯 HTML 单文件版保存在备份分支 `backup/v1-static-2026-12-11`。
 
@@ -12,7 +12,7 @@ Vue 3 + Vite 工程化，动画由 Motion（motion-v）驱动，图标用 Lucide
 app/index.html          Vite 入口（构建产物同步为根目录 index.html）
 src/
   main.js / App.vue / style.css
-  components/           Essence（今日精华）/ Toolbar / SignalRow / Rail / DetailDrawer 等
+  components/           Essence（今日精华）/ Toolbar（极简筛选条）/ SignalRow / DetailDrawer 等
   composables/useSignals.js   数据层：快照先渲染 → 同源 data.json / editorial.json 覆盖
   lib/signals.js        分类、热度评分、中文加工/自动摘要、精华与观察
   lib/format.js         数字/时间格式化
@@ -47,8 +47,15 @@ npm run fetch-data # 手动抓取 6 源生成 data.json（GITHUB_TOKEN 可选）
 
 这些是内部约定，不在页面上向访客展示：
 
-- **概念**：「天文台日志 × 市场终端 × 每日特刊」。墨色底 + 信号橙单强调色、发丝线分隔、等宽数字、编号信号列表与页边数据栏。禁用紫蓝渐变、玻璃拟态卡片汤、三列等高卡、emoji 图标。完整规范见 `docs/frontier-dashboard-design.SKILL.md`。
-- **动效**：入场 stagger、页签指示线滑动、抽屉进出、热度条与数字滚动，全部由 Motion 驱动；尊重 `prefers-reduced-motion`。
+- **概念（v3「晨刊」）**：暖纸底 + 墨黑 + 信号橙单强调色，大衬线刊头与头条巨字编号、发丝线分隔、等宽数字。首屏即成品：今日精华（头条 + 02–05 编号续列）→ 今日观察 → 信号流，不需要用户先做任何选择。禁用紫蓝渐变、玻璃拟态卡片汤、三列等高卡、emoji 图标。完整规范见 `docs/frontier-dashboard-design.SKILL.md`。
+- **参考站点与借鉴（2026-12-12 改版时实际打开核实）**：
+  - Product Hunt：按「今天」组织发现流、每条一句话定位、投票数即热度——借鉴「打开就是今天的成品榜、零筛选决策」。
+  - GitHub Trending：标题 + 一句简介 + 星标/forks 的扫读行——借鉴信号行只留标题、中文定位、一行数字。
+  - 少数派：编辑精选的标题层级与留白、时间标注克制——借鉴大衬线标题与观察条的编辑排版。
+  - Hacker News：编号 + 标题 + 分数/评论的极致克制——借鉴编号即秩序、控件不抢内容。
+  - Linear：近黑/纸面上的亮度层级、单强调色、细边框代替阴影、小而快的动效——借鉴层级靠字重与留白而非色块堆叠。
+- **筛选极简**：只保留分类胶囊（全部/项目/SKILL/模型/演示与论文/资讯）+ 搜索 + 只看收藏，一条吸顶栏数得清。v2 的时间窗、排序、密度、ticker、页边栏（热词/数据源状态/键盘说明）全部砍掉；默认序即编辑精选序（精华 picks 在前，其余按热度、深度加工小幅加权）。
+- **动效**：入场编排 stagger、分类胶囊 layoutId 滑动、列表滚动触发入场、抽屉弹簧进出、热度条，全部由 Motion 驱动，服务于层级；尊重 `prefers-reduced-motion`。
 - **移动端**：≤768px 与 ≤480px 两档专门适配——单列、精华纵向堆叠、页签横向滑动、触控目标 ≥44px、详情抽屉底部 sheet、安全区 padding、无横向溢出。
 - **数据诚实**：页面标注数据更新时间与条数；快照与每日数据明确区分；营销宣称在深度加工中降格标注「官方宣称，未独立验证」。
 - **热度评分可解释**：0–100 分由真实字段按对数刻度合成（星标规模/增速代理/复刻/活跃/新生加成，下载/点赞/趋势分，HN 分/评论等），构成在详情抽屉逐项展示，无黑箱项；增速为「总量÷年龄」的代理指标，非官方数据。
@@ -58,9 +65,9 @@ npm run fetch-data # 手动抓取 6 源生成 data.json（GITHUB_TOKEN 可选）
 
 ## 功能
 
-- 分类页签：全部信号 / GitHub 项目 / SKILL / 开源模型 / Spaces 与论文 / AI 资讯
-- 时间窗（今日 / 本周 / 本月 / 全部，按最近活动时间过滤；「新生」为 7 天内创建）、排序（热度 / 最新 / 星标或下载量）、搜索、只看收藏、密度切换
-- 今日精华 Top 5 + 今日观察；详情抽屉含深度加工全文、热度评分构成、可复制的 `git clone` / `hf download` 命令
+- 打开即成品流：今日精华 Top 5（头条大版式）+ 今日观察 + 今日信号流（编辑精选序）
+- 极简筛选：分类胶囊（全部 / 项目 / SKILL / 模型 / 演示与论文 / 资讯）+ 搜索 + 只看收藏
+- 详情抽屉含深度加工全文、热度评分构成、可复制的 `git clone` / `hf download` 命令
 - 键盘：`/` 搜索、`j`/`k` 移动、`Enter` 详情、`f` 收藏、`Esc` 关闭
 
 ## 数据源

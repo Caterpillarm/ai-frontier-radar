@@ -1,1 +1,22 @@
-{"dependencies":{"@lucide/vue":"^1.90.0","motion-v":"^1.0.0","vue":"^3.5.13"},"description":"前沿观测日志 · AI FRONTIER — 每日 AI 前沿信号看板（Vue 3 + Vite + Motion）","devDependencies":{"@vitejs/plugin-vue":"^5.2.1","vite":"^6.0.7"},"name":"ai-frontier-radar","private":true,"scripts":{"build":"vite build && node scripts/sync-dist.mjs","dev":"vite","fetch-data":"node scripts/fetch-data.mjs","preview":"vite preview"},"type":"module","version":"2.0.0"}
+{
+  "dependencies": {
+    "@lucide/vue": "^1.90.0",
+    "motion-v": "^1.0.0",
+    "vue": "^3.5.13"
+  },
+  "description": "前沿观测日志 · AI FRONTIER — 每日 AI 前沿信号看板（Vue 3 + Vite + Motion）",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7"
+  },
+  "name": "ai-frontier-radar",
+  "private": true,
+  "scripts": {
+    "build": "vite build && node scripts/sync-dist.mjs",
+    "dev": "vite",
+    "fetch-data": "node scripts/fetch-data.mjs",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "3.0.0"
+}
