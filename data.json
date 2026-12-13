@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T15:00:07.186Z",
+ "generated_at": "2026-12-13T01:26:23.929Z",
  "sources": {
   "github": {
    "status": "ok",
@@ -11,7 +11,7 @@
      "url": "https://github.com/alesha-pro/llm.asm",
      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
      "created_at": "2026-11-25T07:28:51Z",
-     "updated_at": "2026-12-12T12:17:48Z",
+     "updated_at": "2026-12-13T00:38:02Z",
      "language": "Assembly",
      "topics": [
       "assembly",
@@ -30,8 +30,8 @@
       "x86-64"
      ],
      "metrics": {
-      "stars": 7096,
-      "forks": 1046
+      "stars": 7168,
+      "forks": 1060
      }
     },
     {
@@ -41,7 +41,7 @@
      "url": "https://github.com/HKUDS/Game-Anything",
      "description": "Game-Anything: Play Games. Learn Anything",
      "created_at": "2026-12-06T05:12:35Z",
-     "updated_at": "2026-12-11T18:09:00Z",
+     "updated_at": "2026-12-12T16:12:21Z",
      "language": "JavaScript",
      "topics": [
       "agentic-ai",
@@ -56,8 +56,8 @@
       "rl-environment"
      ],
      "metrics": {
-      "stars": 6413,
-      "forks": 599
+      "stars": 6530,
+      "forks": 615
      }
     },
     {
@@ -85,8 +85,8 @@
       "uncensored-ai"
      ],
      "metrics": {
-      "stars": 5527,
-      "forks": 560
+      "stars": 5803,
+      "forks": 596
      }
     },
     {
@@ -121,8 +121,8 @@
       "ui-testing"
      ],
      "metrics": {
-      "stars": 4385,
-      "forks": 514
+      "stars": 4415,
+      "forks": 515
      }
     },
     {
@@ -143,44 +143,8 @@
       "speculative-decoding"
      ],
      "metrics": {
-      "stars": 3364,
-      "forks": 325
-     }
-    },
-    {
-     "id": "github:opensetlabs/openset-llm",
-     "source": "github",
-     "title": "opensetlabs/openset-llm",
-     "url": "https://github.com/opensetlabs/openset-llm",
-     "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
-     "created_at": "2026-11-13T12:45:59Z",
-     "updated_at": "2026-12-09T17:09:14Z",
-     "language": "Python",
-     "topics": [
-      "ai",
-      "avx512",
-      "cpu-inference",
-      "edge-ai",
-      "gguf",
-      "inference-engine",
-      "llama-cpp",
-      "llm",
-      "llm-inference",
-      "local-ai",
-      "local-llm",
-      "no-gpu",
-      "on-device-ai",
-      "openai-api",
-      "openai-compatible",
-      "quantization",
-      "qwen",
-      "self-hosted",
-      "speculative-decoding",
-      "ternary"
-     ],
-     "metrics": {
-      "stars": 2944,
-      "forks": 371
+      "stars": 3370,
+      "forks": 327
      }
     },
     {
@@ -214,7 +178,7 @@
       "windows"
      ],
      "metrics": {
-      "stars": 1435,
+      "stars": 1438,
       "forks": 22
      }
     },
@@ -245,8 +209,8 @@
       "rust"
      ],
      "metrics": {
-      "stars": 1359,
-      "forks": 100
+      "stars": 1376,
+      "forks": 102
      }
     },
     {
@@ -273,8 +237,8 @@
       "ui-design"
      ],
      "metrics": {
-      "stars": 1357,
-      "forks": 84
+      "stars": 1361,
+      "forks": 85
      }
     },
     {
@@ -296,7 +260,7 @@
       "mlx"
      ],
      "metrics": {
-      "stars": 1317,
+      "stars": 1319,
       "forks": 114
      }
     },
@@ -307,7 +271,7 @@
      "url": "https://github.com/erkamyaman/sleepytoken",
      "description": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
      "created_at": "2026-12-08T11:07:44Z",
-     "updated_at": "2026-12-12T14:59:11Z",
+     "updated_at": "2026-12-12T18:58:31Z",
      "language": "Rust",
      "topics": [
       "ai",
@@ -326,8 +290,8 @@
       "tokens"
      ],
      "metrics": {
-      "stars": 1020,
-      "forks": 92
+      "stars": 1071,
+      "forks": 103
      }
     },
     {
@@ -349,8 +313,8 @@
       "token-efficiency"
      ],
      "metrics": {
-      "stars": 990,
-      "forks": 58
+      "stars": 1011,
+      "forks": 61
      }
     },
     {
@@ -372,63 +336,8 @@
       "typst"
      ],
      "metrics": {
-      "stars": 862,
+      "stars": 870,
       "forks": 108
-     }
-    },
-    {
-     "id": "github:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-     "source": "github",
-     "title": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-     "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-     "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
-     "created_at": "2026-11-24T02:39:01Z",
-     "updated_at": "2026-12-10T05:20:12Z",
-     "language": "Python",
-     "topics": [
-      "biorxiv",
-      "biosignals",
-      "electrophysiology",
-      "godot",
-      "language-models",
-      "llm",
-      "llm-agents",
-      "microelectrode-arrays",
-      "neural-signals",
-      "organoid",
-      "preprint",
-      "reinforcement-learning",
-      "reproducible-research",
-      "survival-game"
-     ],
-     "metrics": {
-      "stars": 854,
-      "forks": 153
-     }
-    },
-    {
-     "id": "github:l0K1ngg/how-to-train-your-gpt-zh",
-     "source": "github",
-     "title": "l0K1ngg/how-to-train-your-gpt-zh",
-     "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
-     "description": "How to Train Your GPT 中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释",
-     "created_at": "2026-12-01T09:45:30Z",
-     "updated_at": "2026-12-04T08:29:01Z",
-     "language": "Jupyter Notebook",
-     "topics": [
-      "chinese",
-      "deep-learning",
-      "from-scratch",
-      "gpt",
-      "llm",
-      "lora",
-      "pytorch",
-      "transformer",
-      "tutorial"
-     ],
-     "metrics": {
-      "stars": 710,
-      "forks": 58
      }
     },
     {
@@ -459,8 +368,63 @@
       "trading-bot"
      ],
      "metrics": {
-      "stars": 658,
-      "forks": 71
+      "stars": 868,
+      "forks": 89
+     }
+    },
+    {
+     "id": "github:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "source": "github",
+     "title": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
+     "created_at": "2026-11-24T02:39:01Z",
+     "updated_at": "2026-12-10T05:20:12Z",
+     "language": "Python",
+     "topics": [
+      "biorxiv",
+      "biosignals",
+      "electrophysiology",
+      "godot",
+      "language-models",
+      "llm",
+      "llm-agents",
+      "microelectrode-arrays",
+      "neural-signals",
+      "organoid",
+      "preprint",
+      "reinforcement-learning",
+      "reproducible-research",
+      "survival-game"
+     ],
+     "metrics": {
+      "stars": 863,
+      "forks": 154
+     }
+    },
+    {
+     "id": "github:l0K1ngg/how-to-train-your-gpt-zh",
+     "source": "github",
+     "title": "l0K1ngg/how-to-train-your-gpt-zh",
+     "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
+     "description": "How to Train Your GPT 中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释",
+     "created_at": "2026-12-01T09:45:30Z",
+     "updated_at": "2026-12-04T08:29:01Z",
+     "language": "Jupyter Notebook",
+     "topics": [
+      "chinese",
+      "deep-learning",
+      "from-scratch",
+      "gpt",
+      "llm",
+      "lora",
+      "pytorch",
+      "transformer",
+      "tutorial"
+     ],
+     "metrics": {
+      "stars": 712,
+      "forks": 58
      }
     },
     {
@@ -485,59 +449,39 @@
       "vue"
      ],
      "metrics": {
-      "stars": 644,
+      "stars": 646,
       "forks": 0
      }
     },
     {
-     "id": "github:logitcai/tinybrain",
+     "id": "github:sherwinvishesh/Intelligent-Model-Router",
      "source": "github",
-     "title": "logitcai/tinybrain",
-     "url": "https://github.com/logitcai/tinybrain",
-     "description": "A Chinese-first small language model built from scratch: open 60B-token dataset, tokenizer, mHC + Engram + MoE model, pretraining through RL, all in PyTorch. 从零做中文小模型，数据和代码全部开源",
-     "created_at": "2026-11-13T06:56:52Z",
-     "updated_at": "2026-12-06T14:10:19Z",
+     "title": "sherwinvishesh/Intelligent-Model-Router",
+     "url": "https://github.com/sherwinvishesh/Intelligent-Model-Router",
+     "description": "Stop paying top-model prices for easy prompts. A free, open-source router scores every prompt on your machine and sends it to the cheapest model that can do it. Up to 76% less.",
+     "created_at": "2026-11-25T20:49:21Z",
+     "updated_at": "2026-12-12T06:23:47Z",
      "language": "Python",
      "topics": [
-      "chinese",
-      "dataset",
-      "from-scratch",
-      "language-model",
+      "ai",
+      "ai-agents",
+      "anthropic",
+      "claude",
+      "claude-code",
+      "cost-optimization",
+      "developer-tools",
       "llm",
-      "mixture-of-experts",
-      "muon",
-      "pretraining",
-      "pytorch",
-      "reinforcement-learning"
+      "llm-router",
+      "llmops",
+      "model-routing",
+      "modernbert",
+      "openai",
+      "prompt-classification",
+      "python"
      ],
      "metrics": {
-      "stars": 631,
-      "forks": 32
-     }
-    },
-    {
-     "id": "github:ysunyang4/Nexus",
-     "source": "github",
-     "title": "ysunyang4/Nexus",
-     "url": "https://github.com/ysunyang4/Nexus",
-     "description": "A local runtime for AI agents — persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP clients. Tasks, memory, and checkpoints are stored on your own machine.",
-     "created_at": "2026-11-13T13:46:21Z",
-     "updated_at": "2026-12-11T09:36:01Z",
-     "language": "TypeScript",
-     "topics": [
-      "ai-agent",
-      "coding-agents",
-      "desktop-app",
-      "llm",
-      "local-ai",
-      "mcp",
-      "ollama",
-      "tauri",
-      "webagent"
-     ],
-     "metrics": {
-      "stars": 549,
-      "forks": 95
+      "stars": 524,
+      "forks": 154
      }
     },
     {
@@ -559,8 +503,70 @@
       "token-usage"
      ],
      "metrics": {
-      "stars": 515,
+      "stars": 514,
       "forks": 22
+     }
+    },
+    {
+     "id": "github:Haruhi764/OmniCAD-Skill",
+     "source": "github",
+     "title": "Haruhi764/OmniCAD-Skill",
+     "url": "https://github.com/Haruhi764/OmniCAD-Skill",
+     "description": "Evidence-driven 2D CAD drafting and QA for editable DXF, AutoCAD DWG, and PDF",
+     "created_at": "2026-11-19T13:54:57Z",
+     "updated_at": "2026-12-07T13:11:28Z",
+     "language": "Python",
+     "topics": [
+      "2d-cad",
+      "agent-skills",
+      "ai-agents",
+      "ai-cad",
+      "autocad",
+      "automated-drafting",
+      "cad",
+      "cad-automation",
+      "civil-engineering",
+      "codex",
+      "codex-skills",
+      "dwg",
+      "dxf",
+      "engineering",
+      "engineering-drawing",
+      "llm",
+      "mechanical-engineering",
+      "openai",
+      "python",
+      "technical-drawing"
+     ],
+     "metrics": {
+      "stars": 483,
+      "forks": 66
+     }
+    },
+    {
+     "id": "github:Oathbreaker-AI/oathburn",
+     "source": "github",
+     "title": "Oathbreaker-AI/oathburn",
+     "url": "https://github.com/Oathbreaker-AI/oathburn",
+     "description": "Make abliterated models: automatic abliteration and refusal removal for LLMs. A maintained fork of Heretic, by Oathbreaker.",
+     "created_at": "2026-11-28T22:02:02Z",
+     "updated_at": "2026-12-09T19:29:42Z",
+     "language": "Python",
+     "topics": [
+      "abliterated",
+      "abliterated-llm",
+      "abliterated-models",
+      "abliteration",
+      "heretic",
+      "llm",
+      "llm-abliteration",
+      "refusal-removal",
+      "uncensored",
+      "uncensored-llm"
+     ],
+     "metrics": {
+      "stars": 466,
+      "forks": 119
      }
     },
     {
@@ -570,7 +576,7 @@
      "url": "https://github.com/langgenius/dify",
      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
      "created_at": "2023-04-12T07:40:24Z",
-     "updated_at": "2026-12-12T13:33:56Z",
+     "updated_at": "2026-12-13T01:18:07Z",
      "language": "Python",
      "topics": [
       "agent",
@@ -594,8 +600,8 @@
       "workflow"
      ],
      "metrics": {
-      "stars": 162894,
-      "forks": 25769
+      "stars": 162928,
+      "forks": 25780
      }
     },
     {
@@ -623,7 +629,7 @@
       "system-design"
      ],
      "metrics": {
-      "stars": 159864,
+      "stars": 159866,
       "forks": 46058
      }
     },
@@ -645,8 +651,8 @@
       "trading"
      ],
      "metrics": {
-      "stars": 126151,
-      "forks": 24112
+      "stars": 126196,
+      "forks": 24120
      }
     },
     {
@@ -656,7 +662,7 @@
      "url": "https://github.com/OpenHands/OpenHands",
      "description": "🙌 OpenHands: AI-Driven Development",
      "created_at": "2024-03-13T03:33:31Z",
-     "updated_at": "2026-12-12T14:39:34Z",
+     "updated_at": "2026-12-13T00:05:06Z",
      "language": "TypeScript",
      "topics": [
       "agent",
@@ -670,8 +676,8 @@
       "openai"
      ],
      "metrics": {
-      "stars": 95413,
-      "forks": 12818
+      "stars": 95437,
+      "forks": 12828
      }
     }
    ]
@@ -699,8 +705,8 @@
       "superpowers"
      ],
      "metrics": {
-      "stars": 336721,
-      "forks": 30053
+      "stars": 336893,
+      "forks": 30073
      }
     },
     {
@@ -716,8 +722,8 @@
       "agent-skills"
      ],
      "metrics": {
-      "stars": 207299,
-      "forks": 24281
+      "stars": 207445,
+      "forks": 24297
      }
     },
     {
@@ -736,8 +742,8 @@
       "rag"
      ],
      "metrics": {
-      "stars": 147715,
-      "forks": 21823
+      "stars": 147830,
+      "forks": 21842
      }
     },
     {
@@ -763,8 +769,8 @@
       "web-design"
      ],
      "metrics": {
-      "stars": 128573,
-      "forks": 8718
+      "stars": 128708,
+      "forks": 8729
      }
     },
     {
@@ -785,8 +791,8 @@
       "skills"
      ],
      "metrics": {
-      "stars": 124312,
-      "forks": 12939
+      "stars": 124383,
+      "forks": 12948
      }
     },
     {
@@ -796,7 +802,7 @@
      "url": "https://github.com/tt-a1i/archify",
      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
      "created_at": "2026-04-15T05:27:37Z",
-     "updated_at": "2026-12-12T14:56:52Z",
+     "updated_at": "2026-12-13T01:26:04Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -821,8 +827,8 @@
       "visualization"
      ],
      "metrics": {
-      "stars": 108512,
-      "forks": 7491
+      "stars": 108981,
+      "forks": 7533
      }
     },
     {
@@ -856,8 +862,8 @@
       "video-production"
      ],
      "metrics": {
-      "stars": 87145,
-      "forks": 11940
+      "stars": 87218,
+      "forks": 11961
      }
     },
     {
@@ -871,8 +877,8 @@
      "language": "JavaScript",
      "topics": [],
      "metrics": {
-      "stars": 85941,
-      "forks": 5997
+      "stars": 86313,
+      "forks": 6269
      }
     },
     {
@@ -889,6 +895,7 @@
       "artificial-intelligence",
       "automation",
       "bot",
+      "codex",
       "command-line",
       "data-science",
       "dsh",
@@ -898,7 +905,6 @@
       "llms",
       "nlp",
       "osint",
-      "polymarket",
       "python3",
       "reddit",
       "terminal",
@@ -907,8 +913,8 @@
       "youtube"
      ],
      "metrics": {
-      "stars": 83723,
-      "forks": 7577
+      "stars": 83874,
+      "forks": 7591
      }
     },
     {
@@ -936,8 +942,8 @@
       "writing-tools"
      ],
      "metrics": {
-      "stars": 79814,
-      "forks": 6323
+      "stars": 79960,
+      "forks": 6339
      }
     },
     {
@@ -969,8 +975,8 @@
       "scientific-visualization"
      ],
      "metrics": {
-      "stars": 60341,
-      "forks": 5257
+      "stars": 60376,
+      "forks": 5262
      }
     },
     {
@@ -980,7 +986,7 @@
      "url": "https://github.com/sickn33/agentic-awesome-skills",
      "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
      "created_at": "2026-01-14T17:48:09Z",
-     "updated_at": "2026-12-12T13:22:42Z",
+     "updated_at": "2026-12-13T00:07:16Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -1005,8 +1011,8 @@
       "skill-library"
      ],
      "metrics": {
-      "stars": 51390,
-      "forks": 7487
+      "stars": 51407,
+      "forks": 7492
      }
     },
     {
@@ -1016,7 +1022,7 @@
      "url": "https://github.com/wshobson/agents",
      "description": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
      "created_at": "2025-07-24T23:28:14Z",
-     "updated_at": "2026-12-12T13:43:15Z",
+     "updated_at": "2026-12-12T15:42:04Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -1041,8 +1047,8 @@
       "subagents"
      ],
      "metrics": {
-      "stars": 43494,
-      "forks": 4600
+      "stars": 43516,
+      "forks": 4604
      }
     },
     {
@@ -1056,8 +1062,8 @@
      "language": "TypeScript",
      "topics": [],
      "metrics": {
-      "stars": 43323,
-      "forks": 3881
+      "stars": 43392,
+      "forks": 3888
      }
     },
     {
@@ -1067,7 +1073,7 @@
      "url": "https://github.com/github/awesome-copilot",
      "description": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.",
      "created_at": "2025-06-11T16:57:39Z",
-     "updated_at": "2026-12-11T05:31:51Z",
+     "updated_at": "2026-12-12T20:42:40Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -1080,8 +1086,8 @@
       "prompt-engineering"
      ],
      "metrics": {
-      "stars": 42063,
-      "forks": 5559
+      "stars": 42075,
+      "forks": 5562
      }
     },
     {
@@ -1109,8 +1115,8 @@
       "study-tools"
      ],
      "metrics": {
-      "stars": 40241,
-      "forks": 4315
+      "stars": 40262,
+      "forks": 4317
      }
     },
     {
@@ -1137,8 +1143,8 @@
       "skills"
      ],
      "metrics": {
-      "stars": 38028,
-      "forks": 4460
+      "stars": 38042,
+      "forks": 4468
      }
     },
     {
@@ -1152,8 +1158,8 @@
      "language": "JavaScript",
      "topics": [],
      "metrics": {
-      "stars": 35842,
-      "forks": 3142
+      "stars": 35861,
+      "forks": 3143
      }
     },
     {
@@ -1172,8 +1178,8 @@
       "vizualization"
      ],
      "metrics": {
-      "stars": 31292,
-      "forks": 2699
+      "stars": 31330,
+      "forks": 2704
      }
     },
     {
@@ -1199,8 +1205,8 @@
       "web-ppt"
      ],
      "metrics": {
-      "stars": 31245,
-      "forks": 2132
+      "stars": 31249,
+      "forks": 2133
      }
     }
    ]
@@ -1229,7 +1235,7 @@
      ],
      "metrics": {
       "downloads": 269386,
-      "likes": 8773
+      "likes": 8902
      }
     },
     {
@@ -1260,7 +1266,7 @@
      ],
      "metrics": {
       "downloads": 3618347,
-      "likes": 1868
+      "likes": 1938
      }
     },
     {
@@ -1287,7 +1293,7 @@
      ],
      "metrics": {
       "downloads": 26277564,
-      "likes": 3532
+      "likes": 3596
      }
     },
     {
@@ -1316,7 +1322,7 @@
      ],
      "metrics": {
       "downloads": 8804525,
-      "likes": 3193
+      "likes": 3251
      }
     },
     {
@@ -1345,7 +1351,7 @@
      ],
      "metrics": {
       "downloads": 5285,
-      "likes": 877
+      "likes": 910
      }
     },
     {
@@ -1388,33 +1394,7 @@
      ],
      "metrics": {
       "downloads": 23495,
-      "likes": 896
-     }
-    },
-    {
-     "id": "model:baidu/Unlimited-SVG",
-     "source": "model",
-     "title": "baidu/Unlimited-SVG",
-     "url": "https://huggingface.co/baidu/Unlimited-SVG",
-     "description": "",
-     "created_at": "2026-11-25T03:40:42.000Z",
-     "updated_at": "2026-12-01T10:09:52.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "transformers",
-      "safetensors",
-      "deepseek_vl_v2",
-      "feature-extraction",
-      "baidu",
-      "vision-language",
-      "image-text-to-text",
-      "custom_code",
-      "license:mit",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 38963,
-      "likes": 3185
+      "likes": 906
      }
     },
     {
@@ -1445,7 +1425,33 @@
      ],
      "metrics": {
       "downloads": 8899,
-      "likes": 1178
+      "likes": 1194
+     }
+    },
+    {
+     "id": "model:baidu/Unlimited-SVG",
+     "source": "model",
+     "title": "baidu/Unlimited-SVG",
+     "url": "https://huggingface.co/baidu/Unlimited-SVG",
+     "description": "",
+     "created_at": "2026-11-25T03:40:42.000Z",
+     "updated_at": "2026-12-01T10:09:52.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "deepseek_vl_v2",
+      "feature-extraction",
+      "baidu",
+      "vision-language",
+      "image-text-to-text",
+      "custom_code",
+      "license:mit",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 38963,
+      "likes": 3191
      }
     },
     {
@@ -1469,142 +1475,7 @@
      ],
      "metrics": {
       "downloads": 226219,
-      "likes": 675
-     }
-    },
-    {
-     "id": "model:Amazon-FMR/Ergo",
-     "source": "model",
-     "title": "Amazon-FMR/Ergo",
-     "url": "https://huggingface.co/Amazon-FMR/Ergo",
-     "description": "",
-     "created_at": "2026-11-23T19:59:25.000Z",
-     "updated_at": "2026-12-04T03:30:35.000Z",
-     "pipeline_tag": "text-generation",
-     "topics": [
-      "transformers",
-      "safetensors",
-      "ergo",
-      "text-generation",
-      "conversational",
-      "moe",
-      "coding",
-      "en",
-      "base_model:Amazon-FMR/Ergo-bf16",
-      "base_model:quantized:Amazon-FMR/Ergo-bf16",
-      "license:other",
-      "eval-results",
-      "endpoints_compatible",
-      "8-bit",
-      "mxfp4",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 48112,
-      "likes": 3074
-     }
-    },
-    {
-     "id": "model:GensPI/Vidu-S3",
-     "source": "model",
-     "title": "GensPI/Vidu-S3",
-     "url": "https://huggingface.co/GensPI/Vidu-S3",
-     "description": "",
-     "created_at": "2026-12-02T06:08:10.000Z",
-     "updated_at": "2026-12-10T12:51:39.000Z",
-     "pipeline_tag": "image-to-video",
-     "topics": [
-      "vidu-s3",
-      "safetensors",
-      "avatar",
-      "video-editing",
-      "video-to-video",
-      "audio-to-video",
-      "video-generation",
-      "real-time",
-      "image-to-video",
-      "arxiv:2612.05429",
-      "arxiv:2609.11638",
-      "arxiv:2607.03118",
-      "license:other",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 0,
-      "likes": 603
-     }
-    },
-    {
-     "id": "model:strata-engine/Qwen4-35B-A3B-Strata",
-     "source": "model",
-     "title": "strata-engine/Qwen4-35B-A3B-Strata",
-     "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
-     "description": "",
-     "created_at": "2026-12-04T05:44:10.000Z",
-     "updated_at": "2026-12-10T09:05:17.000Z",
-     "pipeline_tag": "text-generation",
-     "topics": [
-      "gguf",
-      "strata",
-      "qwen",
-      "qwen4",
-      "moe",
-      "quantization",
-      "mtp",
-      "text-generation",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:quantized:Qwen/Qwen4-35B-A3B",
-      "license:apache-2.0",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 1617272,
-      "likes": 924
-     }
-    },
-    {
-     "id": "model:Lightricks/LTX-2.5",
-     "source": "model",
-     "title": "Lightricks/LTX-2.5",
-     "url": "https://huggingface.co/Lightricks/LTX-2.5",
-     "description": "",
-     "created_at": "2026-07-23T07:55:24.000Z",
-     "updated_at": "2026-11-26T10:57:37.000Z",
-     "pipeline_tag": "image-to-video",
-     "topics": [
-      "diffusion-single-file",
-      "image-to-video",
-      "text-to-video",
-      "video-to-video",
-      "image-text-to-video",
-      "audio-to-video",
-      "text-to-audio",
-      "video-to-audio",
-      "audio-to-audio",
-      "text-to-audio-video",
-      "image-to-audio-video",
-      "image-text-to-audio-video",
-      "ltx-video",
-      "lightricks",
-      "comfyui",
-      "ltx-2.5",
-      "ltx",
-      "en",
-      "de",
-      "es",
-      "fr",
-      "ja",
-      "ko",
-      "zh",
-      "it",
-      "pt",
-      "arxiv:2601.03233",
-      "license:other",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 3191351,
-      "likes": 15307
+      "likes": 723
      }
     },
     {
@@ -1662,7 +1533,177 @@
      ],
      "metrics": {
       "downloads": 1251,
-      "likes": 341
+      "likes": 441
+     }
+    },
+    {
+     "id": "model:GensPI/Vidu-S3",
+     "source": "model",
+     "title": "GensPI/Vidu-S3",
+     "url": "https://huggingface.co/GensPI/Vidu-S3",
+     "description": "",
+     "created_at": "2026-12-02T06:08:10.000Z",
+     "updated_at": "2026-12-10T12:51:39.000Z",
+     "pipeline_tag": "image-to-video",
+     "topics": [
+      "vidu-s3",
+      "safetensors",
+      "avatar",
+      "video-editing",
+      "video-to-video",
+      "audio-to-video",
+      "video-generation",
+      "real-time",
+      "image-to-video",
+      "arxiv:2612.05429",
+      "arxiv:2609.11638",
+      "arxiv:2607.03118",
+      "license:other",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 0,
+      "likes": 605
+     }
+    },
+    {
+     "id": "model:Amazon-FMR/Ergo",
+     "source": "model",
+     "title": "Amazon-FMR/Ergo",
+     "url": "https://huggingface.co/Amazon-FMR/Ergo",
+     "description": "",
+     "created_at": "2026-11-23T19:59:25.000Z",
+     "updated_at": "2026-12-04T03:30:35.000Z",
+     "pipeline_tag": "text-generation",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "ergo",
+      "text-generation",
+      "conversational",
+      "moe",
+      "coding",
+      "en",
+      "base_model:Amazon-FMR/Ergo-bf16",
+      "base_model:quantized:Amazon-FMR/Ergo-bf16",
+      "license:other",
+      "eval-results",
+      "endpoints_compatible",
+      "8-bit",
+      "mxfp4",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 48112,
+      "likes": 3084
+     }
+    },
+    {
+     "id": "model:Lightricks/LTX-2.5",
+     "source": "model",
+     "title": "Lightricks/LTX-2.5",
+     "url": "https://huggingface.co/Lightricks/LTX-2.5",
+     "description": "",
+     "created_at": "2026-07-23T07:55:24.000Z",
+     "updated_at": "2026-11-26T10:57:37.000Z",
+     "pipeline_tag": "image-to-video",
+     "topics": [
+      "diffusion-single-file",
+      "image-to-video",
+      "text-to-video",
+      "video-to-video",
+      "image-text-to-video",
+      "audio-to-video",
+      "text-to-audio",
+      "video-to-audio",
+      "audio-to-audio",
+      "text-to-audio-video",
+      "image-to-audio-video",
+      "image-text-to-audio-video",
+      "ltx-video",
+      "lightricks",
+      "comfyui",
+      "ltx-2.5",
+      "ltx",
+      "en",
+      "de",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "zh",
+      "it",
+      "pt",
+      "arxiv:2601.03233",
+      "license:other",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 3191351,
+      "likes": 15350
+     }
+    },
+    {
+     "id": "model:strata-engine/Qwen4-35B-A3B-Strata",
+     "source": "model",
+     "title": "strata-engine/Qwen4-35B-A3B-Strata",
+     "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+     "description": "",
+     "created_at": "2026-12-04T05:44:10.000Z",
+     "updated_at": "2026-12-10T09:05:17.000Z",
+     "pipeline_tag": "text-generation",
+     "topics": [
+      "gguf",
+      "strata",
+      "qwen",
+      "qwen4",
+      "moe",
+      "quantization",
+      "mtp",
+      "text-generation",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:quantized:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 1617272,
+      "likes": 927
+     }
+    },
+    {
+     "id": "model:ukisai/Swift-Qwen4-35B-A3B",
+     "source": "model",
+     "title": "ukisai/Swift-Qwen4-35B-A3B",
+     "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+     "description": "",
+     "created_at": "2026-12-07T18:55:29.000Z",
+     "updated_at": "2026-12-11T19:23:10.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "qwen4_moe",
+      "image-text-to-text",
+      "qwen4",
+      "moe",
+      "reasoning",
+      "efficient-thinking",
+      "token-efficient",
+      "post-training",
+      "agentic",
+      "terminal-bench",
+      "arxiv:2608.07935",
+      "arxiv:2611.11901",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:finetune:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 829,
+      "likes": 305
      }
     },
     {
@@ -1700,7 +1741,7 @@
      ],
      "metrics": {
       "downloads": 4930537,
-      "likes": 951
+      "likes": 997
      }
     },
     {
@@ -1737,44 +1778,33 @@
      ],
      "metrics": {
       "downloads": 681873,
-      "likes": 428
+      "likes": 433
      }
     },
     {
-     "id": "model:orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+     "id": "model:google/magenta-realtime-3",
      "source": "model",
-     "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-     "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+     "title": "google/magenta-realtime-3",
+     "url": "https://huggingface.co/google/magenta-realtime-3",
      "description": "",
-     "created_at": "2026-12-04T05:56:38.000Z",
-     "updated_at": "2026-12-09T05:04:08.000Z",
-     "pipeline_tag": "text-generation",
+     "created_at": "2026-12-07T16:20:48.000Z",
+     "updated_at": "2026-12-07T17:06:51.000Z",
+     "pipeline_tag": "audio-to-audio",
      "topics": [
-      "gguf",
-      "llama.cpp",
-      "local",
-      "qwen",
-      "qwen4",
-      "moe",
-      "reasoning",
-      "coding",
-      "agentic",
-      "abliterated",
-      "uncensored",
-      "text-generation",
-      "en",
-      "zh",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:quantized:Qwen/Qwen4-35B-A3B",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us",
-      "imatrix",
-      "conversational"
+      "magenta-realtime-3",
+      "tflite",
+      "text-to-audio",
+      "audio-to-audio",
+      "arxiv:2508.04651",
+      "arxiv:2508.05207",
+      "arxiv:2205.01917",
+      "arxiv:2208.12415",
+      "license:cc-by-4.0",
+      "region:us"
      ],
      "metrics": {
-      "downloads": 410785,
-      "likes": 1543
+      "downloads": 12992,
+      "likes": 399
      }
     },
     {
@@ -1817,33 +1847,67 @@
      ],
      "metrics": {
       "downloads": 18006,
-      "likes": 475
+      "likes": 482
      }
     },
     {
-     "id": "model:google/magenta-realtime-3",
+     "id": "model:orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
      "source": "model",
-     "title": "google/magenta-realtime-3",
-     "url": "https://huggingface.co/google/magenta-realtime-3",
+     "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+     "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
      "description": "",
-     "created_at": "2026-12-07T16:20:48.000Z",
-     "updated_at": "2026-12-07T17:06:51.000Z",
-     "pipeline_tag": "audio-to-audio",
+     "created_at": "2026-12-04T05:56:38.000Z",
+     "updated_at": "2026-12-09T05:04:08.000Z",
+     "pipeline_tag": "text-generation",
      "topics": [
-      "magenta-realtime-3",
-      "tflite",
-      "text-to-audio",
-      "audio-to-audio",
-      "arxiv:2508.04651",
-      "arxiv:2508.05207",
-      "arxiv:2205.01917",
-      "arxiv:2208.12415",
-      "license:cc-by-4.0",
+      "gguf",
+      "llama.cpp",
+      "local",
+      "qwen",
+      "qwen4",
+      "moe",
+      "reasoning",
+      "coding",
+      "agentic",
+      "abliterated",
+      "uncensored",
+      "text-generation",
+      "en",
+      "zh",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:quantized:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "imatrix",
+      "conversational"
+     ],
+     "metrics": {
+      "downloads": 410785,
+      "likes": 1565
+     }
+    },
+    {
+     "id": "model:jesdga/Qwen4-35B-A3B-Basalt",
+     "source": "model",
+     "title": "jesdga/Qwen4-35B-A3B-Basalt",
+     "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+     "description": "",
+     "created_at": "2026-12-04T10:01:59.000Z",
+     "updated_at": "2026-12-12T02:32:35.000Z",
+     "pipeline_tag": "",
+     "topics": [
+      "basalt",
+      "qwen4",
+      "moe",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:finetune:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
       "region:us"
      ],
      "metrics": {
-      "downloads": 12992,
-      "likes": 391
+      "downloads": 3620596,
+      "likes": 704
      }
     },
     {
@@ -1873,65 +1937,33 @@
      ],
      "metrics": {
       "downloads": 451582,
-      "likes": 4295
+      "likes": 4308
      }
     },
     {
-     "id": "model:jesdga/Qwen4-35B-A3B-Basalt",
+     "id": "model:thinkingmachines/Inkling-2-Mini-Base",
      "source": "model",
-     "title": "jesdga/Qwen4-35B-A3B-Basalt",
-     "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+     "title": "thinkingmachines/Inkling-2-Mini-Base",
+     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
      "description": "",
-     "created_at": "2026-12-04T10:01:59.000Z",
-     "updated_at": "2026-12-12T02:32:35.000Z",
-     "pipeline_tag": "",
-     "topics": [
-      "basalt",
-      "qwen4",
-      "moe",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:finetune:Qwen/Qwen4-35B-A3B",
-      "license:apache-2.0",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 3620596,
-      "likes": 689
-     }
-    },
-    {
-     "id": "model:ukisai/Swift-Qwen4-35B-A3B",
-     "source": "model",
-     "title": "ukisai/Swift-Qwen4-35B-A3B",
-     "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
-     "description": "",
-     "created_at": "2026-12-07T18:55:29.000Z",
-     "updated_at": "2026-12-11T19:23:10.000Z",
+     "created_at": "2026-12-09T21:59:57.000Z",
+     "updated_at": "2026-12-11T18:16:53.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
       "transformers",
       "safetensors",
-      "qwen4_moe",
+      "inkling2_loop",
       "image-text-to-text",
-      "qwen4",
       "moe",
-      "reasoning",
-      "efficient-thinking",
-      "token-efficient",
-      "post-training",
-      "agentic",
-      "terminal-bench",
-      "arxiv:2608.07935",
-      "arxiv:2611.11901",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:finetune:Qwen/Qwen4-35B-A3B",
       "license:apache-2.0",
       "endpoints_compatible",
+      "8-bit",
+      "modelopt",
       "region:us"
      ],
      "metrics": {
-      "downloads": 829,
-      "likes": 243
+      "downloads": 828,
+      "likes": 218
      }
     },
     {
@@ -1967,50 +1999,7 @@
      ],
      "metrics": {
       "downloads": 142651,
-      "likes": 868
-     }
-    },
-    {
-     "id": "model:openbmb/MiniCPM5-15B-A2.5B",
-     "source": "model",
-     "title": "openbmb/MiniCPM5-15B-A2.5B",
-     "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-     "description": "",
-     "created_at": "2026-11-18T12:49:58.000Z",
-     "updated_at": "2026-12-03T14:02:41.000Z",
-     "pipeline_tag": "text-generation",
-     "topics": [
-      "transformers",
-      "safetensors",
-      "minicpm5_moe",
-      "text-generation",
-      "minicpm",
-      "minicpm5",
-      "moe",
-      "long-context",
-      "tool-calling",
-      "on-device",
-      "edge-ai",
-      "conversational",
-      "en",
-      "zh",
-      "dataset:openbmb/Ultra-FineWeb",
-      "dataset:openbmb/UltraX-Preview",
-      "dataset:openbmb/Ultra-FineWeb-L3",
-      "dataset:openbmb/UltraData-Math",
-      "dataset:openbmb/UltraData-Code",
-      "dataset:openbmb/UltraData-SFT-2605",
-      "dataset:openbmb/UltraData-SFT-Agent-2609",
-      "dataset:openbmb/UltraData-RL-2609",
-      "arxiv:2506.07900",
-      "arxiv:2602.09003",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 42273,
-      "likes": 1280
+      "likes": 872
      }
     }
    ]
@@ -2018,22 +2007,6 @@
   "spaces": {
    "status": "ok",
    "items": [
-    {
-     "id": "spaces:harness-hub/harness-leaderboard",
-     "source": "spaces",
-     "title": "harness-hub/harness-leaderboard",
-     "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
-     "description": "Which coding-agent harness should you use for your model?",
-     "created_at": "2026-10-15T06:00:13.000Z",
-     "updated_at": "2026-12-10T22:51:16.000Z",
-     "topics": [
-      "docker",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 788
-     }
-    },
     {
      "id": "spaces:hf-Asdqqq/wan2-2-i2v-v3",
      "source": "spaces",
@@ -2048,7 +2021,23 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 276
+      "likes": 314
+     }
+    },
+    {
+     "id": "spaces:harness-hub/harness-leaderboard",
+     "source": "spaces",
+     "title": "harness-hub/harness-leaderboard",
+     "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+     "description": "Which coding-agent harness should you use for your model?",
+     "created_at": "2026-10-15T06:00:13.000Z",
+     "updated_at": "2026-12-10T22:51:16.000Z",
+     "topics": [
+      "docker",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 793
      }
     },
     {
@@ -2064,7 +2053,23 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 303
+      "likes": 304
+     }
+    },
+    {
+     "id": "spaces:CohereLabs/cohere-transcribe-2.0",
+     "source": "spaces",
+     "title": "CohereLabs/cohere-transcribe-2.0",
+     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
+     "description": "Speech recognition in 14 languages with Transcribe 2.",
+     "created_at": "2026-12-03T15:54:58.000Z",
+     "updated_at": "2026-12-07T13:41:51.000Z",
+     "topics": [
+      "gradio",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 142
      }
     },
     {
@@ -2081,23 +2086,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 431
-     }
-    },
-    {
-     "id": "spaces:CohereLabs/cohere-transcribe-2.0",
-     "source": "spaces",
-     "title": "CohereLabs/cohere-transcribe-2.0",
-     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
-     "description": "Speech recognition in 14 languages with Transcribe 2.",
-     "created_at": "2026-12-03T15:54:58.000Z",
-     "updated_at": "2026-12-07T13:41:51.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 135
+      "likes": 439
      }
     },
     {
@@ -2114,7 +2103,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 1290
+      "likes": 1295
      }
     },
     {
@@ -2130,7 +2119,104 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 612
+      "likes": 611
+     }
+    },
+    {
+     "id": "spaces:alesha-pro/moe-blogpost-ru",
+     "source": "spaces",
+     "title": "alesha-pro/moe-blogpost-ru",
+     "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru",
+     "description": "Русский перевод руководства HF по обучению MoE-моделей",
+     "created_at": "2026-12-07T19:06:22.000Z",
+     "updated_at": "2026-12-07T19:52:02.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 98
+     }
+    },
+    {
+     "id": "spaces:ideogram-ai/ideogram-4.6",
+     "source": "spaces",
+     "title": "ideogram-ai/ideogram-4.6",
+     "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
+     "description": "Ideogram 4.6 text-to-image and iterative editing",
+     "created_at": "2026-12-07T18:46:00.000Z",
+     "updated_at": "2026-12-09T15:22:43.000Z",
+     "topics": [
+      "gradio",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 53
+     }
+    },
+    {
+     "id": "spaces:ukisai/swift-qwen4-35b-countdown",
+     "source": "spaces",
+     "title": "ukisai/swift-qwen4-35b-countdown",
+     "url": "https://huggingface.co/spaces/ukisai/swift-qwen4-35b-countdown",
+     "description": "",
+     "created_at": "2026-12-10T17:44:57.000Z",
+     "updated_at": "2026-12-11T17:56:12.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 51
+     }
+    },
+    {
+     "id": "spaces:webml-community/Qwen4-WebGPU",
+     "source": "spaces",
+     "title": "webml-community/Qwen4-WebGPU",
+     "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU",
+     "description": "Run Qwen4-35B-A3B entirely locally in your browser on WebGPU",
+     "created_at": "2026-12-04T04:51:38.000Z",
+     "updated_at": "2026-12-04T05:01:33.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 121
+     }
+    },
+    {
+     "id": "spaces:zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "source": "spaces",
+     "title": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "description": "generate a video from an image with a text prompt",
+     "created_at": "2025-07-30T19:03:28.000Z",
+     "updated_at": "2026-08-25T20:31:17.000Z",
+     "topics": [
+      "gradio",
+      "mcp-server",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 3984
+     }
+    },
+    {
+     "id": "spaces:waitinghere/Krea2T-Revamped",
+     "source": "spaces",
+     "title": "waitinghere/Krea2T-Revamped",
+     "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
+     "description": "Edit one image from a prompt. Keep the look consistent.",
+     "created_at": "2026-10-19T03:38:31.000Z",
+     "updated_at": "2026-12-08T21:38:50.000Z",
+     "topics": [
+      "gradio",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 371
      }
     },
     {
@@ -2174,104 +2260,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 313
-     }
-    },
-    {
-     "id": "spaces:alesha-pro/moe-blogpost-ru",
-     "source": "spaces",
-     "title": "alesha-pro/moe-blogpost-ru",
-     "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru",
-     "description": "Русский перевод руководства HF по обучению MoE-моделей",
-     "created_at": "2026-12-07T19:06:22.000Z",
-     "updated_at": "2026-12-07T19:52:02.000Z",
-     "topics": [
-      "static",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 97
-     }
-    },
-    {
-     "id": "spaces:ukisai/swift-qwen4-35b-countdown",
-     "source": "spaces",
-     "title": "ukisai/swift-qwen4-35b-countdown",
-     "url": "https://huggingface.co/spaces/ukisai/swift-qwen4-35b-countdown",
-     "description": "",
-     "created_at": "2026-12-10T17:44:57.000Z",
-     "updated_at": "2026-12-11T17:56:12.000Z",
-     "topics": [
-      "static",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 50
-     }
-    },
-    {
-     "id": "spaces:ideogram-ai/ideogram-4.6",
-     "source": "spaces",
-     "title": "ideogram-ai/ideogram-4.6",
-     "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
-     "description": "Ideogram 4.6 text-to-image and iterative editing",
-     "created_at": "2026-12-07T18:46:00.000Z",
-     "updated_at": "2026-12-09T15:22:43.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 51
-     }
-    },
-    {
-     "id": "spaces:zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-     "source": "spaces",
-     "title": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-     "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-     "description": "generate a video from an image with a text prompt",
-     "created_at": "2025-07-30T19:03:28.000Z",
-     "updated_at": "2026-08-25T20:31:17.000Z",
-     "topics": [
-      "gradio",
-      "mcp-server",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 3981
-     }
-    },
-    {
-     "id": "spaces:webml-community/Qwen4-WebGPU",
-     "source": "spaces",
-     "title": "webml-community/Qwen4-WebGPU",
-     "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU",
-     "description": "Run Qwen4-35B-A3B entirely locally in your browser on WebGPU",
-     "created_at": "2026-12-04T04:51:38.000Z",
-     "updated_at": "2026-12-04T05:01:33.000Z",
-     "topics": [
-      "static",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 114
-     }
-    },
-    {
-     "id": "spaces:waitinghere/Krea2T-Revamped",
-     "source": "spaces",
-     "title": "waitinghere/Krea2T-Revamped",
-     "url": "https://huggingface.co/spaces/waitinghere/Krea2T-Revamped",
-     "description": "Edit one image from a prompt. Keep the look consistent.",
-     "created_at": "2026-10-19T03:38:31.000Z",
-     "updated_at": "2026-12-08T21:38:50.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 370
+      "likes": 311
      }
     },
     {
@@ -2287,7 +2276,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 225
+      "likes": 223
      }
     },
     {
@@ -2303,7 +2292,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 437
+      "likes": 435
      }
     }
    ]
@@ -2349,7 +2338,7 @@
      "updated_at": "2026-12-08T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 1,
+      "likes": 2,
       "comments": 2
      }
     },
@@ -2377,7 +2366,7 @@
      "updated_at": "2026-11-27T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 26,
+      "likes": 27,
       "comments": 2
      }
     },
@@ -2461,7 +2450,7 @@
      "updated_at": "2026-12-07T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 2,
+      "likes": 4,
       "comments": 2
      }
     },
@@ -2531,7 +2520,7 @@
      "updated_at": "2026-11-29T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 5,
+      "likes": 6,
       "comments": 2
      }
     }
@@ -2550,8 +2539,8 @@
      "updated_at": "2026-12-11T05:00:21Z",
      "topics": [],
      "metrics": {
-      "points": 1128,
-      "comments": 197
+      "points": 1144,
+      "comments": 200
      }
     },
     {
@@ -2564,8 +2553,8 @@
      "updated_at": "2026-12-11T08:57:01Z",
      "topics": [],
      "metrics": {
-      "points": 964,
-      "comments": 185
+      "points": 985,
+      "comments": 183
      }
     },
     {
@@ -2578,36 +2567,8 @@
      "updated_at": "2026-12-11T02:39:54Z",
      "topics": [],
      "metrics": {
-      "points": 957,
-      "comments": 493
-     }
-    },
-    {
-     "id": "news:50828982",
-     "source": "news",
-     "title": "After Oakland installed classroom air purifiers, kids missed less school",
-     "url": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/",
-     "description": "",
-     "created_at": "2026-12-09T21:16:45Z",
-     "updated_at": "2026-12-09T21:16:45Z",
-     "topics": [],
-     "metrics": {
-      "points": 743,
-      "comments": 372
-     }
-    },
-    {
-     "id": "news:50833479",
-     "source": "news",
-     "title": "A bill to provide for federal oversight of frontier AI [pdf]",
-     "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
-     "description": "",
-     "created_at": "2026-12-10T04:24:35Z",
-     "updated_at": "2026-12-10T04:24:35Z",
-     "topics": [],
-     "metrics": {
-      "points": 446,
-      "comments": 353
+      "points": 972,
+      "comments": 499
      }
     },
     {
@@ -2620,22 +2581,22 @@
      "updated_at": "2026-12-12T06:09:21Z",
      "topics": [],
      "metrics": {
-      "points": 380,
-      "comments": 114
+      "points": 701,
+      "comments": 198
      }
     },
     {
-     "id": "news:50828791",
+     "id": "news:50833479",
      "source": "news",
-     "title": "How much water and electricity does AI use?",
-     "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+     "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+     "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
      "description": "",
-     "created_at": "2026-12-09T21:02:22Z",
-     "updated_at": "2026-12-09T21:02:22Z",
+     "created_at": "2026-12-10T04:24:35Z",
+     "updated_at": "2026-12-10T04:24:35Z",
      "topics": [],
      "metrics": {
-      "points": 264,
-      "comments": 283
+      "points": 448,
+      "comments": 354
      }
     },
     {
@@ -2662,8 +2623,8 @@
      "updated_at": "2026-12-10T18:59:11Z",
      "topics": [],
      "metrics": {
-      "points": 215,
-      "comments": 196
+      "points": 216,
+      "comments": 197
      }
     },
     {
@@ -2676,8 +2637,8 @@
      "updated_at": "2026-12-11T00:31:36Z",
      "topics": [],
      "metrics": {
-      "points": 208,
-      "comments": 77
+      "points": 211,
+      "comments": 78
      }
     },
     {
@@ -2690,7 +2651,7 @@
      "updated_at": "2026-12-10T18:03:56Z",
      "topics": [],
      "metrics": {
-      "points": 127,
+      "points": 128,
       "comments": 88
      }
     },
@@ -2704,8 +2665,22 @@
      "updated_at": "2026-12-11T09:13:04Z",
      "topics": [],
      "metrics": {
-      "points": 124,
-      "comments": 109
+      "points": 125,
+      "comments": 110
+     }
+    },
+    {
+     "id": "news:50861666",
+     "source": "news",
+     "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+     "url": "https://eraofai.org/",
+     "description": "",
+     "created_at": "2026-12-12T01:34:36Z",
+     "updated_at": "2026-12-12T01:34:36Z",
+     "topics": [],
+     "metrics": {
+      "points": 96,
+      "comments": 40
      }
     },
     {
@@ -2719,21 +2694,7 @@
      "topics": [],
      "metrics": {
       "points": 95,
-      "comments": 156
-     }
-    },
-    {
-     "id": "news:50830140",
-     "source": "news",
-     "title": "Google AI Ultra plan in eligible coding agents",
-     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-     "description": "",
-     "created_at": "2026-12-09T22:38:06Z",
-     "updated_at": "2026-12-09T22:38:06Z",
-     "topics": [],
-     "metrics": {
-      "points": 95,
-      "comments": 107
+      "comments": 157
      }
     },
     {
@@ -2751,20 +2712,6 @@
      }
     },
     {
-     "id": "news:50861666",
-     "source": "news",
-     "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
-     "url": "https://eraofai.org/",
-     "description": "",
-     "created_at": "2026-12-12T01:34:36Z",
-     "updated_at": "2026-12-12T01:34:36Z",
-     "topics": [],
-     "metrics": {
-      "points": 86,
-      "comments": 29
-     }
-    },
-    {
      "id": "news:50860283",
      "source": "news",
      "title": "AI is about to bestow income inequality we've never seen before",
@@ -2774,8 +2721,50 @@
      "updated_at": "2026-12-11T22:36:40Z",
      "topics": [],
      "metrics": {
-      "points": 65,
-      "comments": 34
+      "points": 69,
+      "comments": 41
+     }
+    },
+    {
+     "id": "news:50868134",
+     "source": "news",
+     "title": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+     "url": "https://github.com/tuct/alpstuga-esphome",
+     "description": "",
+     "created_at": "2026-12-12T18:35:46Z",
+     "updated_at": "2026-12-12T18:35:46Z",
+     "topics": [],
+     "metrics": {
+      "points": 62,
+      "comments": 18
+     }
+    },
+    {
+     "id": "news:50848000",
+     "source": "news",
+     "title": "Inside Nvidia and Microsoft's fight against open-weight AI rules",
+     "url": "https://www.politico.com/news/2026/12/10/nvidia-microsoft-tech-execs-against-new-ai-rules-01203888",
+     "description": "",
+     "created_at": "2026-12-11T03:02:37Z",
+     "updated_at": "2026-12-11T03:02:37Z",
+     "topics": [],
+     "metrics": {
+      "points": 47,
+      "comments": 5
+     }
+    },
+    {
+     "id": "news:50869673",
+     "source": "news",
+     "title": "AI has cracked Russia's doomsday radio, the most famous numbers station",
+     "url": "https://100toolkit.com/blog/uvb-76/",
+     "description": "",
+     "created_at": "2026-12-12T21:12:56Z",
+     "updated_at": "2026-12-12T21:12:56Z",
+     "topics": [],
+     "metrics": {
+      "points": 45,
+      "comments": 17
      }
     },
     {
@@ -2788,8 +2777,8 @@
      "updated_at": "2026-12-11T12:28:05Z",
      "topics": [],
      "metrics": {
-      "points": 2027,
-      "comments": 978
+      "points": 2077,
+      "comments": 1005
      }
     },
     {
@@ -2802,22 +2791,22 @@
      "updated_at": "2026-12-11T17:12:56Z",
      "topics": [],
      "metrics": {
-      "points": 214,
-      "comments": 41
+      "points": 223,
+      "comments": 42
      }
     },
     {
-     "id": "news:50831660",
+     "id": "news:50847451",
      "source": "news",
-     "title": "The x86-64 levels do not match the hardware",
-     "url": "https://lemire.me/blog/2026/12/09/the-x86-64-levels-do-not-match-the-hardware/",
+     "title": "Pretraining data can play a large role in misalignment",
+     "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
      "description": "",
-     "created_at": "2026-12-10T00:43:23Z",
-     "updated_at": "2026-12-10T00:43:23Z",
+     "created_at": "2026-12-11T01:42:06Z",
+     "updated_at": "2026-12-11T01:42:06Z",
      "topics": [],
      "metrics": {
-      "points": 142,
-      "comments": 87
+      "points": 251,
+      "comments": 186
      }
     }
    ]

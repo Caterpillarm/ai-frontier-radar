@@ -1,408 +1,516 @@
 {
- "generated_at": "2026-12-12T09:35:00+08:00",
- "date": "2026-12-12",
+ "generated_at": "2026-12-13T09:35:00+08:00",
+ "date": "2026-12-13",
  "picks": [
-  "skill:blader/humanizer",
-  "spaces:baidu/Unlimited-SVG",
-  "spaces:kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-  "skill:op7418/guizang-ppt-skill",
-  "news:50849320",
-  "github:erkamyaman/sleepytoken",
-  "github:mankidev/antialgorithm",
-  "model:Nanbeige/Nanbeige4.3-3B",
-  "spaces:webml-community/Qwen4-WebGPU",
-  "news:50847856"
+  "news:50863065",
+  "github:HKUDS/Game-Anything",
+  "spaces:CohereLabs/cohere-transcribe-2.0",
+  "skill:tt-a1i/archify",
+  "skill:mvanhorn/last30days-skill",
+  "spaces:ideogram-ai/ideogram-4.6",
+  "skill:virgiliojr94/book-to-skill",
+  "spaces:MiniMaxAI/minimax-h3-image",
+  "github:aporiafox/AI-Xue",
+  "model:google/magenta-realtime-3",
+  "news:50840859",
+  "model:Lightricks/LTX-2.5"
  ],
  "observations": [
   {
-   "title": "今天的主角不是新模型，是 skill：普通人能直接拿走的东西在变多",
-   "body": "今日精华 10 条里 4 条是 Agent Skill（humanizer、guizang-ppt-skill、antialgorithm，加上像素游戏教程推荐的开源 skill），解决的都是改稿、做 PPT、起名海报这类日常活。skill 源榜首 obra/superpowers 已 33.6 万星，前五全部 12 万星以上。模型发布决定上限，但 skill 决定普通人今天能不能把 AI 用顺手——选题因此继续向可直接安装试用的条目倾斜。",
-   "evidence": "本期自抓 6 源 120 条；skill 源前五 stars 336455/207115/147659/128369/124225；今日 picks 中 skill 占 3 条加教程内推荐 1 类"
+   "title": "今天先学会怀疑 AI 的搜索词，再谈新工具",
+   "body": "本期头条不是新模型，而是一次 1,075 次运行的实验：AI 查价时约 54% 的运行把猜测金额夹带进搜索词，引用真实、样本已污染。与此同时 skill 源前五全部 8 万星以上（superpowers 33.7 万、archify 10.9 万、last30days 8.4 万），普通人能直接拿走的工具继续变多——工具越强，越要检查它搜了什么、读了什么。",
+   "evidence": "Search smuggling 实验 579/1,075 次运行夹带价格、13,248 次搜索；本期自抓 6 源 120 条，skill 源 stars 前五 336893/207445/147830/128708/124383"
   },
   {
-   "title": "本地与浏览器运行继续下探，但体积是诚实的门槛",
-   "body": "Nanbeige4.3-3B 的 Q6_K 量化只有约 3.47 GiB、8–16GB 内存可试；另一边浏览器跑 Qwen4-35B-A3B 默认要下约 27 GB。「能在本地跑」已不是一句话能说清的事，必须同时报体积、量化和硬件——本刊对每条本地条目都标注这三项，缺一不推荐下载。",
-   "evidence": "Nanbeige 官方 GGUF 档位 Q4_K_M 2.60 GiB / Q6_K 3.47 GiB；Qwen4-WebGPU 源码实读单一 Q2_K_XL 档约 27.19 GB"
+   "title": "「能试」和「能本地跑」是两回事，本刊分开报",
+   "body": "今天 12 条精华里 9 条打开浏览器或装个 skill 就能试（转写、修图、生图、游戏、教材）；但 Ideogram 本地要 24GB 显存、MiniMax H3 权重超 130GB、LTX-2.5 下载约 66 GiB、Magenta 实时版要 Pro/Max Mac。Space 试玩≠家用机能跑，每条都标注了体积、硬件与许可，缺一不推荐下载。",
+   "evidence": "Ideogram nf4 14GB/24GB 显卡（官方说法）；MiniMax H3 68.65GB+66.7GB 编码器；LTX-2.5 快速开始约 66 GiB（官方 README）；Magenta 实时需 Pro/Max 芯片（官方表）"
   },
   {
-   "title": "开放权重：生态还在扩张，监管阴影同步变浓",
-   "body": "本期 120 条信号中 Qwen4 相关占 14 条、含 5 条 uncensored/abliterated 衍生，生态动员力未减；同时 HN 新闻源里开放权重相关帖占 5 条，最高 1803 points。传闻不可信，但 TRACE Act 这类「下载实名」提案是真的。对普通人的实际建议只有一句：常用模型本地备份、学会离线运行，其余等法案文本。",
-   "evidence": "2026-12-12 自抓 120 条中 Qwen4 相关 14 条、uncensored/abliterated 5 条；news 源开放权重相关 5 条，points 1803/1093/928/868/212"
+   "title": "开放权重继续扩张，许可与监管的账要逐条算",
+   "body": "本期 120 条信号中 Qwen4 相关仍占大头、uncensored/abliterated 衍生继续出现；但「开放」成色分化明显：cohere-transcribe 是 Apache 2.0 真开源，Ideogram/MiniMax/LTX 都是带营收门槛与地域限制的社区许可。HN 高分话题也集中在开放权重监管之争（多条 900+ 分）。下载前先看 license，比看榜单重要。",
+   "evidence": "本期 120 条中 Qwen4 相关占 13 条（模型源 24 条中占 10 条）、uncensored/abliterated 衍生 5 条；HN news:50852005 2077 分、50847856 972 分均围绕开放权重监管；三条生图/视频模型 license 均含营收门槛原文"
   }
  ],
  "items": {
-  "skill:blader/humanizer": {
-   "verdict": "今日最值得普通人直接上手的一条：免费、五分钟装好，专治 AI 文案的「一眼假」；但它治的是读感，不是检测器，官方明说过不了 AI 检测。",
-   "positioning": "给 AI Agent 用的写作改稿 skill（v4.0.0，MIT），把 AI 味文本改得像人写的且不改变原意。",
-   "what": "输入一段 AI 生成文本（粘贴、给文件，或附 2–3 段自己写的样本做语气匹配），输出第一稿、残留问题清单和终稿；文件模式只改散文不动代码与链接。适合用 Claude Code / Codex / Claude.ai 写东西的人。",
-   "how_it_works": "基于维基百科「Signs of AI writing」指南，26 种 AI 写作痕迹按强度排序（如「不是 X 而是 Y」、单行金句收尾、假深刻格言、三段式排比、破折号滥用），前 5 种见一处改一处，弱信号需叠加才动；流程为标记→改写→对照原文查事实丢失→定稿，口语吐槽类文本保留怒气不乱改。",
+  "news:50863065": {
+   "verdict": "今天最值得普通人看的一条：AI 查价时可能先猜个数字、再只搜支持这个数字的网页——引用全是真的，结论从搜索那一步就歪了。",
+   "positioning": "给 AI 深度研究挑出的一个可复现毛病：搜索夹带（search smuggling）",
+   "what": "作者 Dan Shapiro 问 ChatGPT 西雅图心理治疗师时薪的第 95 百分位，得到 250 美元；追问搜索词才发现，模型直接搜带 250、275 美元的页面，而不是先找费率调查再算分布。他把这种「把猜测塞进搜索词、只捞回支持证据」命名为 search smuggling。凡是查工资、装修报价、二手价、竞品定价这类没有现成答案、要 AI 自己攒样本的问题，都可能中招。",
+   "how_it_works": "机制很朴素：搜索引擎只负责找出符合查询词的页面，不会告诉你这个价格在整体分布里偏高还是偏低。查询里一旦带上候选金额，返回样本就被锚定，后面的归纳再认真也只是在污染样本上计算。",
    "evidence": [
-    "今日信号 79,601 stars / 6,304 forks（2026-12-12 自抓快照）",
-    "releases 实读：v4.0.0 于 2026-11-10 发布，main 最近提交 2026-11-19，维护活跃",
-    "README 宣称盲测评委 16/16 偏好其改写（官方自述，未独立验证）"
+    "作者用同一道题测 11 个模型、四档思考强度，共 1,075 次运行、13,248 次搜索；579 次运行（约 54%）至少有一次搜索夹带了价格（作者实验，2026-12-12 发布）",
+    "思考档越高夹带运行占比越高（Low 32%→XHigh 79%），但单次搜索夹带率稳定在 13%–15%，主因是搜索次数从每轮 3.4 次增至 26.1 次",
+    "模型平均答案 274 美元，作者对照的真实第 95 百分位为 447 美元（FAIR Health/CMS 口径，不含纯自费治疗师）",
+    "HN 701 分、198 评论，评论区多人报告查 eBay 硬件价、产品选型时遇到同类锚定"
    ],
    "advantages": [
-    "对照自己写一句「改得自然点」：有成体系的 26 条清单、强弱分级、改后自检和语气样本匹配，稳定得多",
-    "对照「AI 降重/过检测」工具：明确声明不以骗过检测器为目标，定位诚实"
+    "价值不在结论吓人，而在它查了原始搜索词、不只看最终答案和引用，样本量与口径公开、可复现可证伪",
+    "给普通用户一个立刻能用的检查动作：别只点引用，先看它搜了什么"
    ],
    "limitations": [
-    "过不了 AI 检测器，别拿它应付查重场景",
-    "26 条痕迹以英文写作为主，中文特有 AI 腔覆盖程度未见说明",
-    "v4.0.0 允许在泛泛处补「确知为真」的具体细节，引入编造风险，重要文本需人工核对",
-    "skill 免费，但要依托 Claude/Codex 等付费订阅或额度运行"
+    "主实验本质是一道题，十余道扩展题无完整统计，54% 不能推广为所有研究任务的普遍发生率",
+    "主要经编码代理运行，网页版仅作者手工抽查，不同产品界面结果可能不同",
+    "个人实验、未经同行评审；「真实值」依赖所选数据源口径"
    ],
-   "who_should_care": "适合写公众号、小红书、工作汇报、求职材料，常用 AI 起草又怕一眼假的人；不适合需要过检测器的人。",
-   "try_it": "Claude Code 内 /plugin marketplace add blader/humanizer 后 /plugin install humanizer@humanizer；Codex 用 npx skills add blader/humanizer --global --agent codex。装好后 /humanizer + 粘贴文本，约 5 分钟。",
+   "who_should_care": "所有用 AI 查价、比价、谈薪酬、做竞调的人，尤其财务、运营、销售和自由职业者；纯闲聊用户可跳过。",
+   "try_it": "下次让 AI 查没有现成答案的数字时：要求它先列全部原始搜索词、禁止搜索词出现候选金额/品牌/结论，优先找调查与官方统计等「分母数据」再计算；或换一个完全不同的锚点重问，看答案是否被拖走。5 分钟就能验证。",
    "watch_signals": [
-    "v4「补细节」是否引发事实错误反馈",
-    "中文社区是否出现本地化 fork"
-   ],
-   "confidence": "high",
-   "sources": [
-    {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/blader/humanizer"
-    },
-    {
-     "label": "Wikipedia: Signs of AI writing",
-     "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
-    }
-   ]
-  },
-  "spaces:baidu/Unlimited-SVG": {
-   "verdict": "普通人可直接试的实用型选手：传一张图、还你一个可编辑的矢量图，做图标/贴纸/课件配图的人会真用上；复杂照片别抱太高期望，免费额度也只够试一两张。",
-   "positioning": "百度 ERNIE 多模态团队开源模型 Unlimited-SVG（MIT）的官方在线演示，把图片「重画」成结构化、可编辑的 SVG。",
-   "what": "输入一张图片（图标、图表、插画、照片皆可），输出可继续编辑的 SVG 文件。适合做 PPT/海报/图标、想把截图里的图变成矢量的人。",
-   "how_it_works": "基于 DeepSeek-OCR，整图压成 1024 个视觉 token 后由 MoE 解码器一口气生成上万 token 的长 SVG；图片等比缩放垫到 2048×2048 画布不切块，贪心解码上限 30,000 token。Space 在 ZeroGPU 上流式输出并自动续接直到 SVG 闭合，耗时几十秒到几分钟。",
-   "evidence": [
-    "模型 likes 3,170、downloads 36,815，Space likes 295（2026-12-12 HF 口径）",
-    "权重 BF16 共 3.336B 参数、约 6.68 GB；已有 40+ 社区复刻 Space",
-    "模型卡无任何基准分数或竞品定量对比，「替代前沿 API」为官方宣称，未独立验证"
-   ],
-   "advantages": [
-    "对照 Illustrator 图像描摹等传统转矢量工具：语义重画，文字线条更可能保留为可编辑结构，而非一堆锯齿路径",
-    "对照多模态大模型 API 写 SVG：本地可部署、MIT 免费、长输出不按 token 付费（质量差距未验证）"
-   ],
-   "limitations": [
-    "免费额度紧：未登录约 2 分钟/天，复杂图一张要几分钟，可能只够试一两张",
-    "本地跑门槛高：需 x86-64 Linux + NVIDIA BF16 显卡 + trust_remote_code",
-    "小字、细线、照片还原度与错字率无公开评测；输出可能不完整",
-    "是图生 SVG 不是文生图，没有原图就没有输入"
-   ],
-   "who_should_care": "适合做图标/贴纸/表情包、课件与汇报配图、把 Logo 截图矢量化的人；不适合指望它精修复杂照片的人。",
-   "try_it": "打开 https://huggingface.co/spaces/baidu/Unlimited-SVG ，先登录 HF 账号拿额度，上传一张图标或简单插画试水，几十秒到几分钟一张，额度内免费。",
-   "watch_signals": [
-    "社区 WebGPU 版能否在浏览器本地跑",
-    "百度是否补基准与失败案例"
-   ],
-   "confidence": "medium",
-   "sources": [
-    {
-     "label": "HF Space",
-     "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG"
-    },
-    {
-     "label": "模型卡",
-     "url": "https://huggingface.co/baidu/Unlimited-SVG"
-    },
-    {
-     "label": "GitHub",
-     "url": "https://github.com/baidu/Unlimited-SVG"
-    }
-   ]
-  },
-  "spaces:kandinskylab/Kandinsky-ImageSR-2.0-Demo": {
-   "verdict": "普通人最容易立刻上手的一条：打开网页上传模糊图先试 ×2，不要一上来 ×4。关键不是能不能变大，而是它补出的细节是否可信。",
-   "positioning": "KandinskyLab 官方一步式图片增强与超分辨率 Demo，修复老照片、放大截图、提升低清图片观感。",
-   "what": "上传/拖放/粘贴图片，可选 ×1 只增强不放大、×2/×4 放大，调 Creativity 0–8（默认 4），用前后对比滑杆检查细节；有 5 组内置示例，保留最近 8 个结果。",
-   "how_it_works": "底层是 image-to-image 扩散式超分模型 Kandinsky-ImageSR-2.0（约 39.6 亿参数），Space 跑在 HF ZeroGPU 上；一步式处理，不用自己调采样步数。输出最长边上限 8192 像素，过大输入会先缩小。",
-   "evidence": [
-    "Space 428 likes、状态 RUNNING（2026-12-12 HF API 实读）；模型 1,437 likes、12,824 downloads，GGUF 量化版 33,810 downloads",
-    "官方 H100 速度基准（官方宣称，未独立验证）：1024×1024 输入 ×1/×2/×4 为 0.172s/1.46s/4.04s，不能推导消费级显卡速度",
-    "Space 与模型标注 MIT（内置 VAE 来自 Apache-2.0 的 FLUX.1-schnell）"
-   ],
-   "advantages": [
-    "对照手机/浏览器直接拉大：扩散式超分按内容重建纹理，比双三次插值更适合老照片与插画",
-    "对照只有 ×4 的放大工具：有 ×1 原尺寸增强，尺寸够但发糊发灰时更对症",
-    "对照黑盒在线工具：模型、代码、量化版与许可都公开，可本地部署"
-   ],
-   "limitations": [
-    "生成式超分会补细节也可能补错，人脸、文字、商标要放大检查；Creativity 越高越不能当原始证据",
-    "无公开质量基准（PSNR/LPIPS 等），不能宣称比同类更准",
-    "网页版依赖 ZeroGPU 配额与排队；上传图片的隐私保留政策未核查，敏感图不宜上传",
-    "本地 BF16 权重 7.39 GiB，官方 ×4 峰值显存 9.35 GiB（H100 口径），普通显卡无保证"
-   ],
-   "who_should_care": "适合修复老照片、低清头像、游戏截图、商品图的人，以及用 ComfyUI 想加超分节点的人；证件与证据类图片不适合。",
-   "try_it": "打开 https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo ，同一张图做 ×1、×2（Creativity 2–4）、×4 三组对照，重点检查文字和人脸是否被脑补。网页试用免费，等待取决于队列。",
-   "watch_signals": [
-    "是否发布与同类模型的质量对照而非只有速度与示例图",
-    "消费级显卡显存与速度实测"
-   ],
-   "confidence": "medium",
-   "sources": [
-    {
-     "label": "HF Space",
-     "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo"
-    },
-    {
-     "label": "模型卡",
-     "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
-    }
-   ]
-  },
-  "skill:op7418/guizang-ppt-skill": {
-   "verdict": "值得普通创作者优先试，前提是已在用 Claude Code、Codex 等能读写文件的 Agent；它做的是有杂志感的网页幻灯片，不是公司汇报用的可协作 .pptx。",
-   "positioning": "面向个人分享、产品发布与内容创作者的 Agent Skill，把两套受约束的视觉系统、版式模板、配图/封面流程和演讲者模式打包，生成单文件 HTML 幻灯片。",
-   "what": "把文章、Markdown、大纲或产品资料交给 Agent，指定杂志风或瑞士风，生成可浏览器直接打开的横向翻页 PPT，还能延伸做公众号/小红书封面、配图、每页演讲备注与双窗口演讲者模式。",
-   "how_it_works": "不是在线 PPT 网站，而是一套供 Agent 读取的 SKILL.md、HTML 模板、版式参考与校验脚本：先问风格/受众/时长，再选锁定版式填内容（杂志风 10 种布局、瑞士风 22 种），可选生成配图，最后按 checklist 查溢出与对齐。主题色只能从预设选，牺牲自由换一致性。",
-   "evidence": [
-    "今日信号 31,219 stars / 2,131 forks（2026-12-12 自抓快照）",
-    "README 明示两套风格版式与主题数、演讲者模式功能；main 最近更新 2026-10-30，有 v1.1.0 标签",
-    "LICENSE 为 AGPL-3.0；效果图与稳定性为项目方展示，未独立实测"
-   ],
-   "advantages": [
-    "对照普通 AI 生成 PPTX：HTML 是文本，Agent 更易修改校验，单文件不需服务器",
-    "对照 Canva/PowerPoint 自由排版：锁定版式减少 AI 常见的字号失控与每页风格不一致",
-    "对照只做幻灯片的工具：同一视觉系统延伸到公众号头图、小红书封面，适合一人多平台"
-   ],
-   "limitations": [
-    "核心交付是 HTML 不是 PPTX；不适合大段表格、培训课件与多人协作编辑（README 自划边界）",
-    "需要能读写文件、执行 shell 的 Agent，普通聊天机器人不推荐",
-    "成本不止 skill 本身：Agent 订阅/API 与可选配图费用另算，不能宣称免费做 PPT",
-    "AGPL-3.0 许可，商用或二次分发前需单独核对义务"
-   ],
-   "who_should_care": "适合做线下分享、产品发布、个人品牌演讲且已在用编程 Agent 的人；只需要公司汇报表格的人不适合。",
-   "try_it": "npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill ，然后让 Agent 基于一篇文章做 6–10 页小样，检查中文断行、图片裁切与双窗口演讲模式。",
-   "watch_signals": [
-    "是否补齐可直接打开的真实 HTML deck 示例",
-    "PPTX 导出是否进入主流程"
-   ],
-   "confidence": "medium",
-   "sources": [
-    {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/op7418/guizang-ppt-skill"
-    }
-   ]
-  },
-  "news:50849320": {
-   "verdict": "值得普通人照着试的实操指南，但不是「AI 一键生成好像素游戏」的证明：真正有价值的是把像素美术规则写成数字交给 AI 执行；文章同时是 Mopan 自家平台的获客内容，演示瑕疵已被 HN 读者挑出。",
-   "positioning": "给想用 AI 做复古小游戏、做出来总觉得脏糊像劣质图的人看的教程，专治画面为什么不像真像素画。",
-   "what": "Mopan 发布的长篇教程，八条原则加可直接复制给编程 AI 的提示词简报。核心判断：图像模型只学到像素画的样子没理解小网格，编程 AI 又喜欢任意缩放、半透明渐变和系统字体，把像素尺寸与颜色弄乱。",
-   "how_it_works": "一个网格（如 640×360、角色约 64 像素高）；只用整数倍放大加最近邻采样；全游戏限 32–48 色、转灰度查可读性；一个光源平涂不用半透明光晕；分层视差做纵深；逐帧动画不用代码旋转拉伸冒充；AI 生成图先「落格」压到色板；规则全部写成数字简报并让 AI 截图自检。",
-   "evidence": [
-    "HN 241 points / 165 comments（2026-12-12 快照），热度高不等于效果获认可",
-    "原文引用 Celeste 美术师等像素画规则；示例 Emberwick「一天做成」为作者自述，未独立验证",
-    "HN 高互动评论指出修复后图描边仍 1–2 像素变化、演示猫武器换手等瑕疵"
-   ],
-   "advantages": [
-    "对照直接让图像模型生成像素风图：减少像素大小不一、颜色失控、字体违和与缩放模糊",
-    "对照只学提示词技巧：拆成网格/色板/光源/层级/动画等可检查项，不会画也能验收 AI",
-    "不必绑定 Mopan：简报与开源清理工具可用于 Claude Code、Codex、Godot、Phaser 等工具链"
-   ],
-   "limitations": [
-    "利益相关明确：作者即 Mopan，每条原则后有平台段落并引导付费使用其 Skill",
-    "文章自承守规则不保证好看，构图与审美仍要人判断；落格限色解决不了逐像素构图与动画一致性",
-    "像素风玩家对 AI 素材可能强烈抵触，技术能做不等于玩家愿买"
-   ],
-   "who_should_care": "适合想做浏览器小游戏、独立游戏原型、游戏 Jam 作品的普通人；只想玩游戏的人可跳过。",
-   "try_it": "先不用付费平台：把原文数字简报复制给现有编程 AI，要求做 640×360、32–48 色、角色 64 像素高、整数倍放大的单场景；验收只看灰度可读性、像素同大小、颜色数与逐帧动画四件事。",
-   "watch_signals": [
-    "开源像素 Skill 在不同模型上的动画稳定性",
-    "独立开发者用此流程做出的可玩作品而非单张效果图"
+    "各家深度研究是否开始公开搜索计划与原始查询",
+    "独立研究在更多题型与网页版上能否复现约五成夹带率"
    ],
    "confidence": "medium",
    "sources": [
     {
      "label": "原文",
-     "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai"
+     "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
     },
     {
      "label": "HN 讨论",
-     "url": "https://news.ycombinator.com/item?id=50849320"
+     "url": "https://news.ycombinator.com/item?id=50863065"
     }
    ]
   },
-  "github:erkamyaman/sleepytoken": {
-   "verdict": "想法讨喜：把订阅里不用就清零的 AI 额度在睡觉时花掉。值得订了多个 AI 编程工具的人围观试用，但它只有 4 天大且本质是无人值守放权，先小范围试、别第一晚交出重要仓库。",
-   "positioning": "Rust 写的命令行工具（MIT），翻你的笔记与历史会话挑没做的想法，让本机已装的编码 Agent 通宵做出来，早上给一份报告。",
-   "what": "输入笔记（Obsidian/Logseq/Markdown 等）、近 21 天 Agent 会话、仓库 TODO、GitHub issues；输出每任务一个 git 仓库（含规格与笔记）加晨报 REPORT.md。使用者是同时订了 Claude/Codex/Gemini 等、额度常剩的人。",
-   "how_it_works": "四步：挖想法并按频次/新近度排名（发送前打码密钥邮箱，官方宣称）→由额度最足的 Agent 挑今晚能做完的→自问自答产出规格→多 Agent 并行，谁撞限额就连笔记交接给下一个。支持十余种 Agent，能读预算窗口的做计划；官方称提示词要求不 push 不发布、部分 Agent 工具层禁 push、每轮 git 检查点、连败 3 次停用。",
+  "github:HKUDS/Game-Anything": {
+   "verdict": "把要学的东西做成能玩的浏览器小游戏：现成的打开就能玩，自制需要一个 AI 编程助手；项目仅一周新，教学效果尚无独立证据。",
+   "positioning": "港大 HKUDS 的「玩游戏学任何东西」开源项目：现成游戏库 + 给 AI 助手的制游戏工具包",
+   "what": "两条线：一是 GameHub 社区游戏库，首发 16 款覆盖十个领域，如算法→《Big-O Warehouse》选排序方法体验复杂度、乐理→《Street Band》选和弦听功能、法庭证据→《Objection!》辨传闻证据；二是工具包（ga harness + skills），把一句话学习目标变成规则里嵌着知识点的浏览器游戏，而不是答题测验。",
+   "how_it_works": "只玩：打开 GameHub 选游戏，浏览器直接玩，键盘/鼠标/触摸、中英切换。自制：装进 Codex、Claude Code、Cursor 等助手，说一句「用 ga-start 做一个关于……的游戏」，助手先提问确认玩法画风，玩家试玩前两分钟、迭代 2–3 轮，最后 ga verify 检查并导出单文件，可离线发给学生。",
    "evidence": [
-    "2026-12-08 创建，937 stars / 81 forks / 43 open issues（2026-12-12 实读）",
-    "首日连发 v1.0.0→v1.0.4，已上 Homebrew/npm/crates.io",
-    "README 示例明确标注 example、动图为 demo 回放，无独立用户实测，效果未验证"
+    "2026-12-06 创建，核查时 6,530 stars / 615 forks，12-12 仍在推送",
+    "README 新闻栏 12-06 至 12-12 几乎每日更新，12-12 一条即 8 位社区贡献者 11 项修复，社区在真参与",
+    "ga verify 六项检查为项目自述，未独立验证；GameHub 是否收费 README 未明说"
    ],
    "advantages": [
-    "对照自己写 cron 跑单个 Agent：多了想法挖掘排名、多 Agent 撞限额接力、按预算窗口调度与统一晨报",
-    "对照额度浪费就算了：把沉没成本变成可审阅的文件夹，不满意直接删"
+    "相对闪卡/刷题：知识嵌进规则、即时反馈、可重玩试不同策略",
+    "相对让聊天 AI 随手写小游戏：有模板、画风包、验证流程和现成库，老师可导出单文件离线分发；MIT 许可"
    ],
    "limitations": [
-    "项目仅 4 天、43 个 open issues，稳定性未经时间检验",
-    "放权风险真实：部分 Agent 是 yolo/allow-all 模式，只有提示词约束无工具层拦截",
-    "要整夜开电脑耗电，务必确认各订阅已关付费超额，否则可能真花钱",
-    "无人值守用量是否符合各家订阅条款，README 未说明，需自查"
+    "极新（约一周），长期维护与游戏质量稳定性未知",
+    "自制门槛在必须有 AI 编程助手（多为付费订阅/API，README 未给成本），纯小白只能玩现成的",
+    "生成游戏的知识点正确性无第三方学习效果研究，考试/专业内容仍需人工核对",
+    "安装会下载 Chromium 供 agent 截图，体积与网络要求不低；Windows 需 Git Bash 或 WSL"
    ],
-   "who_should_care": "适合同时订 2 个以上 AI 编程订阅、笔记积压想法、愿早上花 20 分钟审夜班成果的人；只有一个免费额度或不写代码的人用不上。",
-   "try_it": "brew install erkamyaman/tap/sleepytoken → 先 sleepytoken status 看额度、sleepytoken ideas 看它会挑什么（不花额度）→ 确认后再 sleepytoken pin 指定一个小任务试一晚。安装加预览约 10 分钟。",
+   "who_should_care": "想用游戏理解抽象概念的自学者、给学生做互动练习的老师、已在用 Claude Code/Codex 的爱好者。",
+   "try_it": "先去 GameHub 玩一款与自己领域相关的（如 Big-O Warehouse），10 分钟判断「规则是否真的在教东西」；有编程助手再试一句自制。需 Node.js 20.10+。",
    "watch_signals": [
-    "open issues 修复速度与首个非作者实测帖",
-    "各 Agent 厂商对无人值守用量的态度"
+    "GameHub 游戏数量与社区 PR 增速",
+    "是否出现独立教学效果评测",
+    "AGX 平台收费模式"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/HKUDS/Game-Anything"
+    },
+    {
+     "label": "GameHub",
+     "url": "https://agx.cool/#/gamehub"
+    }
+   ]
+  },
+  "spaces:CohereLabs/cohere-transcribe-2.0": {
+   "verdict": "开源语音转文字第一梯队，中文在支持列表内且可商用；普通人先在 Space 免费试，本地跑选 450M 的 Nano 更现实。",
+   "positioning": "Cohere 开源权重语音识别 Transcribe 2 的官方在线演示，14 种语言含普通话",
+   "what": "上传或录一段音，它转成文字：自动识别语种，两种稿子可选——verbatim 保留「嗯」和重复，clean 去掉口头禅直接出可读稿；自带词级时间戳和强制对齐（给已有文稿配时间轴，做字幕用）。同系列 Nano 为 450M 参数、功能相同，适合普通电脑。",
+   "how_it_works": "Space 打开即试（CPU 运行）。本地：transformers>=5.27.0、Python 3.11+ 几行代码，超 35 秒音频自动切分拼接；社区已有 MLX（Apple 芯片）、GGUF、浏览器 WebGPU 移植，普通电脑优先 Nano + GGUF/MLX。",
+   "evidence": [
+    "模型 906 likes / 23,495 下载，Nano 482 likes / 18,006 下载，Space 142 likes（2026-12-13 核查）",
+    "模型卡：Open ASR Leaderboard 英文平均 WER 4.97%，开源最佳、总榜第三（榜单 v1.18.0，2026-12-04，官方转引）",
+    "FLEURS 14 语言平均 2.99%，中文 CER 6.84%（Nano 8.83%）；同表 Qwen3.1 ASR Flash 中文 5.18%、whisper-large-v3 7.61%——中文不是它的最强项",
+    "非语音音频幻觉出文字比例 HushBench 0.00%（上一代 48.71%，Cohere 自测，未独立复现）"
+   ],
+   "advantages": [
+    "Apache 2.0 真开源可商用，对比不少 ASR 模型限非商用",
+    "转写+时间戳+对齐一个模型搞定，做字幕/纪要少拼一个对齐工具；clean 模式直接出可读稿",
+    "Nano 以四分之一参数在 14 语言平均上胜过上一代 2B"
+   ],
+   "limitations": [
+    "无说话人区分（谁说的要另配模型），多人会议是硬伤",
+    "无原生流式，实时字幕需 vLLM 分段方案；不能喂自定义词表，人名术语纠错无门",
+    "词时间戳只在英/法/荷评测过，中文精度未验证；只支持普通话，方言/粤语不在列表",
+    "短于 4 秒片段自动语种识别易串语种；2B 版官方未给消费级显存要求"
+   ],
+   "who_should_care": "做字幕、访谈/会议转录、播客文字稿的人；想把录音留在本地又要可商用许可的开发者。",
+   "try_it": "Space 里传一段自己的中文录音（带口头禅、多人对话各一段），对比 verbatim/clean 并看时间戳；满意再考虑 Nano 本地版。约 5 分钟。",
+   "watch_signals": [
+    "中文社区实测口碑",
+    "说话人区分配套方案",
+    "Nano 在普通笔记本/手机上的移植成熟度"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "Space",
+     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0"
+    },
+    {
+     "label": "模型卡",
+     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+    },
+    {
+     "label": "Nano",
+     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+    }
+   ]
+  },
+  "skill:tt-a1i/archify": {
+   "verdict": "给 AI 编程助手装的画图技能：一句话变可交互的单文件 HTML 图或一页答案，旅行计划、学习地图也能画；前提是你已在用这类助手。",
+   "positioning": "Agent Skill：把想法、计划、代码库变成可探索的交互图或结论先行的一页答案",
+   "what": "装进 Claude Code、Codex、Cursor、OpenCode、Copilot 后描述需求，它生成 10 种图型（架构、流程、时序、数据流、ERD、树、时间线等）或一页 explainer（结论+分面板+表格+带出处）；还能做仓库架构诊断、PR 走读、故事式讲解导出视频。产物是单个自包含 HTML，离线可开、发给别人交互还在，可导出长图或打印 PDF。",
+   "how_it_works": "让助手按其 llms.txt 自行安装或用 skills CLI 安装，之后直接说「用 Archify 画：浏览器→API→Redis→PostgreSQL」，再对话式改（加鉴权、高亮某条路径、换主题）。看图的人无需安装。Apache 2.0 免费，真正成本是助手订阅/API。",
+   "evidence": [
+    "2026-04-15 创建，108,981 stars / 7,533 forks，核查当日仍在推送，稳定版 v3.3.5（2026-12-06）",
+    "395 个 open issues，热度与问题量都大",
+    "徽章称 skills.sh 安装 200K+、Trending 周榜第一等为项目自述/转引，未独立核实"
+   ],
+   "advantages": [
+    "相对 Mermaid/draw.io：产物是可点、可追踪路径的成品页而非静态图，能从真实仓库读证据、结论带出处（自述）",
+    "相对让 AI 生成一次性网页：有图型规范与校验，改图是增量对话而非重画；社区案例已扩到旅行 CityWalk、合同审查、事故复盘"
+   ],
+   "limitations": [
+    "没有 AI 助手就用不了，非技术用户门槛在订阅与安装",
+    "不做 Mermaid 自动解析、托管分享、拖拽编辑，改图靠对话",
+    "图的质量与事实正确性取决于助手模型，诊断结论需人工核对",
+    "同名第三方付费服务多，README 明说非官方，认准 archify.si 与 GitHub，勿在仿站付费/传数据"
+   ],
+   "who_should_care": "已在用 AI 编程助手、常需向同事/客户讲清方案的人；想把旅行计划、学习路线、复盘做成可分享一页图的人。",
+   "try_it": "先看 archify.si/gallery 现成示例；已装助手者用一句话画自己的一个真实流程，再要求改一处，检验增量修改是否靠谱。",
+   "watch_signals": [
+    "open issues 处理速度",
+    "是否推出无助手也能用的官方入口",
+    "第三方仿站风险"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/tt-a1i/archify"
+    },
+    {
+     "label": "示例画廊",
+     "url": "https://archify.si/gallery"
+    }
+   ]
+  },
+  "skill:mvanhorn/last30days-skill": {
+   "verdict": "少见的现成工具：一句话查清某人/某产品最近 30 天在全网被怎么讨论，零配置能跑核心源；完整版要交浏览器登录态和各平台 key，隐私风险先说清。",
+   "positioning": "跨 Reddit/X/YouTube/TikTok/HN 等 20+ 源的「最近 30 天」社交搜索 skill",
+   "what": "装进 Claude Code / Codex / Cursor 等宿主，输入 /last30days <话题>，并行搜各平台，按点赞/播放/Polymarket 赔率等真人参与度打分、合并同一事件，合成带引用的简报。用途：开会面试前查对方近况、买东西旅行前看社区吐槽、看一家公司没发布先招什么人/申请什么专利。结果存本地，可进 SQLite 做定时 watchlist。",
+   "how_it_works": "零配置可用：Reddit（含评论）、HN、Polymarket、GitHub 及公司话题的专利与招聘页。TikTok/IG 等走 ScrapeCreators（1 万次免费后按量付费），X 可用浏览器 cookie 免费或 X API 计费，Brave 搜索 2,000 次/月免费。排序信号是参与度而非 SEO，能拿到 YouTube 转录、Reddit 高赞评论这类搜索引擎不索引的深度。",
+   "evidence": [
+    "83,874 stars / 7,591 forks，2026-01-23 建仓，12-12 仍在推送，最新 v4.10.0（2026-12-10），MIT，open issues 47",
+    "安装路径成熟：Claude Code marketplace、npx skills、claude.ai 上传 .skill、Desktop .mcpb；有 --preflight 先看它读什么 cookie、写什么文件",
+    "README 示例数字为作者个案，未独立验证；「searches people, not editors」为营销话术"
+   ],
+   "advantages": [
+    "相对 Google/聊天 AI 单源搜索：用用户自带 key/登录态桥接各平台围墙花园，是结构性差异",
+    "相对通用 deep research：按参与度排序、能下钻评论与转录"
+   ],
+   "limitations": [
+    "完整版要交浏览器 cookie/各平台 token，账号安全与平台条款（尤其 X、TikTok、小红书抓取）风险自担，README 未给封号概率",
+    "源越多配置越碎，Desktop 与 Code 两套凭据不互通；Windows 支持明示 deferred，Desktop 需 Python 3.12+",
+    "按热度排序天然放大情绪与谣言，简报质量取决于宿主模型，未见独立评测；迭代极快，行为可能频繁变化"
+   ],
+   "who_should_care": "常做人/公司/产品近况速查的职场人、创作者、投资者；已在用 Claude Code/Codex 的人成本最低，纯小白门槛偏高。",
+   "try_it": "Claude Code 里 /plugin marketplace add mvanhorn/last30days-skill 后安装，或 npx skills add mvanhorn/last30days-skill -g；先跑 --preflight，零配置跑一个话题验证 Reddit/HN 部分，再决定是否解锁 X/YouTube/TikTok。",
+   "watch_signals": [
+    "各平台封堵 cookie 抓取的政策变化",
+    "ScrapeCreators 免费额度变化",
+    "是否出独立质量评测"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/mvanhorn/last30days-skill"
+    }
+   ]
+  },
+  "spaces:ideogram-ai/ideogram-4.6": {
+   "verdict": "主打「只改你说的那一处、其余不动」的修图模型，量化版能塞进一张 24GB 显卡；但权重非商用许可，且榜单第一是托管版、不是这个下载版。",
+   "positioning": "Ideogram 4.6 dev 官方演示：文生图 + 多轮迭代编辑一体，图内文字是传统强项",
+   "what": "给一张图说一句话（换衣服颜色、换材质、改招牌字、加墨镜），只改指定处，结果可再喂回去一步步迭代；也可多张参考图拼主体/产品/风格；无参考图直接文生图。Space 为官方在线演示，打开即试。",
+   "how_it_works": "本地：权重 gated，需同意许可登录下载；bf16 38GB（唯一支持 Diffusers）、fp8 21GB、nf4 14GB，量化版整模可进单张 24GB 显卡（官方说法）；12 步采样，最高 4096×4096。默认 2.9GB magic prompt LoRA 本地扩写提示词；若改用托管扩写或安全筛查，图片与提示词会发往第三方。",
+   "evidence": [
+    "模型 910 likes / 5,285 下载，Space 53 likes，2026-12-01 建仓、12-09 更新",
+    "Rapidata 多步编辑榜第一（1,818 分）——官方明说这是托管版 Precise Edit 的成绩，含未开源系统，dev 版结果会不同，勿把榜单分安到下载版",
+    "第三方实测称 dev 版招牌拼写正确、单句编辑干净，但只跑了一次编辑，属弱证据"
+   ],
+   "advantages": [
+    "相对多数开源文生图：卖点是多轮编辑不漂移（人物/产品/版式保持一致）+ 图内文字",
+    "相对闭源修图服务：可本地跑、无按张计费；年营收 100 万美元以下公司可免费商用"
+   ],
+   "limitations": [
+    "许可非宽松开源：权重为 Non-Commercial，年营收 ≥100 万美元或对外提供 API/托管不在免费范围（代码才是 Apache 2.0）",
+    "gated 下载多一道手续；量化版不支持 Diffusers，ComfyUI 等工具链适配尚在路上",
+    "托管版与开源版同提示词结果不同，Space 体验不能完全代表本地；中文文字渲染模型卡未给证据",
+    "24GB 显存对普通人仍是高门槛，无独显只能用 Space/官网"
+   ],
+   "who_should_care": "做海报、电商产品图、社媒配图的个人与小团队；想本地批量改图又不想按张付费的人。",
+   "try_it": "Space 里拿自己的照片/产品图做三连改（换色→加物件→改文字），专看没提到的部分有没有被动过。约 10 分钟。",
+   "watch_signals": [
+    "dev 版独立评测",
+    "ComfyUI/量化工具链支持",
+    "许可条款是否放宽"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "Space",
+     "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6"
+    },
+    {
+     "label": "模型卡",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+    }
+   ]
+  },
+  "skill:virgiliojr94/book-to-skill": {
+   "verdict": "把一本常翻的书/一堆文档编译成 agent 随问随答的技能，省 token 的账算得透明；但答得对不对作者自认没测过，别当知识库真理用。",
+   "positioning": "把技术书、文档文件夹转成结构化 Agent Skill 的工具",
+   "what": "生成 SKILL.md（核心心智模型+章节索引）+ 逐章文件（按需加载）+ 术语表 + 模式库 + 决策速查表。支持 PDF/EPUB/DOCX/MD/HTML/RTF/MOBI，也能折叠内部文档、品牌规范、论文簇并增量更新。之后问「/my-book replication」只加载相关章节回答。",
+   "how_it_works": "两半结构：确定性 Python 提取器把文档变干净文本，agent 按规范生成 skill。同一份 ~/.agents/skills/<slug>/ 可被 Copilot CLI、Claude Code、Codex 等多宿主发现；生成后可发布到 GitHub（默认私有）。",
+   "evidence": [
+    "40,262 stars / 4,317 forks，2026-05-01 建仓，12-09 仍在推送，v2.1.0（2026-12-03），MIT",
+    "成本账标注分级：提取 token 为实测（如 Think Python 2 全文 119K tokens），每问约 5,000 tokens 为假设值，故「省 24×/35×」是估算；生成约 1 美元/本为估算",
+    "作者明示 answer accuracy is not measured yet，grounding check 只是自洽门禁非准确率；1,247 个测试通过为自述未复跑"
+   ],
+   "advantages": [
+    "相对整本塞上下文：一次付费、后续每问只加载切片，账算在明处",
+    "相对 RAG：编译时抽框架/决策规则/反模式，适「一本书深用」；作者自认多书广搜 NotebookLM 更好，本工具赢在嵌进工作流"
+   ],
+   "limitations": [
+    "生成 skill 答题准确率未测量，框架抽取可能失真，关键结论回原书核对",
+    "扫描版 PDF 无文本层会直接停，需自己先 OCR；图表内文字不提取",
+    "版权红线：只处理自己有权读的副本，生成 skill 不得公开再分发他人版权书；远程 Search & Read 的确认不等于版权授权",
+    "单人业余维护，长期靠社区"
+   ],
+   "who_should_care": "有一两本反复查的专业书/手册或一堆内部文档的人（程序员、备考者、写作者）；只想搜「哪页提过 X」的人用 RAG/NotebookLM 更合适。",
+   "try_it": "npx skills add virgiliojr94/book-to-skill，先 python3 scripts/extract.py --check 看缺哪些提取器，拿一本自己买的 EPUB/PDF 转换，再用已知答案的问题抽查章节文件是否忠实。",
+   "watch_signals": [
+    "是否发布答题准确率评测",
+    "MCP 远程模式的版权争议",
+    "维护者发版节奏"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/virgiliojr94/book-to-skill"
+    },
+    {
+     "label": "性能账",
+     "url": "https://github.com/virgiliojr94/book-to-skill/blob/master/docs/performance.md"
+    }
+   ]
+  },
+  "spaces:MiniMaxAI/minimax-h3-image": {
+   "verdict": "普通人值得试的是免费 Space 而不是本地部署：文生图和多图编辑装进同一模型、最高 16MP；本地权重合计超 130GB，家用电脑不用考虑原版直跑。",
+   "positioning": "MiniMax-H3-Image 官方 Space：6 步生成/编辑图片",
+   "what": "输入文字生成图片，或上传参考图用 <Picture 1>、<Picture 2> 指代做编辑（换背景、合成、风格统一）。Space 代码显示最多 8 张参考图、分辨率 4/8/16MP 可选（默认 4MP）；模型卡宣称最多 16 张参考图——写作时区分模型宣称与 Space 实际开放。提示词扩写只用于文生图。",
+   "how_it_works": "生成与编辑共用一个 checkpoint，蒸馏到 6 个采样步、无 CFG；有效范围约 4–20MP，约 16MP 效果最佳，宣称无需放大器直出（官方宣称，未独立验证）。Space 运行于 ZeroGPU A10G。",
+   "evidence": [
+    "Space 611 likes、运行中，2026-11-09 创建；关联模型 1,138,946 下载 / 1,641 likes",
+    "模型 DiT 33.1B 参数，BF16 约 68.65GB，另需约 66.7GB 文本编码器，可选提示词扩写模型约 17.9GB",
+    "官方部署示例面向 H200、RTX PRO 6000 等工作站/数据中心卡，未见消费级显卡显存承诺",
+    "「开源指令遵循最强」等为模型卡宣称，未独立验证；本次未实测中文提示词、文字渲染与排队时长"
+   ],
+   "advantages": [
+    "Space 打开即试，不需大显存；文生图与多图编辑入口合一，适合海报底图、产品场景图快速试验",
+    "16MP 直出若质量属实，裁切与印刷余量明显大于常见 1–4MP 输出",
+    "另有 MiniMax API、海螺 AI 等国内入口，普通用户路径比本地部署现实"
+   ],
+   "limitations": [
+    "本地原版体量极大，普通家庭电脑与多数消费级显卡不适合直跑；量化方案未在本次深读中验证",
+    "模型期望详细的英文整图描述，短/中文提示词靠扩写，扩写可能改掉原意",
+    "License 非宽松开源：排除欧盟、英国、韩国、美国适用地域，年收入超 100 万美元或托管服务需另行授权，不得用输出改进其他模型",
+    "Space 依赖 ZeroGPU 配额，速度与可用性可能波动"
+   ],
+   "who_should_care": "想免费试新一代生图/改图效果的创作者、电商运营、设计爱好者；不适合指望家用显卡本地跑原版的人。",
+   "try_it": "打开 Space 先用默认 4MP 试一张文生图，再上传 2–3 张自己的图做换背景/合成，满意再升 8/16MP。不要上传不愿交给云端的私人照片。",
+   "watch_signals": [
+    "Space 长期稳定性与排队",
+    "量化版能否降到消费级显存",
+    "独立横评的中文提示词与人物一致性",
+    "License 地域与商用条款是否放宽"
    ],
    "confidence": "medium",
    "sources": [
     {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/erkamyaman/sleepytoken"
+     "label": "Space",
+     "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image"
+    },
+    {
+     "label": "模型卡",
+     "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"
+    }
+   ]
+  },
+  "github:aporiafox/AI-Xue": {
+   "verdict": "可直接白嫖的完整 AI 教材：9 天冲到 870 stars，体量与授权都实在；作者是在校学生、无高频维护计划，当通识读本别当教科书定本。",
+   "positioning": "《AI学》：面向高中生与零基础读者的中英双语 AI 通识教材，免费 PDF + 互动实验",
+   "what": "经典高中教材体例：「故事漫画破冰 × 高中数学落地 × 人机协作实战」。中文上册 97 页（Transformer、混合专家、长上下文、多模态、智能体、幻觉核查等 8 章）+ 下册 81 页（只用高中向量/概率/不等式推 20 条定量边界）+ 英文下册 71 页。Typst 排版、89 幅编号图表、300 DPI 印刷级 PDF，另有在线试读与互动数学实验站。",
+   "how_it_works": "直接下 PDF 读；老师可课堂打印/非商改编；开发者可复用 MIT 的 Typst 模板与绘图脚本。本地复现：Python 3.10+ 装 typst 等，约 2–3 秒出母版（README 自述，未独立复跑）。",
+   "evidence": [
+    "870 stars / 108 forks，2026-12-04 建仓，12-10 最新 v1.1.2「事实勘误补丁」",
+    "Release 资产实测：上册 PDF 11.25MB/下载 602、下册 6.13MB/549、英文版 5.44MB/236",
+    "授权双轨：教材 CC BY-NC-SA 4.0（免费下载/课堂打印/非商改编，须署名、禁商售），模板脚本 MIT；有 Zenodo DOI 永久归档",
+    "作者公开人机协同清单：人类统筹/推导/终审，多模型协助核验编校"
+   ],
+   "advantages": [
+    "相对零散科普帖：成体系教材+习题答案+定量推导，把「只用高中数学算清 AI 边界」做成可检验的 20 条判据",
+    "相对英文教材：中文原创+英文独立版，完全免费且允许课堂使用",
+    "相对多数 AI 生成读物：公开 AI 协助清单与责任归属、发勘误版、源码可复现"
+   ],
+   "limitations": [
+    "作者在校学生，明示学业优先、无长期高频维护，勘误攒批不定期",
+    "经多模型协助、无同行评审证据，已出勘误版说明确有错漏，公式事实需自行甄别",
+    "CC BY-NC-SA 禁商用，培训机构付费使用需另行授权；下册数学密度高，纯零基础可能劝退",
+    "互动实验站本次未深读，质量未验证"
+   ],
+   "who_should_care": "高中生、想系统补 AI 常识的家长与职场人、中学 STEM 老师（可合法打印进课堂）、想学 Typst 教材排版的开发者。",
+   "try_it": "去 Releases 下 v1.1.2 三册 PDF 先读上册第 1 章，或打开在线试读站试互动实验；国内网盘镜像注意版本可能旧。",
+   "watch_signals": [
+    "勘误与新版节奏",
+    "是否被学校实际采用",
+    "作者维护精力变化"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/aporiafox/AI-Xue"
     },
     {
      "label": "Releases",
-     "url": "https://github.com/erkamyaman/sleepytoken/releases"
-    }
-   ]
-  },
-  "github:mankidev/antialgorithm": {
-   "verdict": "小而锋利的创意 skill：不负责把东西做得更正确，专门阻止 AI 第一反应交出最平均最眼熟的答案。常让 AI 起名做海报的人值得试，规范合规任务别乱用。",
-   "positioning": "面向创意工作的 Agent Skill，覆盖名字、故事、游戏点子、海报、Logo、UI、标语与创意文案。",
-   "what": "给 AI 加一条工作纪律：先说出最 obvious 的平均方案，然后不要直接用它，必须根据项目、受众、地点与约束换一个只能属于这里的方案。例如音乐节海报避开霓虹渐变加吉他剪影的默认组合，从活动细节找新视觉起点。",
-   "how_it_works": "SKILL.md 规则：先命名默认答案并原则上不用；从具体语境出发；语境太薄时 seed.py 随机生成制作方法/配色/版式等起点；moves.py 记录每次避开默认的手法避免变成新模板；视觉任务有 check.py 查文字溢出与对比度；并警告别总用复古印刷米色纸面等「看起来不像 AI」的新套路。",
-   "evidence": [
-    "今日信号 1,353 stars / 84 forks（2026-12-12 自抓快照）；main 最近更新 2026-12-02，有 v1.0.0",
-    "作者披露展示图口径：上排同提示词不用 skill 一批 6 张未删，下排从约十二次运行中挑 6 张，存在挑选偏差",
-    "LICENSE 为 MIT；无盲测或重复率等量化效果证据"
-   ],
-   "advantages": [
-    "对照简单提示「更有创意一点」：给出可执行流程而非口号",
-    "对照调高随机性：种子只提供起点，最终选择仍要能用一句话解释为何属于这个项目",
-    "对照一次性提示词包：有跨会话记忆，避免反复用同一种反 AI 风格"
-   ],
-   "limitations": [
-    "无量化效果证据，展示图下排为作者挑选，营销效果未独立验证",
-    "依赖底层模型听话程度，不能保证每个 Agent 真执行",
-    "可能为了不同而不同，需人筛选；不适用于代码标识符、修 bug 与已定稿文本",
-    "完整 SVG 检查需 Python 3 及 numpy/Pillow 等依赖"
-   ],
-   "who_should_care": "适合觉得 AI 起名海报 UI 都长一个样的创作者与独立开发者；品牌视觉已完全锁定或只做规范文档的人不需要。",
-   "try_it": "npx skills add mankidev/antialgorithm ，拿一个已让 AI 做过且觉得套路的任务重跑，要求先列默认方案再给推荐方案并说明理由；看理由是否真来自你的项目，而非只看是否更怪。",
-   "watch_signals": [
-    "是否发布未挑选的同提示词对照或盲测数据",
-    "历史机制是否形成新的固定套路"
-   ],
-   "confidence": "medium",
-   "sources": [
-    {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/mankidev/antialgorithm"
-    }
-   ]
-  },
-  "model:Nanbeige/Nanbeige4.3-3B": {
-   "verdict": "普通电脑能跑的小个子办公/编程助手候选，值得下载试手感；但「3B 打赢 9B–15B」的惊人分数全是厂商自测，先当本地免费助手，别据此替换主力云端模型。",
-   "positioning": "面向本地部署的紧凑型 Agent 模型（Apache-2.0，中英文），主打写代码、调用工具、办公文档与联网深研，非多模态。",
-   "what": "2026-12-08 发布的开放权重模型，官方提供 GGUF/FP8/INT8/INT4 与 Ollama 版本，普通人不必自己转换权重；支持思考/非思考两种模式与工具调用。",
-   "how_it_works": "Looped Transformer，模型卡称 3B 非嵌入参数（22 层循环 2 次；BF16 GGUF 约 7.77 GiB，不能简单理解为总参 3B）；厂商称用同策略蒸馏从 33B 教师模型转移长程 Agent 能力，未独立复现。标称上下文 512K，但普通电脑跑满的内存与速度另说。",
-   "evidence": [
-    "HF 主仓约 5,992 downloads / 1,056 likes，官方 GGUF 仓下载约 59,744（2026-12-12 口径），多数人冲本地运行",
-    "厂商表内 41 基准平均 50.67，高于 Spark-X2.6-4B 的 39.25 与 Qwen3.5-9B 的 30.72（厂商自测，未独立验证）",
-    "并非全赢：GDPval 71.37 低于 MiniCPM5-15B-A2.5B 的 74.50；无 C-Eval/CMMLU 等通用中文基准"
-   ],
-   "advantages": [
-    "对照云端大模型：可离线、隐私更好、无按次费用，适合不愿上传的文档代码",
-    "对照同级小模型：按厂商口径工具调用与办公深研更强（待实测）；量化文件小，8GB 级设备有机会运行"
-   ],
-   "limitations": [
-    "所有性能结论为厂商自测，「打赢 15B」尤其需独立复现",
-    "主仓需 trust_remote_code，普通人优先用官方 GGUF/Ollama 版",
-    "512K 上下文本地 KV 缓存压力大；无消费级硬件速度与中文长文质量数据",
-    "3B 级能力有上限，严肃财务/法律/医疗判断仍需人工核验"
-   ],
-   "who_should_care": "适合有 8–16GB 内存电脑、想免费离线跑 AI 试编程与文档 Agent 的人；只用手机聊天 App 的人不必折腾。",
-   "try_it": "8–16GB 设备优先 Q6_K（约 3.47 GiB）：ollama run nanbeige/Nanbeige4.3-3B:q6_k 。用自己的任务验收：中文表格算数讲口径、小仓库改 bug 跑测试、读资料做带出处摘要。",
-   "watch_signals": [
-    "独立评测是否复现 Agent 基准",
-    "LM Studio/Ollama 社区真实速度与中文实测"
-   ],
-   "confidence": "medium",
-   "sources": [
-    {
-     "label": "HF 模型卡",
-     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+     "url": "https://github.com/aporiafox/AI-Xue/releases/latest"
     },
     {
-     "label": "官方 GGUF",
-     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF"
+     "label": "在线试读",
+     "url": "https://aporiafox.github.io/AI-Xue/"
     }
    ]
   },
-  "spaces:webml-community/Qwen4-WebGPU": {
-   "verdict": "值得围观但普通人先别急着点下载：35B 级模型塞进浏览器是真本事，可默认档要下约 27 GB，门槛远高于「打开网页就能聊」的印象。",
-   "positioning": "webml-community 的静态网页演示，把 Qwen4-35B-A3B 量化权重下载到本地，用 WebGPU 在浏览器里跑推理聊天（含看图与思考开关）。",
-   "what": "输入文字提问可附图片，输出流式回复并显示 tok/s 与首字延迟；使用者是想零安装、私密试大模型的人。无服务器推理，官方称提问与图片不出本机（与代码结构一致，未抓包验证）。",
-   "how_it_works": "只提供一个量化档 Q2_K_XL（约 27.19 GB，另有 0.90 GB 视觉投影器），权重下载后走本地缓存，推理为手写 WebGPU/WGSL shader 且可在界面查看源码；加载前检查 WebGPU 可用性，不支持直接拦截。模型本体 35B 总参、每 token 激活 3B、原生 1M 上下文、Apache-2.0。",
+  "model:google/magenta-realtime-3": {
+   "verdict": "不是一句话生成一首歌，而是听着你的吉他、哼唱实时补贝斯/鼓的本地伴奏伙伴；代价是实时版基本要求 Pro/Max 级 Apple Silicon Mac。",
+   "positioning": "Google DeepMind 开放权重实时音乐模型：实时音频进、同步伴奏出",
+   "what": "输入实时音频流，输出同步伴奏；用文字或音频示例指定风格，选择目标声部（bass/drums/other 及组合）。适合即兴 jam、练琴补节奏组、给哼唱草稿配贝斯鼓、现场互动装置。模型卡把无障碍音乐创作、音乐治疗、教育列为潜在用途。",
+   "how_it_works": "2.3B 参数流式 encoder-decoder：SpectroStream 编解码 48kHz 立体声，MusicCoCa 把风格提示变条件，Transformer 每 40ms 生成一帧伴奏。官方称实时运行需 Apple Silicon 且 mrt3_base 需 Pro/Max 芯片（M2 Max/M3 Max/M4 Pro/M5 Max 可实时，Air 与 M1/M2 Pro 不可）；离线推理可在任意 Apple Silicon 或 NVIDIA GPU 跑。",
    "evidence": [
-    "Space 2026-12-04 创建、107 likes；底层 Qwen4-35B-A3B likes 8,569、downloads 244,580，unsloth GGUF 版 downloads 24,144,575（2026-12-12 HF 口径，含自动拉取）",
-    "源码实读确认单一量化档与体积；无官方速度基准与量化质量评测"
+    "2026-12-07 上架 HF，12,992 下载 / 399 likes，仓库约 13.7GB",
+    "训练数据约 71,000 小时多来源库存音乐，以器乐为主",
+    "代码 Apache 2.0、权重 CC BY 4.0，许可相对宽松；Google 不主张用户输出权利",
+    "「首批低延迟实时伴奏开放权重模型之一」为 Google 自述，未独立验证；评估指标待后续技术报告，无公开 benchmark"
    ],
    "advantages": [
-    "对照云端聊天：提问图片不出本机、无账号无按量计费",
-    "对照本地装 Ollama：不用装软件配环境，一个链接打开即用，还能看 kernel 源码学 WebGPU 推理"
+    "相对普通 AI 作曲：区别是「听着你演」，是新乐器而非一键成歌",
+    "本地运行、权重开放，可接进 DAW 或二次开发插件，不必完全依赖云端 API 存续"
    ],
    "limitations": [
-    "约 2-bit 激进量化加 27 GB 下载，对宽带与硬盘都是负担，质量损失无评测",
-    "必须有支持 WebGPU 的浏览器与够强 GPU，显存下限未明示，弱机器大概率失败或极慢",
-    "README 只有模板无使用说明；1M 上下文不等于网页能跑满"
+    "实时门槛高：普通 Air、M1/M2 Pro 只能离线渲染；Windows 无官方实时应用路径",
+    "训练以器乐为主，提示出的人声多为无歌词发声，不能当歌手模型",
+    "流派覆盖与非语言人声有已知局限；本次未实机验证音质、跟拍稳定性与延迟",
+    "社区 Space 仅为演示，不能代表本地实时体验"
    ],
-   "who_should_care": "适合有独显或大内存 Mac、好奇浏览器跑大模型到哪一步的人；普通办公本用户大概率只能看热闹。",
-   "try_it": "打开 https://huggingface.co/spaces/webml-community/Qwen4-WebGPU 先确认 WebGPU 可用并看清模型大小再点 Load；下载 27 GB 视带宽几十分钟到数小时，免费但耗流量与硬盘。",
+   "who_should_care": "有 Pro/Max Mac 的业余乐手、制作人、音乐教师、互动艺术创作者；只想一键生成完整歌曲的人会觉得它不像成品 App。",
+   "try_it": "没合适 Mac 先开社区 Space 听演示理解玩法；有 M2 Max/M3 Max/M4 Pro/M5 Max 走官方 HelloA2A 或 magenta-rt[mlx]，把吉他/键盘/DAW 送入，先只开 drums 或 bass 一个声部试跟拍。",
    "watch_signals": [
-    "是否新增更小量化档",
-    "是否补速度与硬件说明、讨论区成功机型反馈"
+    "官方技术报告与延迟/音质评估",
+    "是否出更小的实时模型覆盖 Air",
+    "DAW 插件与 Windows 实时路径"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "模型卡",
+     "url": "https://huggingface.co/google/magenta-realtime-3"
+    },
+    {
+     "label": "GitHub",
+     "url": "https://github.com/magenta/magenta-realtime"
+    }
+   ]
+  },
+  "news:50840859": {
+   "verdict": "最有意思的不是「全球想要什么」，而是裂缝：自己用 AI 多半觉得赚到了，看身边人却觉得他们被 AI 害了；样本只来自 Claude 用户，不能当全球民意。",
+   "positioning": "Anthropic 对 49 万 Claude 用户的开放式访谈：富国要更安全，穷国要更便宜",
+   "what": "2026-09-29 至 10-07，Claude 向用户弹窗邀请约 15 分钟访谈，覆盖 180 国、490,074 份，187,098 份经同意公开可下载。结论：富裕地区第一诉求是更安全的 AI，非洲/拉美/中东及亚洲多地更常要求更便宜、更多功能；撒哈拉以南非洲说 AI 太贵的比例约为北美 4 倍。最不想被 AI 改变的是工作、友谊、艺术；最想改变的是教育、工作、政府。",
+   "how_it_works": "访谈、翻译、分类、打标签大量由 Claude 完成，分类框架经人工调整。注意分母：很多百分比是「提到该主题的轶事」而非全部 49 万人——如谈自己经济影响 76% 正面（22,285 条轶事），谈身边人 82% 负面（9,062 条）。",
+   "evidence": [
+    "490,074 份访谈、187,098 份公开，方法与分母披露较完整，数据可下载复核",
+    "国家越富越常要求安全（r=0.886），越穷越常说太贵（r=−0.894）；学生说 AI 帮学习 74%，教师看学生仅 14%",
+    "HN 95 分、157 评论，高赞质疑包括「公关精选」「自选样本」；作者自认题目举例可能引导答案，地区差异比总排名更可信"
+   ],
+   "advantages": [
+    "规模与开放程度罕见：18.7 万份公开原文可自己检索复核，不只看新闻稿百分比",
+    "问了「什么不要变」「决定不用 AI 做什么」，能看到友谊、艺术、独立思考等产品调查很少问的维度"
+   ],
+   "limitations": [
+    "样本不是全球抽样：全是已在用 Claude、愿聊 15 分钟的人，不用/买不起/反感 Anthropic 的人基本不在内",
+    "AI 访谈+AI 打标签，含混回答的理解会影响百分比；分母多为轶事数，误读会夸大",
+    "Anthropic 研究自己用户再发布，叙事利益始终存在；与上一轮问题人群都变了，不可直接比较"
+   ],
+   "who_should_care": "关心 AI 会不会抢工作、改变友谊与教育的普通读者；做 AI 产品的人可看价格、用量、可靠性与独立思考的真实抱怨。",
+   "try_it": "打开公开访谈浏览器，按国家/职业/关键词搜几份原文对照结论；或下载数据检查某百分比的分母到底是所有人还是提到这件事的人。",
+   "watch_signals": [
+    "独立研究者用公开数据复现或推翻主要结论",
+    "其他 AI 公司是否做同样开放的访谈",
+    "Anthropic 是否在价格/用量上回应可及性诉求"
    ],
    "confidence": "medium",
    "sources": [
     {
-     "label": "HF Space",
-     "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU"
+     "label": "报告",
+     "url": "https://institute.anthropic.com/your-thoughts-on-ai/"
     },
     {
-     "label": "Qwen 官方模型卡",
-     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
-    }
-   ]
-  },
-  "news:50847856": {
-   "verdict": "标题里的「政府与实验室密谋杀死开放权重模型」目前是单人转述的传闻，不是已证实政策；但同周确有两项真实立法动作指向权重分发实名与冻结。别信密谋已定，要认真看「下载模型要实名」会不会推进——这决定你以后还能否自由下载本地模型。",
-   "positioning": "关于免费/本地 AI 未来是否会被管起来的争议帖，HN 928 points / 481 comments。",
-   "what": "原帖称刚打完一通电话，听到政府与前沿实验室密谋先对 Hugging Face、GitHub 等分发平台实行 KYC 实名、再以巨额罚款提高使用风险；作者同时承认尚无法律通过。无具名官员、法案编号、文件或第二信源。",
-   "how_it_works": "传闻与真实立法要分开：TRACE Act 于 2026-12-09 正式提出，要求平台登记上传/下载「外国对手」强力模型与黑客工具者；SAFE AI Act 为 2026-12-02 发布的 108 页讨论稿，管超大实验室的安全框架与权重发布冻结，不是全面禁止开放权重。两者与传闻表面相似，不能反推密谋属实。",
-   "evidence": [
-    "HN 评论总体怀疑，多人追问信源可信度；也有人指出权重可镜像分发、禁不干净，真正受影响的是平台合规成本",
-    "未发现政府机构或前沿实验室确认密谋；能确认的只有 TRACE Act 已提出、SAFE AI Act 仍是讨论稿，均非现行法律"
-   ],
-   "advantages": [
-    "对照完全不关注：把平台 KYC 风险带到公众视野，提醒本地模型用户备份常用权重有现实意义",
-    "对照只看标题恐慌：拆开传闻与法案后能判断自己真正受哪条影响"
-   ],
-   "limitations": [
-    "匿名信源转述无文件，推荐囤积清单含需 8 张 B300 的极端硬件，不切实际",
-    "两项提案都可能停滞或大改，即使通过执行范围仍不确定",
-    "「开放权重被杀死」忽略已下载文件、海外镜像与非美国厂商，更现实风险是下载变麻烦、企业不敢用"
-   ],
-   "who_should_care": "适合在自己电脑跑本地模型、依赖 HF/GitHub 下载权重的人；只用云端 App 的人短期影响小，长期可能影响免费替代品与价格。",
-   "try_it": "不必恐慌囤积：把真正常用的 1–3 个模型权重与运行工具备份到本地并确认断网能启动，学会 Ollama/LM Studio 之一；关注 TRACE Act 委员会进展与 HF/GitHub 声明。",
-   "watch_signals": [
-    "TRACE Act 委员会审议与正式文本对强力模型的定义",
-    "HF、GitHub 等平台公开立场；是否有具名信源证实密谋说法"
-   ],
-   "confidence": "low",
-   "sources": [
+     "label": "方法",
+     "url": "https://institute.anthropic.com/your-thoughts-on-ai/about/"
+    },
     {
      "label": "HN 讨论",
-     "url": "https://news.ycombinator.com/item?id=50847856"
+     "url": "https://news.ycombinator.com/item?id=50840859"
+    }
+   ]
+  },
+  "model:Lightricks/LTX-2.5": {
+   "verdict": "能试但别想在家用显卡跑满血：音画同步的开放权重视频模型里 license 对小团队最友好，但 22B+12B 体量属于租卡/在线玩的档位。",
+   "positioning": "Lightricks 音视频生成模型：一段提示词或一张图生成带同步声音的视频",
+   "what": "文本/图片/视频/音频互转，生成带对白与环境声的视频。权重按组件拆分：22B diffusion transformer（dev 全量 + distilled 少步数版）、Gemma 4 12B 定制文本编码器（必须用自带版）、音视频 VAE、放大器等。官方 pipelines 含快速 distilled、生产质量 DFR、视频转视频、音频生视频、局部重拍、换词保口型等。",
+   "how_it_works": "三条路径：官方 Playground 或 HF 社区 Space 在线玩；ComfyUI 官方指引仓库（含 int8 量化文件）；代码克隆 LTX-2 + uv sync + 下载组件跑 distilled，默认约 5 秒、24fps，提示词建议 ≤200 词电影式单段描述。",
+   "evidence": [
+    "HF 实测 3,191,351 下载 / 15,350 likes，gated=auto（同意会把联系方式分享给 Lightricks 用于营销，可退订），2026-11-26 更新",
+    "官方 README 明示快速开始下载约 66 GiB；显存紧张可用 fp8 量化 + CPU/disk offload",
+    "license 原文：年营收 ≥1,000 万美元须买付费商用协议，否则免费商用；代码 Apache 2.0、权重不属于 Apache",
+    "VRAM ≥32GB 等数字为二手转述官方指南，未读到官方系统要求原文；「首个 DiT 音视频基础模型」为营销宣称，未独立验证，无官方基准数字"
+   ],
+   "advantages": [
+    "相对闭源视频 API：权重可下载自托管、可微调，小团队商用免费门槛写进 license 原文",
+    "相对其他开放视频模型：音画同出 + 多种现成 pipeline + ComfyUI 原生 int8 文件，生态件齐"
+   ],
+   "limitations": [
+    "硬件门槛高：约 66 GiB 下载、官方口径 32GB+ VRAM（二手转述），16GB 笔记本显卡基本无望，24GB 靠量化+offload 且无官方保证",
+    "gated 下载要交联系方式给营销；license 非真开源，大公司付费、衍生受约束",
+    "质量/速度无官方基准，社区 Space 稳定性未知；中文提示词效果未见一手说明"
+   ],
+   "who_should_care": "短视频/广告创作者小团队（营收 <1,000 万美元可免费商用）、有 32GB+ 显卡或愿租云 GPU 的 ComfyUI 玩家；普通人适合在线试玩。",
+   "try_it": "先去官方 Playground 或挑一个 HF Space 生成 5 秒带声视频感受音画同步；有大显存再按 ComfyUI-LTXVideo 指引装 int8 版。",
+   "watch_signals": [
+    "官方是否公布消费级显卡明确 VRAM 档位与速度",
+    "license 再次修订",
+    "社区低显存量化的可用性"
+   ],
+   "confidence": "medium",
+   "sources": [
+    {
+     "label": "模型卡",
+     "url": "https://huggingface.co/Lightricks/LTX-2.5"
     },
     {
-     "label": "TRACE Act 官方新闻稿",
-     "url": "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools"
+     "label": "GitHub",
+     "url": "https://github.com/Lightricks/LTX-2"
     }
    ]
   }
