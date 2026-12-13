@@ -2,8 +2,8 @@ name: 每日更新资讯数据
 
 on:
   schedule:
-    # 北京时间每天 08:30（UTC 00:30）
-    - cron: "30 0 * * *"
+    # 北京时间每天 07:47（UTC 23:47，避开整点/半点调度高峰）
+    - cron: "47 23 * * *"
   workflow_dispatch:
 
 permissions:
