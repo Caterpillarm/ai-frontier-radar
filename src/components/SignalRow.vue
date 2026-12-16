@@ -11,7 +11,7 @@ const props = defineProps({
   item: { type: Object, required: true },
   rank: { type: Number, required: true },
   deep: { type: Object, default: null },
-  fav: Boolean, read: Boolean, focused: Boolean, essence: Boolean,
+  fav: Boolean, read: Boolean, focused: Boolean, essence: Boolean, dup: { type: String, default: '' },
   index: { type: Number, default: 0 },
 });
 const emit = defineEmits(['open', 'fav']);
@@ -30,7 +30,7 @@ const nums = computed(() => {
   } else if (x.sub === 'space') {
     out.push({ html: `<b>${fmt(x.likes)}</b> ♥` }, { text: '浏览器可试玩' }, { text: ago(x.activityAt) + '更新', hl: true });
   } else if (x.sub === 'paper') {
-    out.push({ html: `<b>${fmt(x.likes)}</b> ♥` }, { text: fmt(x.authors) + ' 位作者' }, { text: ago(x.activityAt) + '入选', hl: true });
+    out.push({ html: `<b>${fmt(x.likes)}</b> ♥` }); if (x.authors) out.push({ text: fmt(x.authors) + ' 位作者' }); out.push({ text: ago(x.activityAt) + '入选', hl: true });
   } else {
     out.push({ html: `<b>${fmt(x.points)}</b> HN 分` }, { html: `<b>${fmt(x.comments)}</b> 评论` });
     if (x.domain) out.push({ text: x.domain });
@@ -42,7 +42,7 @@ const nums = computed(() => {
 <template>
   <motion.article
     class="row" :class="{ read, focused }"
-    :data-idx="index" :aria-label="item.title" tabindex="0" role="button"
+    :data-idx="index" :aria-label="item.title" tabindex="0"
     :initial="{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 14 }"
     :while-in-view="{ opacity: read ? 0.5 : 1, y: 0 }"
     :while-tap="reduce ? undefined : { scale: 0.995 }"
@@ -60,6 +60,7 @@ const nums = computed(() => {
         <span class="cat-tick" :class="item.cat"></span><span>{{ catLabel(item) }}</span>
         <span v-if="essence" class="badge-ess">今日精华</span>
         <span v-if="isNew(item)" class="badge-new">新生</span>
+        <span v-if="dup" class="badge-dup">{{ dup }}</span>
         <EdBadge :item="item" :deep="deep" />
       </div>
       <h3>{{ item.title }}</h3>

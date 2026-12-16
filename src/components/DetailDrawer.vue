@@ -29,7 +29,7 @@ const nums = computed(() => {
   if (x.sub === 'space')
     return [['点赞', fmtFull(x.likes)], ['趋势分', fmt(Math.round(x.trending || 0))], ['创建', dateStr(x.createdAt)], ['更新', ago(x.activityAt)]];
   if (x.sub === 'paper')
-    return [['点赞', fmtFull(x.likes)], ['作者数', fmtFull(x.authors)], ['发表', dateStr(x.createdAt)], ['入选每日', ago(x.activityAt)]];
+    return [['点赞', fmtFull(x.likes)], ...(x.authors ? [['作者数', fmtFull(x.authors)]] : []), ['发表', dateStr(x.createdAt)], ['入选每日', ago(x.activityAt)]];
   return [['HN 分', fmtFull(x.points)], ['评论', fmtFull(x.comments)], ['来源', x.domain || '—'], ['发布', ago(x.activityAt)]];
 });
 async function copyCmd() {

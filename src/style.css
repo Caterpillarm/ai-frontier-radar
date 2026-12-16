@@ -101,6 +101,9 @@ a{color:inherit}
 .cat-tick.space{background:#2e7d74}.cat-tick.news{background:#6a5acd}
 .badge-new{color:#fff;background:var(--signal);padding:1px 7px;font-weight:700}
 .badge-ess{color:var(--signal);border:1px solid var(--signal);padding:0 7px;font-weight:700}
+.badge-dup{color:var(--ink2);border:1px dashed var(--ink3);padding:0 7px}
+.mismatch{margin-top:12px;border:1px solid var(--signal);color:var(--ink);background:rgba(255,77,0,.07);
+  padding:9px 14px;font-size:13.5px;line-height:1.6}
 .ed-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border:1px solid var(--line);
   color:var(--ink3);padding:2px 8px;white-space:nowrap;background:var(--paper)}
 .ed-badge.manual{color:var(--warn);border-color:var(--warn)}

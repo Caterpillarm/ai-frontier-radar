@@ -67,6 +67,45 @@ const issueDate = computed(() => {
   const wk = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
   return `${d.getMonth() + 1} 月 ${d.getDate()} 日 · 星期${wk}`;
 });
+// 数据与精华日期错位提示（Actions 定时延迟时实际发生过多次）
+const dayStr = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const dataDay = computed(() => (updatedAt.value ? dayStr(updatedAt.value) : ''));
+const deepDay = computed(() => deep.value?.date || (deepAt.value ? dayStr(deepAt.value) : ''));
+const missingPicks = computed(() => {
+  if (!deep.value?.picks?.length) return 0;
+  const ids = new Set(items.value.flatMap((i) => [i.id, i.id.replace('github:','gh:').replace('spaces:','space:')]));
+  return deep.value.picks.filter((id) => !ids.has(id) && !ids.has(id.replace('github:','gh:').replace('spaces:','space:'))).length;
+});
+const mismatch = computed(() => {
+  if (!dataDay.value) return '';
+  const today = dayStr(Date.now());
+  const stale = Date.now() - updatedAt.value > 36 * 3600 * 1000;
+  if (deepDay.value && deepDay.value !== dataDay.value)
+    return `日期提示：今日精华是 ${deepDay.value.slice(5)} 的，信号流数据是 ${dataDay.value.slice(5)} 的（定时抓取延迟落地中）`
+      + (missingPicks.value ? `，有 ${missingPicks.value} 条精华要等新数据落地后才在列表显示` : '') + '。';
+  if (stale) return `日期提示：信号流数据更新于 ${dataDay.value.slice(5)}，已超过一天半，定时抓取可能延迟。`;
+  if (dataDay.value !== today) return `日期提示：信号流是 ${dataDay.value.slice(5)} 的数据，今天的抓取尚未落地。`;
+  return '';
+});
+// 同名跨分类标注（如同一模型既有模型条目又有 Space 演示）
+const dupMap = computed(() => {
+  const byName = {};
+  items.value.forEach((i) => {
+    const name = i.title.toLowerCase().split('/').pop().replace(/[^a-z0-9]/g, '');
+    if (name.length < 5) return;
+    (byName[name] = byName[name] || []).push(i);
+  });
+  const out = {};
+  Object.values(byName).forEach((group) => {
+    if (group.length < 2) return;
+    group.forEach((i) => {
+      const others = group.filter((x) => x.id !== i.id && x.cat !== i.cat)
+        .map((x) => CATS.find(([k]) => k === x.cat)?.[1]).filter(Boolean);
+      if (others.length) out[i.id] = '另见' + [...new Set(others)].join('/');
+    });
+  });
+  return out;
+});
 const feedTitle = computed(() => {
   if (favOnly.value) return '我的收藏';
   if (query.value.trim()) return `搜索「${query.value.trim()}」`;
@@ -193,7 +232,7 @@ const rise = (delay) => ({
       <div class="mast-top">
         <span>AI Frontier · <b>每日晨刊</b></span>
         <span class="srcs">GitHub / Hugging Face / Hacker News</span>
-        <span>{{ origin === 'actions' ? '今日数据' : '快照数据' }} · {{ items.length }} 条信号</span>
+        <span>{{ origin === 'actions' ? (dataDay === dayStr(Date.now()) ? '今日数据' : dataDay.slice(5) + ' 数据') : '快照数据' }} · {{ items.length }} 条信号</span>
       </div>
       <div class="mast-title">
         <motion.h1 v-bind="rise(0)">前沿观测日志<span class="dot">.</span><span class="en">AI FRONTIER</span></motion.h1>
@@ -208,6 +247,7 @@ const rise = (delay) => ({
         </motion.div>
       </div>
       <div class="rule-double"></div>
+      <div v-if="mismatch" class="mismatch" role="note">{{ mismatch }}</div>
     </header>
 
     <Essence
@@ -264,7 +304,7 @@ const rise = (delay) => ({
         <SignalRow
           v-for="(it, i) in filtered.slice(0, shown)" :key="it.id"
           :item="it" :rank="i + 1" :index="i" :deep="deepOf(it)"
-          :fav="favs.has(it.id)" :read="reads.has(it.id)"
+          :fav="favs.has(it.id)" :read="reads.has(it.id)" :dup="dupMap[it.id] || ''"
           :focused="focusIdx === i" :essence="essenceIds.has(it.id)"
           @open="openDrawer" @fav="toggleFav"
         />
