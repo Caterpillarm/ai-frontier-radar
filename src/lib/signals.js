@@ -168,7 +168,7 @@ function descCore(it, max = 90) {
 function coverageAdv(it) {
   const d = descText(it);
   if (!d) return '';
-  const m = d.match(/(?:覆盖|涵盖|包含|包括|支持|提供|集成|内置|covering|covers?|includes?|including|supports?|provides?|features?|with support for)[:：]?\s*([^。！？.!?；;]{6,90})/i);
+  const m = d.match(/(?:覆盖|涵盖|包含|包括|支持|提供|集成|内置|\bcovering\b|\bcovers?\b|\bincludes?\b|\bincluding\b|\bsupports?\b|\bprovides?\b|\bfeatures?\b|with support for)[:：]?\s*([^。！？.!?；;]{6,90})/i);
   if (m) {
     const body = truncate(m[1].trim(), 76);
     return isZh(d) ? `内容/能力覆盖：${body}` : `简介列出的覆盖/能力：${body}`;
@@ -196,7 +196,7 @@ const REPO_WHO_START = {
 };
 function autoEd(it) {
   const tz = topicZh(it.tags);
-  const core = descCore(it);
+  const core = descCore(it, (it.cat === 'news' || it.cat === 'model') ? 140 : 90);
   const cover = coverageAdv(it);
   let pos, who, start;
   const adv = [];
@@ -265,10 +265,23 @@ function autoEd(it) {
     who = '该方向的研究者与想把方法落地的工程师';
     start = '先读摘要的问题与结论，再看实验设置是否与你的场景可比，最后决定是否精读全文';
   } else {
+    // 资讯：desc 为抓取流水线回填的原文 meta/首段（或 HN 自帖正文）。
+    // 定位用 desc 首句说清在讲什么，优势提取后续信息点；英文保留原文+中文定性。
     const title = cleanDesc(it.title);
-    pos = `资讯（来源 ${it.domain || 'Hacker News'}）：${truncate(title, 100)}`;
-    adv.push(`讨论数据：HN ${fmtFull(it.points)} 分、${fmtFull(it.comments)} 条评论，热度本身是信号但不等于事实`);
-    if (it.domain) adv.push(`原文站点 ${it.domain}，标题为原文标题未做翻译加工`);
+    const srcName = it.domain || 'Hacker News';
+    if (core) {
+      pos = isZh(core) ? `资讯（来源 ${srcName}）：${truncate(core, 110)}`
+        : `资讯（来源 ${srcName}，原文摘要）：${truncate(core, 140)}`;
+      const rest = sentences(descText(it)).slice(1).filter((s) => s.length >= 20);
+      if (cover && cover !== core) adv.push(truncate(cover, 110));
+      else if (rest.length) adv.push(`原文要点：${truncate(rest[0], 110)}`);
+      if (rest.length > 1) adv.push(truncate(rest[1], 110));
+      adv.push(`讨论数据：HN ${fmtFull(it.points)} 分、${fmtFull(it.comments)} 条评论，热度是信号不等于事实`);
+    } else {
+      pos = `资讯（来源 ${srcName}）：${truncate(title, 100)}（原文摘要未抓取到，信息不足）`;
+      adv.push(`讨论数据：HN ${fmtFull(it.points)} 分、${fmtFull(it.comments)} 条评论，热度本身是信号但不等于事实`);
+      if (it.domain) adv.push(`原文站点 ${it.domain}，标题为原文标题未做翻译加工`);
+    }
     who = '关注 AI 行业动态、想判断这件事与自己关系的人';
     start = '先读原文核对事实，再看 HN 评论区的高赞质疑与补充';
   }
