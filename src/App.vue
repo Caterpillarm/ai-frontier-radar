@@ -75,18 +75,85 @@ const feedTitle = computed(() => {
 
 function resetList() { shown.value = 30; focusIdx.value = -1; listKey.value++; }
 watch([tab, query, favOnly], resetList);
-function openDrawer(id) { drawerId.value = id; markRead(id); }
-function closeDrawer() { drawerId.value = null; }
+
+// ---- 覆盖层与系统返回键 ----
+// 原则：覆盖层打开时返回键关最上层覆盖层，全部关完后返回键才离开页面。
+// 打开覆盖层 pushState 一个标记；手动关闭（X/遮罩/Esc/失焦）走 history.back()
+// 同步栈并标记 closing，popstate 据此区分「手动关闭的回跳」与「用户按返回」；
+// 前进键回到标记状态则重开对应覆盖层。
+const toolbarRef = ref(null);
+const overlayStack = [];
+let pendingOpen = null;
+function stateFor(entry) {
+  return { __ov: entry.type, __id: entry.id || null, __depth: overlayStack.length };
+}
+function pushOverlay(entry) {
+  if (overlayStack.at(-1)?.closing) { pendingOpen = entry; return; }
+  overlayStack.push(entry);
+  history.pushState(stateFor(entry), '', location.href);
+}
+function applyOpen(entry) {
+  if (entry.type === 'drawer') { drawerId.value = entry.id; markRead(entry.id); }
+  else toolbarRef.value?.openFromHistory();
+}
+function applyClose(entry) {
+  if (entry.type === 'drawer') drawerId.value = null;
+  else toolbarRef.value?.closeFromHistory();
+}
+function manualCloseTop(type) {
+  const top = overlayStack.at(-1);
+  if (!top || top.type !== type || top.closing) return false;
+  top.closing = true;
+  applyClose(top);
+  history.back();
+  return true;
+}
+function onPopState(e) {
+  const depth = e.state?.__depth || 0;
+  while (overlayStack.length > depth) {
+    const top = overlayStack.pop();
+    if (!top.closing) applyClose(top); // 用户按返回：关最上层
+  }
+  if (overlayStack.length < depth && e.state?.__ov) {
+    const entry = { type: e.state.__ov, id: e.state.__id };
+    overlayStack.push(entry);
+    applyOpen(entry); // 前进键：重开
+  }
+  if (pendingOpen && !overlayStack.at(-1)?.closing) {
+    const entry = pendingOpen;
+    pendingOpen = null;
+    overlayStack.push(entry);
+    history.pushState(stateFor(entry), '', location.href);
+  }
+}
+function openDrawer(id) {
+  if (drawerId.value === id) return;
+  const alreadyOpen = !!drawerId.value;
+  drawerId.value = id;
+  markRead(id);
+  if (!alreadyOpen) pushOverlay({ type: 'drawer', id });
+}
+function closeDrawer() {
+  if (!manualCloseTop('drawer')) drawerId.value = null;
+}
+function onSearchOpen() { pushOverlay({ type: 'search' }); }
+function onSearchCloseManual() { manualCloseTop('search'); }
 function resetFilters() { tab.value = 'all'; query.value = ''; favOnly.value = false; }
 function onKey(e) {
   const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '');
   if (e.key === 'Escape') {
     if (drawerId.value) closeDrawer();
+    else if (toolbarRef.value?.isSearchOpen()) toolbarRef.value.closeSearch();
     else if (typing) document.activeElement.blur();
     return;
   }
   if (typing) return;
-  if (e.key === '/') { e.preventDefault(); document.getElementById('search')?.focus(); return; }
+  if (e.key === '/') {
+    e.preventDefault();
+    if (window.matchMedia('(max-width: 768px)').matches) toolbarRef.value?.openSearch();
+    else document.getElementById('search')?.focus();
+    return;
+  }
   const list = filtered.value;
   if (e.key === 'j' || e.key === 'k') {
     e.preventDefault();
@@ -102,14 +169,22 @@ function onKey(e) {
     toggleFav(list[focusIdx.value].id);
   }
 }
-onMounted(() => document.addEventListener('keydown', onKey));
-onBeforeUnmount(() => document.removeEventListener('keydown', onKey));
+onMounted(() => {
+  document.addEventListener('keydown', onKey);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  history.replaceState({ ...(history.state || {}), __ov: null, __id: null, __depth: 0 }, '', location.href);
+  window.addEventListener('popstate', onPopState);
+});
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKey);
+  window.removeEventListener('popstate', onPopState);
+});
 watch(drawerId, (id) => { document.body.style.overflow = id ? 'hidden' : ''; });
 
 const rise = (delay) => ({
-  initial: { opacity: reduce.value ? 1 : 0, y: reduce.value ? 0 : 22 },
+  initial: { opacity: reduce.value ? 1 : 0, y: reduce.value ? 0 : 16 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: reduce.value ? 0 : 0.55, delay: reduce.value ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: reduce.value ? 0 : 0.45, delay: reduce.value ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
 });
 </script>
 <template>
@@ -162,8 +237,10 @@ const rise = (delay) => ({
     </section>
 
     <Toolbar
+      ref="toolbarRef"
       v-model:tab="tab" v-model:query="query" v-model:fav-only="favOnly"
       :cats="CATS" :counts="counts" :fav-count="favs.size"
+      @search-open="onSearchOpen" @search-close="onSearchCloseManual"
     />
 
     <section class="feed" aria-label="信号流">
@@ -178,7 +255,12 @@ const rise = (delay) => ({
             : '当前分类下没有数据。' }}</p>
         <button class="btn primary" @click="resetFilters">回到全部信号</button>
       </div>
-      <div :key="listKey">
+      <motion.div
+        :key="listKey"
+        :initial="{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 6 }"
+        :animate="{ opacity: 1, y: 0 }"
+        :transition="{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }"
+      >
         <SignalRow
           v-for="(it, i) in filtered.slice(0, shown)" :key="it.id"
           :item="it" :rank="i + 1" :index="i" :deep="deepOf(it)"
@@ -186,7 +268,7 @@ const rise = (delay) => ({
           :focused="focusIdx === i" :essence="essenceIds.has(it.id)"
           @open="openDrawer" @fav="toggleFav"
         />
-      </div>
+      </motion.div>
       <button v-if="filtered.length > shown" class="loadmore" @click="shown += 30">
         继续往下看（还剩 {{ filtered.length - shown }} 条）<ChevronDown :size="15" />
       </button>

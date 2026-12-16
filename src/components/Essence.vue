@@ -21,9 +21,9 @@ const leadPos = computed(() => leadDeep.value?.verdict || lead.value?.ed.pos || 
 const leadAdv = computed(() => (leadDeep.value?.advantages?.length ? leadDeep.value.advantages : lead.value?.ed.adv) || []);
 
 const rise = (delay) => ({
-  initial: { opacity: reduce.value ? 1 : 0, y: reduce.value ? 0 : 24 },
+  initial: { opacity: reduce.value ? 1 : 0, y: reduce.value ? 0 : 18 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: reduce.value ? 0 : 0.55, delay: reduce.value ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: reduce.value ? 0 : 0.45, delay: reduce.value ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
 });
 </script>
 <template>
@@ -34,7 +34,8 @@ const rise = (delay) => ({
     </div>
     <div class="lead">
       <motion.article
-        class="lead-main" v-bind="rise(0.08)" tabindex="0" role="button"
+        class="lead-main" v-bind="rise(0.06)" :while-tap="reduce ? undefined : { scale: 0.997 }"
+        tabindex="0" role="button"
         :aria-label="'打开精华头条详情 ' + lead.title"
         @click="emit('open', lead.id)" @keydown.enter="emit('open', lead.id)"
       >
@@ -63,7 +64,8 @@ const rise = (delay) => ({
       </motion.article>
       <div class="ess-side">
         <motion.article
-          v-for="(p, i) in rest" :key="p.id" class="ess-item" v-bind="rise(0.16 + i * 0.09)"
+          v-for="(p, i) in rest" :key="p.id" class="ess-item" v-bind="rise(0.12 + i * 0.07)"
+          :while-tap="reduce ? undefined : { scale: 0.995 }"
           tabindex="0" role="button" :aria-label="'打开精华详情 ' + p.title"
           @click="emit('open', p.id)" @keydown.enter="emit('open', p.id)"
         >

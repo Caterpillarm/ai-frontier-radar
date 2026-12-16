@@ -43,10 +43,15 @@ const nums = computed(() => {
   <motion.article
     class="row" :class="{ read, focused }"
     :data-idx="index" :aria-label="item.title" tabindex="0" role="button"
-    :initial="{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 16 }"
+    :initial="{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 14 }"
     :while-in-view="{ opacity: read ? 0.5 : 1, y: 0 }"
+    :while-tap="reduce ? undefined : { scale: 0.995 }"
     :in-view-options="{ once: true, margin: '-30px' }"
-    :transition="{ duration: reduce ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }"
+    :transition="{
+      duration: reduce ? 0 : 0.38,
+      delay: reduce ? 0 : Math.min(index, 8) * 0.03,
+      ease: [0.22, 1, 0.36, 1],
+    }"
     @click="emit('open', item.id)" @keydown.enter="emit('open', item.id)"
   >
     <div class="rank">{{ String(rank).padStart(2, '0') }}</div>

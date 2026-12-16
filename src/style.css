@@ -311,6 +311,26 @@ footer a:hover{color:var(--signal)}
   .sec-head .note{display:none}
   .cmd code{font-size:11.5px}
 }
+/* ---------- press feedback（只用 transform/opacity） ---------- */
+.cat,.fav-toggle,.btn,.refresh-btn,.drawer-close,.search-icon-btn,.search-close,.loadmore,.src-links a,.cmd button{
+  transition:transform .12s ease,background-color .15s,color .15s,border-color .15s}
+.cat:active{transform:scale(.96)}
+.fav-toggle:active,.btn:active,.refresh-btn:active,.drawer-close:active,
+.search-icon-btn:active,.search-close:active,.src-links a:active,.cmd button:active{transform:scale(.94)}
+.loadmore:active{transform:scale(.99)}
+.row:active,.ess-item:active{background:var(--paper2)}
+.fav-btn{transition:transform .15s ease,color .15s,background .15s}
+.fav-btn:active{transform:scale(1.18)}
+/* 移动端搜索展开：从右侧图标处淡入放大，不撑高吸顶栏 */
+@media (max-width:768px){
+  .searchbox.open{animation:search-in .18s cubic-bezier(.22,1,.36,1);transform-origin:right center}
+  .searchbox.has-query .search-icon-btn{position:relative;color:var(--signal)}
+  .searchbox.has-query .search-icon-btn::after{content:"";position:absolute;top:8px;right:8px;
+    width:7px;height:7px;border-radius:50%;background:var(--signal)}
+  .searchbox.open.has-query .search-icon-btn::after{display:none}
+}
+@keyframes search-in{from{opacity:0;transform:scaleX(.92)}to{opacity:1;transform:scaleX(1)}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}

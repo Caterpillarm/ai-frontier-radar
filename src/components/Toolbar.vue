@@ -9,7 +9,7 @@ const props = defineProps({
   counts: { type: Object, required: true },
   favCount: { type: Number, default: 0 },
 });
-const emit = defineEmits(['update:tab', 'update:query', 'update:favOnly']);
+const emit = defineEmits(['update:tab', 'update:query', 'update:favOnly', 'search-open', 'search-close']);
 let timer = null;
 function onSearch(e) {
   clearTimeout(timer);
@@ -18,10 +18,20 @@ function onSearch(e) {
 }
 
 // 移动端搜索收成图标按钮，点击展开覆盖整栏的输入（桌面端始终展开，行为不变）
+// 展开态是覆盖层：打开时通知 App pushState，系统返回先收起搜索；
+// 手动收起（X/Esc/失焦）通知 App 同步 history，不留空状态。
 const searchOpen = ref(false);
 const inputRef = ref(null);
+let historyPushed = false;
+const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 async function openSearch() {
-  searchOpen.value = true;
+  if (!searchOpen.value) {
+    searchOpen.value = true;
+    if (isMobile() && !historyPushed) {
+      historyPushed = true;
+      emit('search-open');
+    }
+  }
   await nextTick();
   inputRef.value?.focus();
 }
@@ -30,12 +40,34 @@ function closeSearch(clear = false) {
     clearTimeout(timer);
     emit('update:query', '');
   }
+  if (!searchOpen.value) return;
   searchOpen.value = false;
+  if (historyPushed) {
+    historyPushed = false;
+    emit('search-close');
+  }
 }
 function onBlur() {
   // 移动端展开态失焦且无内容时自动收起，避免遮住分类胶囊
-  if (!props.query) searchOpen.value = false;
+  if (!props.query) closeSearch(false);
 }
+// App 侧 history 驱动的开合（返回键收起 / 前进键重开），不回发事件避免循环
+function closeFromHistory() {
+  searchOpen.value = false;
+  historyPushed = false;
+  inputRef.value?.blur();
+}
+function openFromHistory() {
+  searchOpen.value = true;
+  historyPushed = true;
+}
+defineExpose({
+  openSearch,
+  closeSearch: () => closeSearch(true),
+  isSearchOpen: () => searchOpen.value,
+  closeFromHistory,
+  openFromHistory,
+});
 </script>
 <template>
   <div class="bar" id="toolbar">
@@ -47,15 +79,15 @@ function onBlur() {
         >
           <motion.span
             v-if="tab === key" class="pill" layout-id="cat-pill"
-            :transition="{ type: 'spring', stiffness: 520, damping: 42 }"
+            :transition="{ type: 'spring', stiffness: 560, damping: 40, mass: 0.8 }"
           />
           <span>{{ label }}<span class="cnt">{{ counts[key] ?? 0 }}</span></span>
         </button>
       </nav>
-      <div class="searchbox" :class="{ open: searchOpen || query }">
+      <div class="searchbox" :class="{ open: searchOpen, 'has-query': !!query }">
         <button
           type="button" class="search-icon-btn" aria-label="搜索信号"
-          :aria-expanded="searchOpen || !!query" @click="openSearch"
+          :aria-expanded="searchOpen" @click="openSearch"
         >
           <Search :size="15" aria-hidden="true" />
         </button>
