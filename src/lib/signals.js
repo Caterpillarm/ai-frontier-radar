@@ -71,30 +71,7 @@ export function scoreItem(it) {
   return enrich(it);
 }
 
-export function whyText(it) {
-  const bits = [];
-  if (it.cat === 'gh' || it.cat === 'skill') {
-    const ageD = Math.max(1, Math.round(daysAgo(it.createdAt)));
-    if (ageD <= 30) bits.push(`创建仅 ${ageD} 天，已积累 ${fmtFull(it.stars)} ★（约 ${fmt(Math.round(it.stars / ageD))} ★/天）`);
-    else bits.push(`老牌项目仍在活跃：${fmtFull(it.stars)} ★，最近推送于 ${ago(it.activityAt)}`);
-    if (it.forks > 100) bits.push(`${fmtFull(it.forks)} 次复刻（Fork）说明有人在真正拿它改东西`);
-    if (it.language) bits.push(`主要语言 ${it.language}`);
-  } else if (it.cat === 'model') {
-    bits.push(`近 30 天下载 ${fmtFull(it.downloads)} 次，社区点赞 ${fmtFull(it.likes)}`);
-    if (it.trending > 100) bits.push(`HF 趋势分 ${fmt(Math.round(it.trending))}，正处在上升通道`);
-    if (it.pipeline) bits.push(`任务类型 ${it.pipeline}`);
-  } else if (it.sub === 'space') {
-    bits.push(`可直接在浏览器里试玩的在线 Demo，点赞 ${fmtFull(it.likes)}，趋势分 ${fmt(Math.round(it.trending || 0))}`);
-  } else if (it.sub === 'paper') {
-    bits.push(`入选 Hugging Face 每日论文，${fmtFull(it.authors)} 位作者，发表于 ${ago(it.activityAt)}`);
-  } else if (it.cat === 'news') {
-    bits.push(`在 Hacker News 拿到 ${fmtFull(it.points)} 分与 ${fmtFull(it.comments)} 条评论，讨论热度本身就是信号`);
-    if (it.domain) bits.push(`来源 ${it.domain}`);
-  }
-  return bits.join('；') + '。';
-}
-
-/* ---------- 中文编辑加工 / 自动摘要 ---------- */
+/* ---------- 自动摘要 / 编辑加工（新结构：是什么/为什么火/精华提炼） ---------- */
 const ESSENCE_BOOST = {
   'gh:alesha-pro/llm.asm': 18, 'gh:pierridotite/mobile-agent-testers': 8,
   'model:Qwen/Qwen4-35B-A3B': 6, 'skill:anthropics/skills': 12, 'skill:mattpocock/skills': 10,
@@ -186,39 +163,54 @@ function classifyRepo(it) {
   if (/应用|平台|platform|\bapp\b|editor|chatbot|assistant|website|dashboard|工具|tool/.test(hay)) return 'app';
   return 'project';
 }
-const REPO_WHO_START = {
-  guide: ['准备面试、系统补基础或查漏补缺的人', '不用装环境：直接按目录章节读（在线文档或仓库 README），先挑与你当前阶段最相关的一章'],
-  game: ['想直接上手玩、或借它学相关知识的人', '先打开在线演示/仓库说明直接玩，喜欢再看源码怎么做的'],
-  data: ['做评测、选型或研究对照的人', '先看数据/榜单的口径与更新时间，再决定是否下载使用'],
-  tool: ['要在自己项目里引入这类能力的开发者', '按 README 的安装方式装进项目，先跑通官方最小示例再替换成你的场景'],
-  app: ['想直接拿来解决具体问题的人', '先看 README 的在线演示/部署说明，能在线试就先试，再决定是否本地部署'],
-  project: ['关注该方向、想评估是否值得引入的开发者', '先读 README 的功能与示例，确认与你的场景匹配后再 clone 试跑'],
-};
+/* 新内容结构（2026-12-16 用户纠正）：每条只回答三件事——
+   这是什么（what）/ 为什么现在火（whyHot，带依据数字）/ 精华提炼（essence 2-4 条）。
+   不再生成「适合谁/怎么上手」：读者感兴趣自然会实践，页面职责是提炼热点本身。 */
+export function whyHotText(it) {
+  const bits = [];
+  if (it.cat === 'gh' || it.cat === 'skill') {
+    const ageD = Math.max(1, Math.round(daysAgo(it.createdAt)));
+    if (ageD <= 30) bits.push(`新生信号：创建仅 ${ageD} 天已积累 ${fmtFull(it.stars)} 星标（约 ${fmt(Math.round(it.stars / ageD))} 星/天）`);
+    else bits.push(`老牌项目仍在活跃：${fmtFull(it.stars)} 星标，最近推送于${ago(it.activityAt)}`);
+    if (it.forks > 100) bits.push(`${fmtFull(it.forks)} 次复刻说明有人在真正拿它改东西`);
+  } else if (it.cat === 'model') {
+    bits.push(`近 30 天下载 ${fmtFull(it.downloads)} 次、点赞 ${fmtFull(it.likes)}，最近更新于${ago(it.activityAt)}`);
+    if (it.trending > 50) bits.push(`HF 趋势分 ${fmt(Math.round(it.trending))}，正处在上升通道`);
+  } else if (it.sub === 'space') {
+    bits.push(`在线演示点赞 ${fmtFull(it.likes)}，最近更新于${ago(it.activityAt)}`);
+    if (it.trending > 50) bits.push(`HF 趋势分 ${fmt(Math.round(it.trending))}`);
+  } else if (it.sub === 'paper') {
+    bits.push(`入选 Hugging Face 每日论文，发表于${ago(it.createdAt)}，点赞 ${fmtFull(it.likes)}`);
+  } else {
+    bits.push(`Hacker News ${fmtFull(it.points)} 分、${fmtFull(it.comments)} 条评论，发布于${ago(it.activityAt)}`);
+    if (it.points > 0 && it.comments / it.points > 0.8) bits.push('评论/分数比偏高，讨论热度与争议都大');
+  }
+  return bits.join('；') + '。';
+}
+function keyNumbers(it) {
+  const d = descText(it);
+  const hits = d.match(/\$?[\d,]+(?:\.\d+)?\s*(?:%|亿|万|B\b|M\b|K\b|tokens?|parameters?|languages?|倍|x\b)/gi) || [];
+  const uniq = [...new Set(hits.map((x) => x.trim()))].slice(0, 3);
+  return uniq.length ? `简介关键数字：${uniq.join('、')}` : '';
+}
 function autoEd(it) {
   const tz = topicZh(it.tags);
   const core = descCore(it, (it.cat === 'news' || it.cat === 'model') ? 140 : 90);
   const cover = coverageAdv(it);
-  let pos, who, start;
-  const adv = [];
+  const nums = keyNumbers(it);
+  let what;
+  const essence = [];
   if (it.cat === 'gh' || it.cat === 'skill') {
     const cls = classifyRepo(it);
     const kindZh = it.cat === 'skill' ? 'AI 编程助手技能包'
       : cls === 'guide' ? '指南/教程类仓库' : cls === 'game' ? '开源游戏项目'
       : cls === 'tool' ? '开源工具/框架' : cls === 'app' ? '开源应用' : '开源项目';
-    if (core) pos = isZh(core) ? core : `${kindZh}：${core}`;
-    else pos = (tz.length ? `围绕${tz.join('、')}的` : '新出现的') + kindZh
-      + (it.language ? `（${it.language}）` : '') + '（原始简介缺失，信息不足，细节看原站）';
-    if (cover) adv.push(cover);
-    if (tz.length) adv.push(`方向标签：${tz.join('、')}`);
-    adv.push(`社区数据：${fmtFull(it.stars)} 星标、${fmtFull(it.forks)} 次复刻；最近推送于${ago(it.activityAt)}`
-      + (daysAgo(it.createdAt) <= 30 ? `，创建仅 ${Math.max(1, Math.round(daysAgo(it.createdAt)))} 天属新生信号` : '，仍在维护'));
-    [who, start] = REPO_WHO_START[cls];
-    if (it.cat === 'skill') {
-      who = '使用 AI 编程助手、想给它扩展这类能力的人';
-      start = cls === 'guide'
-        ? '先浏览目录挑一个技能，按 README 装进你的编程助手，在小任务上试'
-        : '按 README 装进你的编程助手，先在一个小任务上试效果再决定是否常驻';
-    }
+    what = core ? (isZh(core) ? core : `${kindZh}：${core}`)
+      : (tz.length ? `围绕${tz.join('、')}的` : '新出现的') + kindZh
+        + (it.language ? `（${it.language}）` : '') + '（原始简介缺失，信息不足，细节看原站）';
+    if (cover) essence.push(cover);
+    if (nums) essence.push(nums);
+    if (tz.length) essence.push(`方向标签：${tz.join('、')}`);
   } else if (it.cat === 'model') {
     const pipe = PIPE_ZH[it.pipeline] || '开源模型';
     const tags = it.tags || [];
@@ -230,68 +222,59 @@ function autoEd(it) {
     if (tags.includes('fp8')) mods.push('FP8 精度、服务端向');
     if (tags.some((t) => /awq|gptq/i.test(t))) mods.push('量化版、显存占用更低');
     const lic = (tags.find((t) => /^license:/.test(t)) || '').replace('license:', '');
-    if (core) pos = isZh(core) ? `${pipe}：${core}` : `${pipe}：${core}`;
-    else pos = pipe + (mods.length ? `（${mods.join('，')}）` : '') + '（模型卡简介未抓取，能力细节看模型卡）';
+    what = core ? `${pipe}：${core}`
+      : pipe + (mods.length ? `（${mods.join('，')}）` : '') + '（模型卡简介未抓取，能力细节看模型卡）';
+    if (mods.length) essence.push(mods.join('；'));
+    if (cover) essence.push(cover);
+    if (nums) essence.push(nums);
     const caps = [];
     if (tags.includes('conversational')) caps.push('支持对话');
     if (tags.includes('eval-results')) caps.push('模型卡含评测结果可对照');
-    if (tags.includes('endpoints_compatible')) caps.push('可走推理接口部署');
     if (lic) caps.push(`许可证 ${lic}`);
-    if (cover) adv.push(cover);
-    else if (caps.length) adv.push(caps.join('；'));
-    if (tz.length) adv.push(`标签方向：${tz.join('、')}`);
-    adv.push(`社区数据：近 30 天下载 ${fmtFull(it.downloads)} 次、点赞 ${fmtFull(it.likes)}`
-      + (it.trending > 50 ? `，HF 趋势分 ${fmt(Math.round(it.trending))} 处在上升通道` : ''));
-    who = mods.some((m) => /本地|量化/.test(m)) ? '想在本地/私有环境跑模型的人' : '做模型选型与部署评估的人';
-    start = '先看模型卡的许可证、上下文长度与硬件要求，确认跑得动再下载';
+    if (caps.length) essence.push(caps.join('；'));
+    if (tz.length) essence.push(`标签方向：${tz.join('、')}`);
   } else if (it.sub === 'space') {
-    if (core) pos = isZh(core) ? `在线演示：${core}` : `可在线试玩的演示：${core}`;
-    else pos = '可在线试玩的 AI 应用演示' + (tz.length ? `（${tz.join('、')}）` : '') + '（原始简介缺失，信息不足）';
-    if (cover) adv.push(cover);
-    adv.push('浏览器打开即用，无需本地部署，先验证效果再决定是否深入');
-    adv.push(`社区数据：点赞 ${fmtFull(it.likes)}，最近更新于${ago(it.activityAt)}`);
-    const hay = `${it.title} ${descText(it)}`.toLowerCase();
-    who = /leaderboard|benchmark|rank/.test(hay) ? '做选型对比、想看榜单口径的人'
-      : /swap|face|image|photo|video|music|audio|voice|speech/.test(hay) ? '想拿自己的素材直接试效果的人'
-      : '想快速体验该能力、评估是否值得引入的人';
-    start = /leaderboard|benchmark|rank/.test(hay)
-      ? '打开原站先看榜单口径与更新时间，再横向对比'
-      : '打开原站直接试；上传自己的素材前留意隐私，免费额度通常有限';
+    what = core ? (isZh(core) ? `在线演示：${core}` : `可在线试玩的演示：${core}`)
+      : '可在线试玩的 AI 应用演示' + (tz.length ? `（${tz.join('、')}）` : '') + '（原始简介缺失，信息不足）';
+    if (cover) essence.push(cover);
+    if (nums) essence.push(nums);
+    essence.push('浏览器打开即用、无需本地部署，效果可直接验证');
+    if (tz.length) essence.push(`方向标签：${tz.join('、')}`);
   } else if (it.sub === 'paper') {
-    if (core) pos = isZh(core) ? `研究论文：${truncate(core, 110)}` : `研究论文（摘要首句原文）：${truncate(core, 130)}`;
-    else pos = '入选 HF 每日论文的研究工作（摘要未抓取，信息不足）';
-    if (cover) adv.push(cover);
-    adv.push(`社区数据：发表于${ago(it.createdAt)}，点赞 ${fmtFull(it.likes)}` + (it.authors ? `，${fmtFull(it.authors)} 位作者` : ''));
-    who = '该方向的研究者与想把方法落地的工程师';
-    start = '先读摘要的问题与结论，再看实验设置是否与你的场景可比，最后决定是否精读全文';
+    what = core ? (isZh(core) ? `研究论文：${truncate(core, 110)}` : `研究论文（摘要首句原文）：${truncate(core, 130)}`)
+      : '入选 HF 每日论文的研究工作（摘要未抓取，信息不足）';
+    if (cover) essence.push(cover);
+    if (nums) essence.push(nums);
+    const rest = sentences(descText(it)).slice(1).filter((x) => x.length >= 24);
+    if (rest.length) essence.push(truncate(rest[0], 110));
   } else {
-    // 资讯：desc 为抓取流水线回填的原文 meta/首段（或 HN 自帖正文）。
-    // 定位用 desc 首句说清在讲什么，优势提取后续信息点；英文保留原文+中文定性。
     const title = cleanDesc(it.title);
     const srcName = it.domain || 'Hacker News';
     if (core) {
-      pos = isZh(core) ? `资讯（来源 ${srcName}）：${truncate(core, 110)}`
+      what = isZh(core) ? `资讯（来源 ${srcName}）：${truncate(core, 110)}`
         : `资讯（来源 ${srcName}，原文摘要）：${truncate(core, 140)}`;
-      const rest = sentences(descText(it)).slice(1).filter((s) => s.length >= 20);
-      if (cover && cover !== core) adv.push(truncate(cover, 110));
-      else if (rest.length) adv.push(`原文要点：${truncate(rest[0], 110)}`);
-      if (rest.length > 1) adv.push(truncate(rest[1], 110));
-      adv.push(`讨论数据：HN ${fmtFull(it.points)} 分、${fmtFull(it.comments)} 条评论，热度是信号不等于事实`);
+      const rest = sentences(descText(it)).slice(1).filter((x) => x.length >= 20);
+      if (cover && cover !== core) essence.push(truncate(cover, 110));
+      else if (rest.length) essence.push(`原文要点：${truncate(rest[0], 110)}`);
+      if (rest.length > 1) essence.push(truncate(rest[1], 110));
+      if (nums) essence.push(nums);
     } else {
-      pos = `资讯（来源 ${srcName}）：${truncate(title, 100)}（原文摘要未抓取到，信息不足）`;
-      adv.push(`讨论数据：HN ${fmtFull(it.points)} 分、${fmtFull(it.comments)} 条评论，热度本身是信号但不等于事实`);
-      if (it.domain) adv.push(`原文站点 ${it.domain}，标题为原文标题未做翻译加工`);
+      what = `资讯（来源 ${srcName}）：${truncate(title, 100)}（原文摘要未抓取到，信息不足）`;
+      essence.push(`原文站点 ${srcName}，标题为原文标题未做翻译加工`);
     }
-    who = '关注 AI 行业动态、想判断这件事与自己关系的人';
-    start = '先读原文核对事实，再看 HN 评论区的高赞质疑与补充';
   }
-  return { pos, adv: adv.slice(0, 3), who, start, note: '', src: '自动摘要' };
+  const points = [...new Set(essence.filter(Boolean))].slice(0, 4);
+  return { what, whyHot: whyHotText(it), essence: points, pos: what, adv: points, note: '', src: '自动摘要' };
 }
 export function enrich(it) {
   const e = EDITORIAL_ZH[it.id];
-  it.ed = e
-    ? { pos: e[0], adv: e[1].split('|'), who: e[2], start: e[3], note: e[4] || '', src: '编辑加工' }
-    : autoEd(it);
+  if (e) {
+    // 旧编辑加工数组 [定位, 优势, 适合谁, 上手, 备注]：只取定位/优势/备注，适合谁与上手不再展示
+    const points = e[1].split('|').filter(Boolean).slice(0, 4);
+    it.ed = { what: e[0], whyHot: whyHotText(it), essence: points, pos: e[0], adv: points, note: e[4] || '', src: '编辑加工' };
+  } else {
+    it.ed = autoEd(it);
+  }
   return it;
 }
 

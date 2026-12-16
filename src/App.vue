@@ -52,10 +52,10 @@ const filtered = computed(() => {
     if (tab.value !== 'all' && it.cat !== tab.value) return false;
     if (favOnly.value && !favs.value.has(it.id)) return false;
     if (q) {
-      let hay = (it.title + ' ' + it.desc + ' ' + it.ed.pos + ' ' + it.ed.adv.join(' ') + ' ' + it.ed.who
+      let hay = (it.title + ' ' + it.desc + ' ' + it.ed.what + ' ' + it.ed.essence.join(' ') + ' ' + it.ed.whyHot
         + ' ' + (it.tags || []).join(' ') + ' ' + (it.language || '') + ' ' + (it.pipeline || '')).toLowerCase();
       const dp = deepOf(it);
-      if (dp) hay += ' ' + [dp.verdict, dp.positioning, dp.what, dp.how_it_works, dp.who_should_care].join(' ').toLowerCase();
+      if (dp) hay += ' ' + [dp.verdict, dp.positioning, dp.what, dp.why_hot, (dp.essence || []).join(' '), dp.how_it_works].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

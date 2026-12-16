@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { motion, AnimatePresence, useReducedMotion } from 'motion-v';
 import { X, Star, ExternalLink, Copy, Check } from '@lucide/vue';
 import EdBadge from './EdBadge.vue';
-import { catLabel, isNew, whyText, maturityNotes, TOPIC_ZH, PIPE_ZH } from '../lib/signals.js';
+import { catLabel, isNew, whyHotText, maturityNotes, TOPIC_ZH, PIPE_ZH } from '../lib/signals.js';
 import { fmt, fmtFull, ago, dateStr } from '../lib/format.js';
 
 const props = defineProps({
@@ -19,6 +19,14 @@ const notes = computed(() => (it.value ? [...(it.value.ed.note ? [it.value.ed.no
 const cmdLabel = computed(() => (it.value?.cat === 'news' ? '原文链接' : it.value?.sub === 'paper' ? 'arXiv 链接' : '一键获取命令'));
 const confMap = { high: '高', medium: '中', low: '低' };
 const srcs = computed(() => (props.deep?.sources || []).filter((x) => x && /^https?:\/\//.test(x.url || '')));
+// 新结构：是什么 / 为什么现在火 / 精华提炼。旧 editorial 无新字段时用 verdict+advantages 映射，不空白；
+// 旧字段 who_should_care/try_it 不再渲染。
+const deepWhy = computed(() => props.deep?.why_hot || (it.value ? whyHotText(it.value) : ''));
+const deepEssence = computed(() => {
+  const d = props.deep; if (!d) return [];
+  if (Array.isArray(d.essence) && d.essence.length) return d.essence.slice(0, 4);
+  return [...(d.advantages || [])].slice(0, 4);
+});
 const nums = computed(() => {
   const x = it.value;
   if (!x) return [];
@@ -78,25 +86,24 @@ const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
         <div v-if="deep.verdict" class="d-verdict">
           <span class="vlabel">编辑部判断</span><p>{{ deep.verdict }}</p>
         </div>
-        <template v-if="deep.positioning"><h4>定位</h4><p class="d-positioning">{{ deep.positioning }}</p></template>
-        <template v-if="deep.what"><h4>它到底做什么</h4><p class="d-sec">{{ deep.what }}</p></template>
+        <h4>这是什么</h4>
+        <p v-if="deep.positioning" class="d-positioning">{{ deep.positioning }}</p>
+        <p v-if="deep.what" class="d-sec">{{ deep.what }}</p>
+        <h4>为什么现在火</h4>
+        <p class="d-sec">{{ deepWhy }}</p>
+        <template v-if="deepEssence.length">
+          <h4>精华提炼</h4>
+          <ul class="adv-list"><li v-for="(x, i) in deepEssence" :key="i">{{ x }}</li></ul>
+        </template>
         <template v-if="deep.how_it_works"><h4>核心机制 · 与同类有何不同</h4><p class="d-sec">{{ deep.how_it_works }}</p></template>
         <template v-if="deep.evidence?.length">
           <h4>硬证据</h4>
           <ul class="ev-list"><li v-for="(x, i) in deep.evidence" :key="i">{{ x }}</li></ul>
         </template>
-        <template v-if="deep.advantages?.length">
-          <h4>优势 · 带对照</h4>
-          <ul class="adv-list"><li v-for="(x, i) in deep.advantages" :key="i">{{ x }}</li></ul>
-        </template>
         <template v-if="deep.limitations?.length">
-          <h4>局限与风险</h4>
+          <h4>局限与争议</h4>
           <ul class="lim-list"><li v-for="(x, i) in deep.limitations" :key="i">{{ x }}</li></ul>
         </template>
-        <div v-if="deep.who_should_care || deep.try_it" class="d-grid">
-          <div><div class="k">适合谁 · 不适合谁</div><div class="v">{{ deep.who_should_care || '—' }}</div></div>
-          <div><div class="k">上手路径 · 成本</div><div class="v">{{ deep.try_it || '—' }}</div></div>
-        </div>
         <template v-if="deep.watch_signals?.length">
           <h4>观察信号</h4>
           <ul class="watch-list"><li v-for="(x, i) in deep.watch_signals" :key="i">{{ x }}</li></ul>
@@ -110,13 +117,14 @@ const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
         </div>
       </template>
       <template v-else>
-        <p class="d-pos">{{ item.ed.pos }}</p>
-        <h4>核心优势 · 解决什么问题</h4>
-        <ul class="adv-list"><li v-for="(a, i) in item.ed.adv" :key="i">{{ a }}</li></ul>
-        <div class="d-grid">
-          <div><div class="k">适合谁</div><div class="v">{{ item.ed.who }}</div></div>
-          <div><div class="k">怎么上手 · 第一步</div><div class="v">{{ item.ed.start }}</div></div>
-        </div>
+        <h4>这是什么</h4>
+        <p class="d-pos">{{ item.ed.what }}</p>
+        <h4>为什么现在火</h4>
+        <p class="d-sec">{{ item.ed.whyHot }}</p>
+        <template v-if="item.ed.essence?.length">
+          <h4>精华提炼</h4>
+          <ul class="adv-list"><li v-for="(a, i) in item.ed.essence" :key="i">{{ a }}</li></ul>
+        </template>
       </template>
 
       <h4>{{ cmdLabel }}</h4>
@@ -144,9 +152,6 @@ const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
       <div class="d-nums">
         <div v-for="([k, v]) in nums" :key="k"><div class="v">{{ v }}</div><div class="k">{{ k }}</div></div>
       </div>
-
-      <h4>为什么值得看</h4>
-      <p class="why">{{ whyText(item) }}</p>
 
       <h4>热度评分构成 · 总分 {{ item.heat }} / 100</h4>
       <div v-for="(p, i) in item.scoreParts" :key="i" class="score-row">
