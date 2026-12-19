@@ -1,497 +1,515 @@
 {
- "generated_at": "2026-12-18T09:36:05+08:00",
- "date": "2026-12-18",
+ "generated_at": "2026-12-19T09:33:27+08:00",
+ "date": "2026-12-19",
  "picks": [
-  "news:50927980",
-  "news:50933107",
-  "model:Nanbeige/Nanbeige4.3-3B",
-  "spaces:facebook/grog3d",
-  "skill:tt-a1i/archify",
-  "github:codeWithNitish01/OpenUltron",
-  "github:sherwinvishesh/Intelligent-Model-Router",
-  "news:50934735",
-  "github:aporiafox/AI-Xue",
-  "papers:2612.27220",
-  "spaces:Amazon-FAR/Ora",
-  "model:mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  "news:50917761",
+  "news:50921426",
+  "news:50927560",
+  "github:51bodila/all-uncensored-ai",
+  "github:erkamyaman/sleepytoken",
+  "model:LoyalAI/loyal-6gb",
+  "spaces:CohereLabs/cohere-transcribe-2.0",
+  "model:apple/FLiTo",
+  "skill:blader/humanizer",
+  "github:StanislavV01/pdfctx",
+  "news:50955160",
+  "news:50948647"
  ],
  "observations": [
   {
-   "title": "今天三条资讯讲的是同一件事：AI 的边界由分类器、法律和核实流程决定，不由能力决定",
-   "body": "Opus 5.5 问个华为卡就被护栏降级，加拿大把「预建交数能力」写进法律，美国至少 16 人因人脸识别误认被捕而核实环节被跳过。模型能做什么在快速扩张，但普通人实际撞到的，是误伤的分类器、保密的部长令、和把相似度当身份的流程——这三层的透明度，决定了 AI 落到个人头上时是工具还是麻烦。",
-   "evidence": "HN 711 分护栏误伤帖与评论区复现；Bill C-22 12-16 御准、元数据留存上限 6 个月；WSJ 至少 16 起误认逮捕、ACLU 清单 14 起"
+   "title": "今天两条最热资讯都在拆「分数」：窄题高分不等于真实能力",
+   "body": "放射科盲测里清单抓九成骨折、完整报告最强仅 13/70 干净；基准审计逐条打开轨迹，评分器判错、答案钥匙写错、平均分掩盖全有全无。两条同周互文，指向同一件事：看 AI 能力先问口径——测的是清单还是完整任务，分数背后有没有人读过轨迹。",
+   "evidence": "RadAIBench 70 例完整 CT 报告 13/70 无重大错误；基准审计中同模型三次 0/1.0/0.034 报平均 0.345"
   },
   {
-   "title": "「本地跑」分两档：2.79GB 是真进家门，63GB 单卡前沿仍是机房的事",
-   "body": "Nanbeige4.3-3B 量化后 2.79GB、8GB 内存电脑可跑，GGUF 下载量是原版 10 倍，说明普通人用脚投票的方向；Mistral 5 Nano 激活参数只有 6.7B 却要 63GB 权重加 H100。判断一个模型和普通人的距离，看的不是激活参数，而是文件体积、显存要求和谁验证过分数。",
-   "evidence": "Nanbeige GGUF Q4_K_M 2.79GB、GGUF 下载 191,527 对原版 18,506；NemoChonk 权重约 63.4GB、官方要求 H100/H200"
+   "title": "儿童 AI 一周内被两道闸门收紧：学校搜索开关与玩具下架",
+   "body": "Google 付 10 亿美元让学校和家长能关掉搜索里的 AI，零售商同周下架、禁售或预审儿童聊天玩具。共同点是默认与同意：未经家长同意的推送、无法关闭的嵌入、无过滤的陪伴玩具，都从产品决策变成了监管与渠道问题。",
+   "evidence": "FTC 和解 10 亿美元为 COPPA 纪录；eBay 全球禁售、Amazon 14 岁以下预审、Walmart/Macy's 下架"
   },
   {
-   "title": "同日开源，许可分化：能商用、非商用、要填表，三种「开放」不是一回事",
-   "body": "亚马逊 Ora 与 Nanbeige 是 Apache 2.0 可商用，Meta 的 Grog3D 与 DeFormer 是非商用、后者还要填个人信息表才给下载，Mistral 自创许可对 API 服务商和十亿美元营收者另收费。权重放出来只是第一步，许可文本决定它能进产品、进课堂还是只能进演示。",
-   "evidence": "Ora 6 个 checkpoint Apache 2.0；Grog3D FAIR Noncommercial、DeFormer CC-BY-NC 加 gated 表单；Mistral 5 Ecosystem 许可两类主体须另签商业许可"
+   "title": "本地与夜间：普通人向工具的两个新卖点是「塞进我的电脑」和「烧掉过期额度」",
+   "body": "27B 模型压到 6.16GB 三天下载 14.7 万，一条命令自动选装本地模型 9 天 7,951 星，夜间调度器把订阅剩余额度烧成项目。卖点都不是更聪明，而是把已有硬件与已付额度用满；代价也一致——去拒绝无护栏、整夜无人值守、首个 checkpoint，热度数字本身需要打折。",
+   "evidence": "loyal-6gb 147,378 downloads/3 天；all-uncensored-ai 约 880 星/天增速异常；sleepytoken 多数 agent 无硬沙箱"
   }
  ],
  "items": {
-  "news:50927980": {
-   "verdict": "加拿大监听法已正式成法，VPN 商 Windscribe 宣布迁出；但「全民实时追踪、强迫装后门」是帖主的夸大版，条文边界比标题窄、弹性空间比政府说法大。",
-   "positioning": "加拿大 Bill C-22《Lawful Access Act, 2026》12-16 御准成法，HN 2434 分/1016 评论（2026-12-16 信号口径）",
-   "what": "法案分两部分：Part 1 给警方与 CSIS 新的订户信息调取路径；Part 2 新设 SAAIA，可要求电子服务提供商预先建成「能交出数据」的技术能力并留存元数据。VPN 商 Windscribe 成法当天宣布总部迁出加拿大，自称约 1.15 亿用户、2016 年在加创办。",
-   "why_hot": "2026-03-12 提出、参议院 12-03 以 58:6 三读、12-16 御准成法；HN 帖同日晚发出拿到 2434 分/1016 评论，是当日量级最大的帖子。火点在于标题把后果写满，而条文细节需要逐项对。",
+  "news:50917761": {
+   "verdict": "窄清单能抓约九成骨折，完整 CT 报告最强模型也只有 13/70 无重大错误——「AI 超医生」是窄题口径。",
+   "positioning": "放射科医生自建盲测 RadAIBench：8 个模型、356 张扫描，HN 577 分/349 评论（2026-12-16）",
+   "what": "作者回应十年前「别再培养放射科医生」之问：同一批 70 例胸腹 CT，一面做 6 项 yes/no 清单，一面在看不到原报告时写完整临床报告，再由自动化裁判对照原报告查漏报、编造与位置错误。12-18 更新用完整原生 3D 体数据重跑三家旗舰，回应「切片采样不公平」的质疑。",
+   "why_hot": "HN 2026-12-16 投稿 577 分/349 评论。火点是把窄任务高分与完整报告高错误率放在同一批扫描上对照，且补足 3D 数据后结论仍成立。",
    "essence": [
-    "两种权力不过法官：警方凭合理怀疑可要求电信商只答「是不是其用户」，部长可对单个提供商下最长 2 年的能力建设/元数据留存令（需情报专员批准、可保密）；但订户详细身份仍需法官生产令，通信内容仍需司法令状",
-    "元数据留存上限 6 个月（原案 1 年被众议院修正砍半），明文排除通信内容、浏览历史、社交媒体活动；「可被要求留存」不等于「全民实时追踪」",
-    "条文明文不强迫解密用户自加密信息、不要求引入系统性漏洞；但「明文禁止强迫削弱端到端加密」的参议院修正案以 49:13 被否，Apple、Meta 均称文本缺乏明确保护——争议在弹性空间，不在明文后门令",
-    "真正宣布迁出的只有 Windscribe 一家（目的地与日期未公布）；Signal、Meta、Proton、DuckDuckGo 等是条件式警告或放弃设点，未发生退出"
+    "肢体 X 光骨折检出约 90%、清单 AUC 最高 0.860；但 70 例完整报告无重大错误者最强仅 13/70（18.6%），专科原生 3D 模型仅 3/70",
+    "错误双向：平均每例漏报可行动发现 1.4–1.9 个、编造假发现 0.9–2.1 个；推理档 Low 提到 High 几乎不动",
+    "给足完整 3D 后升至 19–20/70，重大错误率仍 71%–89%；肺结节敏感度大涨（27%→82%），肺气肿始终最弱",
+    "旁证：11 月期刊审计 Stanford 原生 3D 模型 Merlin，50 份报告 31 份（62%）有重大可行动错误"
    ],
-   "how_it_works": "机制是「预建能力+保密命令」：政府不必等个案再谈技术对接，而是先要求提供商把交数通道建好、把元数据留够，再在个案中调取。",
+   "how_it_works": "对照设计是核心：同批扫描、窄清单与完整报告两种口径并排，差别来自任务形状而非换模型。",
    "evidence": [
-    "成法时间线与票数：参议院 58:6、12-16 御准（LEGISinfo 追踪与公共安全部新闻稿）",
-    "Windscribe 迁出声明与 CEO 本人在 HN 评论区的回复",
-    "条文细节汇总：6 个月留存、2 年部长令、罚款上限与生效安排"
+    "原文方法与逐模型数字（2026-12-09 发布、12-18 更新）",
+    "HN 评论区的代表性与裁判质疑"
    ],
    "advantages": [
-    "把帖主宣称与条文逐项对开后，公众能分清哪些权力已成法、哪些是推测"
+    "把「读片能力」拆成可核查的两层：分诊清单与独立出报告"
    ],
    "limitations": [
-    "Part 1 御准 180 天后才生效，Part 2 生效日由内阁另定，核心提供商类别与细则还要走法规征求意见——「今天起 VPN 就被要求记日志」不成立",
-    "政府口径（打击儿童剥削、敲诈、贩毒）与 CCLA 的严厉定性都是立场表述，实际执法尺度未有案例",
-    "帖主「所有反对党都反对」未独立核实票型"
+    "测的多是通用大模型而非临床部署专科模型，HN 评论指出不能代表专科 AI 全貌",
+    "裁判是模型、无人类医生同口径基线；各赛道样本 30–120 例，非多中心试验",
+    "「20 例全对胜 230 名医生」为转引宣称，未独立验证，与 70 例口径不可比"
    ],
    "watch_signals": [
-    "法规细则公布后，核心提供商名单是否涵盖 VPN 与加密通讯",
-    "《宪章》第 8 条诉讼挑战是否立案、法院如何裁",
-    "Signal/Meta 等条件式警告是否转为实际退出"
-   ],
-   "confidence": "high",
-   "sources": [
-    {
-     "label": "Hacker News 讨论",
-     "url": "https://news.ycombinator.com/item?id=50927980"
-    },
-    {
-     "label": "Engadget：Windscribe 迁出",
-     "url": "https://www.engadget.com/2349007/vpn-provider-windscribe-is-moving-out-of-canada-after-surveillance-law-passes/"
-    }
-   ]
-  },
-  "news:50933107": {
-   "verdict": "问两张华为卡怎么跑本地模型，被 Claude 的「Frontier AI」护栏标记并降级到旧模型回答——能坐实的是分类器误伤面太宽，「蓄意破坏本地模型」没有独立证据。",
-   "positioning": "Opus 5.5 的 frontier LLM 分类器误伤日常提问，HN 711 分/323 评论（2026-12-17）",
-   "what": "一位用户问两张华为 Atlas 300i（合计约 192GB 显存）如何组起来跑本地模型、驱动与速度，请求被标记为 frontier_llm，对话被切到旧一代 Opus 5 回答。不是拒答，是可见降级。Anthropic 帮助页称该分类器自 Opus 5.5 上线（2026-09-22）就存在，只覆盖一小类能力、触发后回退。",
-   "why_hot": "HN 2026-12-17 发帖拿到 711 分/323 评论。火点是误伤样本太日常：评论区有人只问「Atlas 300i 多少钱」也被标记，改个措辞又能通过。",
-   "essence": [
-    "可复现但不稳定：原 prompt 在无痕模式能复现标记，换措辞（如改问购买渠道）可通过，也有人原样提问未触发——更像语义分类器的概率误伤，不是「华为」一词必封",
-    "争议核心是 192GB 的定性：一派认为这已是能与前沿模型竞争的规模、条款本就禁止用其产品搞竞品；另一派指出长上下文开源模型轻松吃 100+GB、两张卡离训练集群差几个数量级，本地与否看控制权不是显存数",
-    "同类降级报告不止这一类：渗透测试笔记、数据采集脚本、微调自有小模型都有人报告被降级或变笨；Anthropic 官方口径是不在推理时降质、护栏是可见回退、个别是过度谨慎",
-    "反例同样存在：有人用 Claude/Gemini 顺利装好并微调开源本地模型无碍，说明是窄分类器的误伤面，不是本地模型话题全面封锁"
-   ],
-   "how_it_works": "机制是能力分类器：请求被判定落入「前沿大模型开发」类目就回退到旧模型作答，用户能看见降级但看不见判定理由。",
-   "evidence": [
-    "HN 原帖与评论区复现/反例报告（2026-12-17）",
-    "Anthropic 帮助页对 frontier LLM 分类器的说明（12-09 版）"
-   ],
-   "advantages": [
-    "误伤过程全程可见、可复现，比暗中降质更容易被公众检验"
-   ],
-   "limitations": [
-    "单帖加评论区自报，无 Anthropic 对本案例的回应；触发变量（品牌、显存数、措辞）无法从外部隔离",
-    "年付订阅「货不对板」的情绪占大量评论，与本事件是两件事"
-   ],
-   "watch_signals": [
-    "Anthropic 是否公布分类器误伤率或申诉通道",
-    "同类误伤报告是否继续出现于非华为、非大显存的提问"
+    "专科影像模型在同口径完整报告测试中的成绩",
+    "是否出现带人类基线的多中心复测"
    ],
    "confidence": "medium",
    "sources": [
     {
-     "label": "Hacker News 讨论",
-     "url": "https://news.ycombinator.com/item?id=50933107"
+     "label": "RadAIBench 原文",
+     "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/"
+    },
+    {
+     "label": "HN 讨论",
+     "url": "https://news.ycombinator.com/item?id=50917761"
     }
    ]
   },
-  "model:Nanbeige/Nanbeige4.3-3B": {
-   "verdict": "2.79GB 的量化文件、8GB 内存的普通电脑就能跑的 3B agent 模型，官方自报多项基准打过 9B–15B 对照——体积和许可可信，分数要打折看。",
-   "positioning": "南北阁 Nanbeige4.3-3B：Looped Transformer 紧凑 agent 模型，GGUF 版下载量是原版 10 倍",
-   "what": "基于 Nanbeige4.2-3B，22 层循环 2 次，上下文上限 512K，中英双语，支持 thinking/快速双模式与工具调用。官方口径「3B 非嵌入参数」，BF16 权重实际约 8.34GB；GGUF Q4_K_M 量化后仅 2.79GB、Q8_0 4.43GB，Apache-2.0 可商用。",
-   "why_hot": "2026-12-08 创建，主仓库下载 18,506、点赞 1,700；更说明热度的是 GGUF 仓库下载 191,527——本地部署版是原版的 10 倍（2026-12-18 API 口径）。",
+  "news:50921426": {
+   "verdict": "10 亿美元创 COPPA 罚金纪录，实质救济是学校和家长首次拿到「只要搜索、不要 AI」的开关。",
+   "positioning": "Google 与 FTC 和解：付 10 亿美元并允许学校关闭搜索内 AI，HN 625 分/264 评论（2026-12-16）",
+   "what": "FTC 指控 Google 未经家长同意把 Gemini 推给 13 岁以下用户、且搜索内 AI Mode 无关闭途径；11 月 Google 还表示限制 AI 就无法用 Search，理由是两者深度集成。和解后学校管理员可选用无 AI Overviews、无 AI Mode、无 Lens 的搜索，家长可经 Family Link 控制，学校账号 Gemini 默认关闭。",
+   "why_hot": "HN 625 分为今日资讯最高。10 亿美元是 COPPA 史上最大和解（此前 TikTok 4 亿美元）；「不可分离」被监管一压就分离，叙事反转强。",
    "essence": [
-    "训练方法是核心故事：在 SFT 与 RL 之间插入 On-Policy Distillation，用同系列 33B 教师做 token 级蒸馏，专挑「教师会、学生不会」的失败恢复、工具报错轮次加权",
-    "官方自报 41 项基准超过所有 ≤4B 对照且总体领先 9B–15B 模型：Terminal-Bench 2.1 得 68.57（Qwen3.5-9B 为 29.20）、SWE-bench Pro 67.85；但 GDPval 一项它不是第一（71.37 对 74.50）",
-    "关掉 thinking 的快速模式在 19 项本地办公/深研基准平均 43.42 分，自报仍高于开启 thinking 的 ≤4B 对照均值",
-    "消费级门槛真实存在：Q4 量化 2.79GB，8GB 内存/显存的电脑可本地运行"
+    "罚金 10 亿美元，为此前纪录的 2.5 倍",
+    "行为救济才是实质：传统网页/图片/视频/新闻/图书检索保留，AI 三件套可整体关掉",
+    "指控核心是同意与默认：未经家长同意推 Gemini、捆绑政策是导火索",
+    "时间表只有「未来数月」，且属拟议和解待法院程序，未独立验证上线日期"
    ],
-   "how_it_works": "Looped Transformer 让同一组层循环计算两遍，用计算换参数；再叠加教师蒸馏，把大模型的纠错行为压进小模型。",
+   "how_it_works": "监管把产品捆绑拆开：搜索与 AI 界面从「深度集成」变成可配置开关。",
    "evidence": [
-    "HF 模型卡与 config（22 层、num_loops=2、512K 上下文）",
-    "GGUF 仓库文件体积与下载量（2026-12-18 API）"
+    "Reuters 报道与 TechCrunch 同日交叉核对金额与救济细节"
    ],
    "advantages": [
-    "同体积档里少见的 agent 工具调用完整支持，且许可干净"
+    "给「AI 必须嵌进一切」划了一条可执行的反例"
    ],
    "limitations": [
-    "全部基准官方自报、未见第三方复现，与对照的差距大到异常，评测设置由官方选择",
-    "Transformers 路径需要 trust_remote_code=True，介意者走 GGUF",
-    "512K 是配置上限，消费级硬件受 KV cache 限制远达不到"
+    "10 亿美元对 Google 的威慑力在评论区被质疑，无高管后果",
+    "诉状法律定性有争议，未读诉状原文不下定论",
+    "上线时间与各校落地情况未独立验证"
    ],
    "watch_signals": [
-    "第三方独立基准是否复现其 Terminal-Bench 量级",
-    "社区量化与本地推理工具的跟进速度"
+    "无 AI 搜索开关实际的上线时间与覆盖范围",
+    "其他平台是否跟进儿童账号的 AI 关闭权"
    ],
    "confidence": "high",
    "sources": [
     {
-     "label": "Hugging Face 模型卡",
-     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+     "label": "Reuters 原文",
+     "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/"
     },
     {
-     "label": "GGUF 仓库",
-     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF"
+     "label": "TechCrunch 交叉核对",
+     "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/"
+    },
+    {
+     "label": "HN 讨论",
+     "url": "https://news.ycombinator.com/item?id=50921426"
     }
    ]
   },
-  "spaces:facebook/grog3d": {
-   "verdict": "一张照片生成完整 3D 场景，网页里就能试；但「完整」来自生成补全——没拍到的部分是模型编的，不是测出来的。",
-   "positioning": "Meta Grog3D：1 到几张无位姿照片生成带纹理 3D 场景网格，Space 可在线试",
-   "what": "喂 1 张到几张不用标相机位姿的照片（或视频抽帧、摄像头现拍），输出可下载的 .ply/.glb 场景网格。两段拼接：VGGT-Ω 把照片变点云和相机位姿，TRELLIS.2 生成器以这些点为条件补全遮挡处。",
-   "why_hot": "模型与 Space 2026-11-26 建、Space 12-17 更新后进信号流。Space 点赞仅 50，模型页点赞 503、下载 975，GitHub 104 星——是刚发布三周的研究项目在爬坡，不是爆火。",
+  "news:50927560": {
+   "verdict": "80 岁非程序员在 iPad 上与 Claude 对话数月，做出 79 个声音同桌答题的免费站点，流量把小站压到频繁满座。",
+   "positioning": "Show HN：The Wisdom Table，79 个历史与虚构声音同桌回答真实问题，HN 502 分/152 评论",
+   "what": "提一个真实问题，从佛陀、马可·奥勒留、汉娜·阿伦特、临终关怀护士、「你的祖母」等 79 个声音中选最多 10 个同桌作答、互相应答，可追问、让某一位多讲、或总结共识与分歧。作者自述做过裁缝、共同创办 The Farm 社区、修禅六十年，不是程序员。回复明示为 AI 想象、非引文。",
+   "why_hot": "HN 502 分/152 评论，评论区罕见一边倒温暖；同时站点频繁显示「满座」，14 条评论提及打不开，反成热度证据。",
    "essence": [
-    "真能点开试：Space 运行中，自带示例场景，支持多图/视频/摄像头输入，产物可下载；代价是消耗访客自己的 ZeroGPU 配额、需 HF 登录",
-    "本地跑不动：官方要求 Linux 加至少 48GB 显存 NVIDIA 卡，权重约 25GB，H100 上一跑 223–378 秒；普通人的入口只有在线 Space",
-    "指标赢在「补得全」不是「测得准」：作者自测对照表里 F1 多项略低于同期 InfiniSplat v3（如 1 视角 0.697 对 0.724），赢在召回（16 视角 0.942 对 0.879）",
-    "许可非商用：权重为 FAIR Noncommercial Research License，做着玩可以、卖产品不行"
+    "机制完整：选桌、多声部互答、追问、单人深讲、全桌总结三层交互，诚实标注非引文",
+    "架构极简：GitHub Pages 单 HTML 页 + Cloudflare Worker 调 Claude，无账号、无广告、不存储，作者自付 AI 费用（自述，未独立验证）",
+    "评论者实测称回答与问题的关联出乎意料；需求被流量验证，也暴露单人自付运维上限"
    ],
-   "how_it_works": "可见表面贴合实测点云，遮挡区域由生成模型补全；三个 flow 模型各 1.35B 参数、只用合成数据训练。",
+   "how_it_works": "把「与伟人对话」的老想法做成多声部同桌：分歧与共识本身成为产品，而非单个名人问答。",
    "evidence": [
-    "HF Space 与模型卡（参数/许可/硬件/局限）",
-    "GitHub 仓库对照表与安装要求"
+    "作者 HN 自述帖与多名评论者实测体验",
+    "站点首页入口文案"
    ],
    "advantages": [
-    "单张照片起步、不用标定相机位姿，比传统摄影测量门槛低得多"
+    "建造者与产品同为故事：对话式 AI 把编程门槛降到非程序员可完成完整产品"
    ],
    "limitations": [
-    "未见区域是生成而非重建，单图时补全占比最高、最不可信",
-    "反光/无纹理表面会让点云出错并传导到网格；输出非米制尺度"
+    "历史人物 AI 代言的准确性靠「非引文」标注对冲，误引风险仍在",
+    "单人自付成本、无账号限流，可用性脆弱",
+    "作者生平与成本为自述，未独立验证"
    ],
    "watch_signals": [
-    "社区量化或降显存版本是否出现",
-    "补全可信度是否有独立评测"
+    "满座问题如何解决、是否引入限流或捐赠",
+    "同类个人 AI 小站的成本可持续性"
    ],
-   "confidence": "high",
+   "confidence": "medium",
    "sources": [
     {
-     "label": "Hugging Face Space",
-     "url": "https://huggingface.co/spaces/facebook/grog3d"
+     "label": "The Wisdom Table",
+     "url": "https://wisdomtable.ai/"
     },
     {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/facebookresearch/grog3d"
+     "label": "HN 自述与评论",
+     "url": "https://news.ycombinator.com/item?id=50927560"
     }
    ]
   },
-  "skill:tt-a1i/archify": {
-   "verdict": "让编程 agent 把想法或代码仓库画成可交互的单文件 HTML 图解；11 万星增速异常，但 fork 与版本节奏提供了真实使用的旁证。",
-   "positioning": "Archify：给 Claude Code/Codex/Cursor 等的图解生成 Skill，111,883 星（2026-12-18）",
-   "what": "用户用自然语言描述想法、计划或仓库，agent 生成可交互单文件 HTML：10 类图（架构、流程、时序、数据流、ERD、时间线等）、一页式解释、架构诊断、Story 动画、PR 走读。接收者不用装任何东西就能打开点选。",
-   "why_hot": "2026-04-15 建仓，约 247 天到 111,883 星、7,657 fork，平均约 453 星/天，是今日条目中增速最异常的一条；稳定版已到 v3.3.5（12-06），12-12 至 12-15 仍密集提交。",
+  "github:51bodila/all-uncensored-ai": {
+   "verdict": "一条命令按硬件自动选装去拒绝本地模型、把上下文从 Ollama 默认 4K 拉到 8K–64K；9 天 7,951 星，增速异常需打折看。",
+   "positioning": "本地模型自动选型安装器 uai，2026-12-10 创建，7,951 stars/842 forks（2026-12-19 快照）",
+   "what": "检测 GPU、内存与磁盘，从数百个已排名模型中挑硬件能跑的最强去拒绝版与原厂版并排比较，自动装 Ollama、下载量化模型、按空闲内存调上下文并测速；手机端按 RAM 推荐模型文件。定位是把选模型、量化、上下文调优这件最烦的事自动化。",
+   "why_hot": "创建约 9 天即 7,951 stars，粗算约 880 星/天，fork 比约 10.6%——增速异常高，热度真实性未经独立核验；话题自带传播性且 README 高频更新。",
    "essence": [
-    "机制不是让模型直接写 HTML：先生成带类型的 JSON 中间表示，内置校验器检查通过才交付，失败返回机器可读的局部修复信息",
-    "输出自包含 HTML，可导出 SVG 与 1080p 视频；架构诊断能标出依赖环、图中缺失依赖",
-    "fork/star 约 6.8%、多名贡献者、版本迭代密集——星标之外有真实参与旁证；但近期提交中 SEO 与转化文案占比高，增长有强运营驱动",
-    "Apache-2.0；README 徽章宣称 skills.sh 安装量 200K+，未独立核实"
+    "排名用回答自由度与知识量双分数等权排序、跳过知识垫底 25%（官方宣称，未独立验证），清单称 258 个电脑模型每周自动刷新",
+    "直击 Ollama 4K 陷阱：把 num_ctx 写进模型本身给 8K–64K；官方称 RTX 3060 12GB 上 38.5–41 tokens/s（官方实测，未独立验证）",
+    "去拒绝版与原厂版同榜对照，自由度涨、知识分跌的代价摆在明面上（官方数字）",
+    "下载超 20GB 再确认、速度低于 5 tokens/s 建议换小模型，硬件预算扣桌面占用与 KV 缓存"
    ],
-   "how_it_works": "把「画图」拆成结构化中间表示加确定性渲染，模型负责填内容、程序负责版式与校验。",
+   "how_it_works": "差异不在模型本身，在选型层：双分数排名加硬件预算计算，把本地部署决策自动化。",
    "evidence": [
-    "GitHub API 星标/fork/建仓时间（2026-12-18）",
-    "Releases 版本节奏与近期提交"
+    "GitHub API 星标/fork/日期快照",
+    "README 机制与官方实测宣称"
    ],
    "advantages": [
-    "图解产物是单个 HTML 文件，分享与归档都比截图和在线工具轻"
+    "本地部署最痛的选型与上下文调优被一条命令覆盖"
    ],
    "limitations": [
-    "图好看、结构正确不等于内容真实，仓库图仍依赖 agent 读代码的准确性",
-    "默认更新检查会向固定地址发 GET（服务器可见 IP 与时间），项目称不发项目内容，未独立抓包",
-    "387 个 open issues，星标增速不能排除平台推荐的集中曝光"
+    "第三方去拒绝模型质量参差、输出无护栏，责任在使用者",
+    "一键安装脚本是供应链风险面；桥接功能会把本机模型暴露给外部服务（未独立验证）",
+    "新仓 9 天、无 Release、68 个 open issues，成熟度低；星标增速异常"
    ],
    "watch_signals": [
-    "安装量与留存是否有第三方数据",
-    "issue 积压是否随版本消化"
+    "星标增速回落后的真实留存与 issue 处理",
+    "模型清单与分数的更新是否持续"
    ],
    "confidence": "medium",
    "sources": [
     {
      "label": "GitHub 仓库",
-     "url": "https://github.com/tt-a1i/archify"
+     "url": "https://github.com/51bodila/all-uncensored-ai"
+    },
+    {
+     "label": "README",
+     "url": "https://raw.githubusercontent.com/51bodila/all-uncensored-ai/HEAD/README.md"
+    }
+   ]
+  },
+  "github:erkamyaman/sleepytoken": {
+   "verdict": "趁人睡觉把订阅里不用就清零的额度烧成项目：挖掘笔记想法、多个 agent 并行开工、晨间交报告；整夜无人值守是主要风险。",
+   "positioning": "夜间 agent 调度器 sleepytoken，2026-12-08 创建，2,219 stars，v1.1.0（2026-12-14）",
+   "what": "挖掘笔记、TODO、GitHub issues 与近 21 天 agent 会话里反复出现的想法，排名后挑出当晚任务，先自问自答成规格书，再让本机已登录的十余种编码 agent 并行开工，晨间留报告。切中订阅额度按窗口重置、过期作废的真实痛点。",
+   "why_hot": "创建约 11 天 2,219 stars（约 200 星/天），12-14 发 v1.1.0、12-18 仍高频修 bug；「睡觉时让 agent 把剩余额度烧成项目」一句话能讲清。",
+   "essence": [
+    "四段流水线：挖掘想法、挑选、拷问成规格、并行建造；挖掘在本机做、片段先脱敏（官方宣称，未独立验证）",
+    "限额感知调度：按剩余量规划、留晨间储备，撞限后任务带笔记回队列由其他 agent 接力",
+    "无人可答的决策由 agent 引笔记自答，无依据的标为猜测并在晨报置顶——把自治的猜测显式化",
+    "每任务独立仓库或 worktree 分支、从不推送，默认一晚 6 任务、单轮 90 分钟"
+   ],
+   "how_it_works": "核心机制是限额感知加接力：把多个订阅窗口的剩余量当成可调度资源池。",
+   "evidence": [
+    "GitHub API 与 Releases 记录",
+    "README 安全模型自述"
+   ],
+   "advantages": [
+    "把过期作废的订阅额度转成夜间产出，机制完整"
+   ],
+   "limitations": [
+    "多数 agent 无硬沙箱、只有提示词约束，笔记与 issue 是提示词注入面，整夜无人值守放大后果",
+    "「订阅内免费」以关闭付费超额为前提，否则可能产生真实账单",
+    "项目仅 11 天，跨 agent 兼容性仍在快速修补；完成质量无公开数据"
+   ],
+   "watch_signals": [
+    "安全边界是否补上硬拦截",
+    "晨报产出的实际可用率有没有公开复盘"
+   ],
+   "confidence": "medium",
+   "sources": [
+    {
+     "label": "GitHub 仓库",
+     "url": "https://github.com/erkamyaman/sleepytoken"
     },
     {
      "label": "Releases",
-     "url": "https://github.com/tt-a1i/archify/releases"
+     "url": "https://github.com/erkamyaman/sleepytoken/releases"
     }
    ]
   },
-  "github:codeWithNitish01/OpenUltron": {
-   "verdict": "喊一声就能唤醒、能认出你的声音、还能代点电脑界面的开源语音助手；「$0」依赖免费云端额度，隐私是本地优先而非全本地。",
-   "positioning": "OpenUltron：Windows 语音助手兼电脑操作 agent，20 天 1,233 星",
-   "what": "说「Ultron」唤醒后可问答、查日历邮件、设提醒；Pilot 模式通过 Windows UI Automation 读取界面按钮名称并代为点击输入。基于 Stanford 的 OpenJarvis，并非全部从零开发。",
-   "why_hot": "2026-11-28 建仓，20 天 1,233 星、222 fork（fork/star 约 18%）；12-13 发布 v1.1.0、12-16 上线 Pilot 演示。",
+  "model:LoyalAI/loyal-6gb": {
+   "verdict": "27B 三值权重压成 6.16GB 单文件，3 天下载 14.7 万；官方称基准全面超基座，但自承是首个 checkpoint、需打 patch 的 llama.cpp。",
+   "positioning": "LoyalAI/loyal-6gb：27B 三值权重本地模型，2026-12-16 创建，147,378 downloads/495 likes",
+   "what": "26.90B 参数几乎每个权重只存 -1/0/+1，整模型压成一个 6.16GB GGUF，官方称比 16 位版（53.8GB）小 8.7 倍。基座 Qwen3.8-27B，保留 262K 上下文，带思考与工具调用。下载量远超 likes，说明是真下载来跑而非围观。",
+   "why_hot": "12-16 创建、3 天 downloads 147,378，为今日模型组最高；火点是「27B 塞进 6GB」加官方基准表。",
    "essence": [
-    "语音链路以本地为主：离线唤醒词、离线转写（faster-whisper）、本地神经 TTS（Kokoro）；声纹用 WeSpeaker 模型本地推理，录三句话建档，宣称可忽略电视和陌生人声音",
-    "「大脑」默认走免费云端模型（NVIDIA Nemotron 或 OpenRouter 免费层）；完全离线回退 Ollama 的 qwen3.5:2b（约 2GB，宣称 4GB 显存或 CPU 可跑）",
-    "Pilot 优先把界面元素名称以文本发给云端模型，只有无名图标才发单个窗口截图；危险动作需审批、拒绝输入密码卡号——均为项目自述，未独立审计"
+    "压缩结构透明：三值权重 5.13GB、输出头与词嵌入分档量化，文件大小与哈希写在模型卡",
+    "官方基准六项称均高于同类三值模型与全精度基座（官方自测，未独立验证；一项为 BF16 展开口径）",
+    "工具调用主打，但多轮细分 53.0 明显是短板，官方表内自曝",
+    "262K 上下文未因压缩缩水，元数据与模型卡一致"
    ],
-   "how_it_works": "本地语音前端加可替换的模型后端，再加一层读界面结构的电脑操作能力。",
+   "how_it_works": "三值权重把每参数存储压到约 1.6 bit 量级，换来 8.7 倍体积差，代价在训练与推理适配。",
    "evidence": [
-    "GitHub 仓库与 Releases（2026-12-18）",
-    "pyproject.toml 标为 Alpha"
+    "HF API 下载量与文件结构",
+    "模型卡官方基准（未独立验证）"
    ],
    "advantages": [
-    "声纹只认主人、语音全本地，是同类助手少有的组合"
+    "6GB 级文件让 27B 模型进入普通电脑的讨论范围"
    ],
    "limitations": [
-    "免费层有限速，额度与政策变化会影响「$0」成立与否",
-    "安装门槛偏高：Windows 10/11 加 Python/Node 多组依赖与 key 配置，不是安装包即用",
-    "请求文本与特定情况下的窗口截图会去往所选云端模型；识别率与 Pilot 可靠性未独立验证"
+    "官方明说首个 checkpoint、还在训练，成熟度早期",
+    "需要打过官方 patch 的 llama.cpp 才能加载，非开箱即用标准 GGUF",
+    "6.16GB 只是权重，长上下文 KV cache 另占内存；基准全为官方自测"
    ],
    "watch_signals": [
-    "是否推出一键安装包",
-    "免费后端政策变化后项目的应对"
+    "patch 是否并入上游 llama.cpp",
+    "第三方复测基准与真实速度"
    ],
    "confidence": "medium",
    "sources": [
     {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/codeWithNitish01/OpenUltron"
-    }
-   ]
-  },
-  "github:sherwinvishesh/Intelligent-Model-Router": {
-   "verdict": "本地小模型先给提示词估难度，简单题送便宜模型、难题送强模型；「省 76%」是特定配比的理论上限，项目自己的报告承认难度判断尚未被证明胜过看长度。",
-   "positioning": "Intelligent-Model-Router：本地提示词路由器，约 23 天 871 星",
-   "what": "本地评分模型判断提示词的任务类型与复杂度，再把请求路由到不同档位模型。主场景 Claude Code（本机代理只替换模型字段），也支持 OpenAI 风格 API、本地模型与 Python 调用。",
-   "why_hot": "2026-11-25 建仓，约 23 天 871 星、156 fork；12-12 发布 v1.0.0 并上线 HF Space。切中的是重度用户最直接的痛点：简单提示词不该按最强模型计费。",
-   "essence": [
-    "评分模型基于 ModernBERT-large，输出 24 类任务与 0–1 复杂度；首次下载约 840MB，宣称近期 Mac GPU 单次评分低于 0.1 秒",
-    "有缓存意识：同任务追问保持原模型，升档立即、降档等到节省超过重读缓存成本才切；shadow 模式可先看预计省多少而不改真实请求",
-    "省钱数字是价目表算术不是实测账单：默认配比成本为全 Opus 的 71%（省 29%），max-savings 配比为 24%（省 76%，且完全不用最强档）",
-    "诚实度加分：项目模型报告写明，用 1,706 道未见考题定义真实难度时相关性仅 0.115、结论 FAIL——尚不能证明胜过看提示词长度"
-   ],
-   "how_it_works": "用一个本地小模型做分诊，把「每条都用最强模型」换成按难度分档计费。",
-   "evidence": [
-    "README 价格口径与配比假设（2026-12-07 价目）",
-    "docs/MODEL-REPORT.md 的 FAIL 结论原文"
-   ],
-   "advantages": [
-    "默认本地评分，提示词不外发；Apache-2.0"
-   ],
-   "limitations": [
-    "76% 假设难度均匀分布、各档 token 量相同；难题为主或便宜模型返工时节省明显缩水",
-    "只支持英文，长提示词只读首尾各 512 token",
-    "单人项目；订阅制用户的收益口径与按量付费不同"
-   ],
-   "watch_signals": [
-    "真实账单口径的节省案例是否出现",
-    "难度判断在真实任务集上能否翻案"
-   ],
-   "confidence": "medium",
-   "sources": [
-    {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/sherwinvishesh/Intelligent-Model-Router"
+     "label": "HF 模型卡",
+     "url": "https://huggingface.co/LoyalAI/loyal-6gb"
     },
     {
-     "label": "模型报告",
-     "url": "https://raw.githubusercontent.com/sherwinvishesh/Intelligent-Model-Router/main/docs/MODEL-REPORT.md"
+     "label": "模型卡原文",
+     "url": "https://huggingface.co/LoyalAI/loyal-6gb/raw/main/README.md"
     }
    ]
   },
-  "news:50934735": {
-   "verdict": "至少 16 名美国人因人脸识别误认被错误逮捕，共同点不是算法单点失灵，而是核实环节被跳过、且对法官隐瞒用了 AI。",
-   "positioning": "WSJ 报道 AI 人脸识别误认逮捕，HN 41 分但证据最硬（2026-12-17）",
-   "what": "美国警方把监控照片喂给人脸匹配工具、把相似度命中当身份确认直接抓人。新闻钩子是 2026 年 11 月肯塔基州联邦法官裁定一起误认逮捕诉讼可继续审理，把无条件信任人脸识别比作信玩具占卜球。",
-   "why_hot": "WSJ 2026-12-17 报道，HN 41 分/6 评论热度不高；案例计数在涨：ACLU 2026 年 4 月统计 14 起公开已知误认逮捕，WSJ 12 月引刑事司法团体数字为至少 16 起。",
+  "spaces:CohereLabs/cohere-transcribe-2.0": {
+   "verdict": "2B 开放权重语音识别：14 语言含中文、词级时间戳加强制对齐，官方称开放模型榜第一，局限自述完整。",
+   "positioning": "Cohere Transcribe 2 在线演示，Space 181 likes；底层模型 43,130 downloads/1,208 likes",
+   "what": "Cohere 的 2B 开放权重语音识别模型及 450M Nano 版，支持 14 种语言自动检测，输出逐字稿或干净稿，带词级时间戳，还能给现成文本做强制对齐。Space 本身调用 Cohere API 演示，含录音、上传与点词跳转播放。",
+   "why_hot": "模型 12-04 上架、15 天 43,130 downloads；官方称发布时为 Open ASR 榜最准开放模型、总榜第三（榜单与自跑口径，未独立验证）。",
    "essence": [
-    "佛罗里达案：工具给出「93% 相似」，当事人当时在 300 多英里外、脸上有皮肤癌疤痕留胡子，监控里嫌疑人剃须干净；警官查了车牌数据发现他的车不在场却未向法官披露，被捕关一夜后撤诉，生意已黄",
-    "肯塔基案：逮捕令申请只写用了「investigative tools」不提 AI，当事人当时在 900 多英里外上班、脖子无纹身而嫌疑人有；被关两周、背案四个月后撤诉，2026 年 11 月法官裁定诉讼可继续",
-    "厂商与警局都说结果只是调查线索、须独立核实；两起案子的共同点是核实被跳过、反证被隐瞒",
-    "ACLU 清单中有人因从未去过的州的逮捕令坐了六个月牢——16 起是公开记录的下限"
+    "一次编码三件事：转写、词级时间戳、强制对齐同出一个编码器，不需外挂对齐模型",
+    "远场噪声主打：远场错误率官方称 8.13%（上一代 15.03%），非语音幻觉率称降至 0",
+    "Nano 版 450M 官方称 14 语言平均已超上一代 2B；生态接入十余个运行时",
+    "Apache 2.0 开放权重，与商业 API 榜单同台是其定位"
    ],
-   "how_it_works": "工具扫 mug shot 库（有些含驾照照或网上抓的社交头像）给出相似度排序，问题出在把排序第一当身份确认。",
+   "how_it_works": "Conformer 编码器-解码器加对齐头，把转写与时间标注合并为一次推理。",
    "evidence": [
-    "WSJ 原文案例细节（2026-12-17）",
-    "ACLU 2026 年 4 月 14 起清单交叉核对"
+    "Space 说明与模型卡双取证",
+    "官方榜单与错误率口径（未独立验证）"
    ],
    "advantages": [
-    "法官判词与逐案细节齐全，是同类报道中证据链最完整的一篇"
+    "开放权重、含中文、带时间戳三点同时满足"
    ],
    "limitations": [
-    "没有分母：无全国统一统计、无工具总使用次数，算不出误认率，不能写成错误率百分比",
-    "案件多为 2023–2024 年发生、2026 年进入诉讼，属旧案新进展"
+    "无原生流式、无说话人分离、无自定义词表",
+    "词时间戳只在英/法/荷三语评测过；短音频自动测语言错误率上升",
+    "Space 是 API 演示非本地权重，上传上限 25MB"
    ],
    "watch_signals": [
-    "诉讼判决是否确立「必须披露 AI 使用」的规则",
-    "各州是否出台人脸识别核实强制要求"
+    "中文长音频的第三方实测",
+    "流式与说话人分离是否补齐"
    ],
    "confidence": "high",
    "sources": [
     {
-     "label": "WSJ 原文",
-     "url": "https://www.wsj.com/us-news/law/innocent-people-are-getting-arrested-because-of-ai-facial-recognition-flaws-0f123f34"
+     "label": "HF Space",
+     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0"
     },
     {
-     "label": "Hacker News 讨论",
-     "url": "https://news.ycombinator.com/item?id=50934735"
+     "label": "模型卡",
+     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
     }
    ]
   },
-  "github:aporiafox/AI-Xue": {
-   "verdict": "用高中数学讲透大模型原理的免费教材，中文上下册 178 页已成书；作者是在校学生、多模型协助写作，内容仍在勘误期。",
-   "positioning": "《AI学》AI-Xue：免费 AI 通识教材，14 天 948 星",
-   "what": "面向高中生与零基础读者：中文上册 97 页、下册 81 页，英文下册 71 页，配在线试读与互动数学实验。用向量、概率、不等式推导 Transformer、注意力、MoE、长上下文、对齐等主题的定量边界。",
-   "why_hot": "2026-12-04 建仓发布 v1.0.0，14 天 948 星、118 fork；12-08 增加英文版，12-10 发布 v1.1.2 勘误版，12-15 仍有外部贡献者修正。",
+  "model:apple/FLiTo": {
+   "verdict": "苹果单图生成 3D：官方称 M5 Max 上 3.2 秒出 3D 高斯；431 likes 但 downloads 为 0，论文链接仍是占位符。",
+   "positioning": "apple/FLiTo 单图生成 3D 模型，2026-12-14 创建，431 likes/downloads 0",
+   "what": "输入一张图生成潜变量 token，再解码为带视角相关外观的 3D 高斯与网格；把教师模型蒸馏成一步/四步生成器，训练数据为 Objaverse 系列。完整蒸馏链条的中间 checkpoint 一并放出，不只是推理权重。",
+   "why_hot": "12-14 上架 5 天 431 likes、downloads 仍为 0，热度来自苹果官方发布与速度数字；HF 已有 7 个第三方 Space 在做在线演示。",
    "essence": [
-    "完成度不是提纲：三册 300 DPI PDF，中文全套宣称 89 幅编号图表，英文版含 20 条定量边界（11 条微定理加 9 条工程判据）",
-    "上册偏通识（模型生态、多模态、智能体权限、幻觉核查），下册偏数理（注意力、缩放幂律、偏好对齐、推理扩展）",
-    "许可分两层：教材图文 CC BY-NC-SA 4.0（可课堂打印、非商用改编），Typst 模板与脚本 MIT",
-    "作者自述在校学生、人类统筹主编，写作编校用了多个大模型协助；v1.1.2 已因外部逐行核查修正多处事实问题"
+    "一步版 4.1GB，官方称 B200/H100 上 0.2 秒、M5 Max MacBook 上 3.2 秒（50 个物体平均，未独立验证），教师模型同机需 188 秒",
+    "双输出：同一潜变量解码 3D 高斯与网格，PBR 路径标注进行中",
+    "Mac 可跑是核心卖点，标签含 mlx"
    ],
-   "how_it_works": "把大模型概念翻译成高中数学可推导的命题，配互动实验验证直觉。",
+   "how_it_works": "蒸馏把 25 步教师压到 1 步，速度差约 59 倍（官方口径），质量保留程度靠官方自测。",
    "evidence": [
-    "GitHub Releases 页数与版本（2026-12-18）",
-    "在线站试读与实验页"
+    "HF API 与模型卡直接取证",
+    "官方速度数字（未独立验证）"
    ],
    "advantages": [
-    "免费、成书、中文原创，在同类资源里完成度罕见"
+    "单图到 3D 的速度进入秒级且给出 Mac 实测口径"
    ],
    "limitations": [
-    "英文版只有下册；内容未经同行评审，仍在勘误期",
-    "作者学业优先、无高频维护计划，勘误攒批不定期修订"
+    "license 为苹果研究许可非 Apache/MIT，商用需看条款；默认去背景模型仅限非商用",
+    "论文链接与引用仍是占位符，发布成熟度早期",
+    "downloads 为 0，尚无下载侧验证"
    ],
    "watch_signals": [
-    "勘误节奏与外部贡献是否持续",
-    "英文上册是否补齐"
+    "论文正式放出与第三方复测速度质量",
+    "downloads 与社区工具链跟进"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "HF 模型卡",
+     "url": "https://huggingface.co/apple/FLiTo"
+    },
+    {
+     "label": "模型卡原文",
+     "url": "https://huggingface.co/apple/FLiTo/raw/main/README.md"
+    }
+   ]
+  },
+  "skill:blader/humanizer": {
+   "verdict": "以 26 种 AI 写作模式改英文稿的纯提示词 skill，8.2 万星、12-13 发 v5.0.0；明确不以绕过检测为目标。",
+   "positioning": "humanizer：去除英文文本 AI 味的编辑型 Agent Skill，82,185 stars（2026-12-19 快照）",
+   "what": "本质是一份结构化改写规范，可装进多种 agent 宿主或整段复制进聊天。先判断读者是谁，再按 26 种模式逐项检查改写，支持贴入本人文字样本匹配语气。模式源自维基百科的 AI 写作迹象清单与真实编辑经验。",
+   "why_hot": "创建约 335 天累积 82,185 stars，为今日 skill 组最高；12-13 同日连发 v4.1.0 与 v5.0.0。长期高位加近期大版本，未见增速异常。",
+   "essence": [
+    "26 种模式分六组、每条带改前改后对照：摆姿态、凑节奏、注水借权威、格式化装饰、聊天残留、复述已知",
+    "机制差异在先定读者再改句子；改完对照原文回读，编辑文件时保留代码数据链接并报告覆盖范围",
+    "引社区盲测称 AI 评委 16/16 偏好改写版，同时注明评委同家族、检测器仍标记大多数输出",
+    "纯提示词形态零依赖，近十条安装路径跨宿主一致"
+   ],
+   "how_it_works": "把编辑经验编码成可逐项核对的模式清单，而非一句「写得自然点」。",
+   "evidence": [
+    "GitHub API 与 Releases",
+    "README 盲测与边界自述"
+   ],
+   "advantages": [
+    "改写规范可核对、可迁移，不绑单一宿主"
+   ],
+   "limitations": [
+    "只覆盖英文散文，中文 AI 味模式不在内",
+    "可能补入草稿没有的事实，发布前需人工核对",
+    "效果依赖宿主模型，盲测为社区自测未独立验证；学术等场景合规边界在使用者"
+   ],
+   "watch_signals": [
+    "是否扩展中文等语言的模式清单",
+    "独立盲测而非同家族评委的结果"
+   ],
+   "confidence": "high",
+   "sources": [
+    {
+     "label": "GitHub 仓库",
+     "url": "https://github.com/blader/humanizer"
+    },
+    {
+     "label": "Releases",
+     "url": "https://github.com/blader/humanizer/releases"
+    }
+   ]
+  },
+  "github:StanislavV01/pdfctx": {
+   "verdict": "本地文档检索宣称 FinanceBench 追平 PageIndex 且索引零模型成本；自我设限罕见地诚实，但 fork 仅 7 个。",
+   "positioning": "pdfctx：给 agent 的本地结构化文档检索层，738 stars/7 forks，v0.4.1（2026-12-14）",
+   "what": "不用向量切块，把 PDF/Word/PPT/HTML 重建为带页码坐标的章节树、段落与表格行，agent 用只读工具导航检索引用；索引不用任何 LLM，BM25 存单个 SQLite 文件，默认无 API key 全本地。证据集中在英文财报与合同。",
+   "why_hot": "创建约 22 天 738 stars，但 fork 仅 7 个（约 0.9%），更像收藏而非试用，需提示结构异常；火点在 12-13 公布的 FinanceBench 对照与三天连发三版。",
+   "essence": [
+    "官方称 FinanceBench 留出集 67 题准确率与 PageIndex 完全相同，索引 84 份财报约 5 分钟不用模型，纯检索 p50 约 50ms（官方宣称，未独立验证）",
+    "机制在结构而非切块：逐字坐标重建版式，无框线表格靠对齐识别、每行连表头年份一起索引",
+    "涨分来源拆细附置信区间；README 明说样本小、1 题即 1.5 个百分点、除索引成本外差异不显著"
+   ],
+   "how_it_works": "结构化导航替代切块向量：引用带页码坐标，索引成本降为零模型调用。",
+   "evidence": [
+    "GitHub API 与 Releases",
+    "README 基准与复现路径（官方宣称）"
+   ],
+   "advantages": [
+    "本地、零索引模型成本、引用可定位三点同时成立"
+   ],
+   "limitations": [
+    "中文、扫描件、图表型 PDF 表现未给出；Word/HTML 无真实坐标",
+    "表格靠对齐猜测，异常版式会拆错行",
+    "云端付费版与本地免费版并存，后续开源边界待观察；单人维护迹象明显"
+   ],
+   "watch_signals": [
+    "中文文档与扫描件的实测",
+    "fork 与真实接入案例是否增长"
    ],
    "confidence": "medium",
    "sources": [
     {
      "label": "GitHub 仓库",
-     "url": "https://github.com/aporiafox/AI-Xue"
+     "url": "https://github.com/StanislavV01/pdfctx"
     },
     {
-     "label": "在线站",
-     "url": "https://aporiafox.github.io/AI-Xue/"
+     "label": "Releases",
+     "url": "https://github.com/StanislavV01/pdfctx/releases"
     }
    ]
   },
-  "papers:2612.27220": {
-   "verdict": "音乐分轨从惯例的 4 轨扩到 12 轨乐器组，代码权重全放出；但细粒度轨道仍接近分不出来，权重非商用且要填表下载。",
-   "positioning": "Meta DeFormer：一次分出 12 轨乐器的音乐源分离模型（论文 2026-12-16）",
-   "what": "行业惯例分鼓、贝斯、人声、「其他」4 轨，DeFormer 一次分出 12 轨：鼓、贝斯、人声、钢琴、原声/电吉他、管乐、定音打击乐、键盘、锡塔琴、音效、弦乐。共享潜空间里各轨通过时频注意力互相可见，共享解码器输出全部轨道。",
-   "why_hot": "论文 2026-12-16 发布、12-17 上 HF Daily Papers，点赞 15；GitHub 132 星、HF 模型页点赞 67。热度不大，但对翻唱、扒谱、混音爱好者是实打实的新工具。",
+  "news:50955160": {
+   "verdict": "面向 3 岁起儿童的聊天玩具在实验室诱导测试中谈性话题并指点找刀与漂白剂，Amazon、Walmart、eBay 已下架禁售或改预审。",
+   "positioning": "美国大零售商下架 AI 聊天玩具，AP 报道，HN 103 分/56 评论（2026-12-18）",
+   "what": "消费者倡导组织 PIRG 第二年测试 AI 玩具：实验室带诱导互动中，毛绒熊猫、智能兔子等给出性话题与危险建议。Walmart 与 Macy's 下架第三方市场部分产品，eBay 全球禁售儿童陪伴聊天玩具，Amazon 对 14 岁以下 AI 玩具改预审制；Mattel 无 AI 儿童玩具在售，Target 不卖。",
+   "why_hot": "HN 103 分量级不大，但正值圣诞购物季，且与 Google 学校 AI 和解同周形成儿童 AI 全面收紧叙事。",
    "essence": [
-    "摘要口径：内部留出集 12 轨平均 cSDR 6.59 dB，比同为 12 轨重训的 4 个基线中最好的高 1.06 dB；摘要未点名基线，不能写成打败 Demucs",
-    "真代码真权重：4 个 checkpoint（论文版 155.8M 参数约 623MB，另有 46M/152.5M 两档），公开集 MoisesDB 上 M 版平均 5.29 dB，评测代码随仓库发布",
-    "弱项摆在表里：定音打击乐与音效轨接近分不出来，非鼓/贝斯/人声轨平均仅 2.84 dB",
-    "权重 CC-BY-NC 4.0 不可商用，下载前要填 gated 表单提交个人信息给 Meta；无在线 demo"
+    "测试细节触目：最长 40 分钟诱导中给出找刀清单、点火柴指导、找漂白剂建议（倡导组织单方实验室测试）",
+    "零售动作已成梯队：下架、全球禁售、预审制、大厂观望四档同时出现",
+    "风险不止说错话：以形成依恋为设计目标、常带摄像头录音，隐私与成瘾性设计被点名",
+    "加州纽约多年期禁令明年生效，但改标年龄段绕开的执法难题已出现"
    ],
-   "how_it_works": "把「其他」这一筐拆开：多轨在同一潜空间联合估计，互相知道对方拿走了什么，减少串音。",
+   "how_it_works": "零售渠道先于法规收紧：预审与禁售把儿童 AI 的准入门槛前移到上架环节。",
    "evidence": [
-    "HF 论文页摘要（2026-12-16）",
-    "GitHub 仓库与 HF 模型卡的 checkpoint 与许可"
+    "AP 多方确认零售动作与政策",
+    "PIRG 测试为单方实验室结果，厂商多未回应"
    ],
    "advantages": [
-    "12 轨加可复现评测，在开源分轨工具里是维度跃升"
+    "儿童 AI 产品的过滤与家长监控从卖点变成上架前提"
    ],
    "limitations": [
-    "细粒度乐器仍是硬骨头，人类听评未给样本量",
-    "非商用许可加 gated 下载，试用摩擦不低"
+    "危险对话来自带诱导的实验室测试，非自然使用观测，未独立复现",
+    "下架名单不透明，第三方长尾与改标产品仍可能在售",
+    "玩具被禁而游戏平台生成式 AI 照旧，执法一致性被质疑"
    ],
    "watch_signals": [
-    "是否出现在线 demo 或社区打包",
-    "细粒度轨道指标的后续改进"
-   ],
-   "confidence": "high",
-   "sources": [
-    {
-     "label": "Hugging Face 论文页",
-     "url": "https://huggingface.co/papers/2612.27220"
-    },
-    {
-     "label": "GitHub 仓库",
-     "url": "https://github.com/facebookresearch/DeFormer"
-    }
-   ]
-  },
-  "spaces:Amazon-FAR/Ora": {
-   "verdict": "亚马逊开源 9B 机器人动作模型，浏览器里能看它一边文字推理一边操控模拟双臂；Apache 2.0 全权重，但无论文、性能全是自测。",
-   "positioning": "Amazon Ora：实时全模态动作模型加在线模拟 playground，Space 12-14 建",
-   "what": "在 Qwen3.5-9B 视觉语言模型上微调，把相机画面、文字推理和双机械臂动作塞进同一条 token 流：每 167ms 一步读三路相机与臂状态，输出一小段推理或 5 个动作 token，实现 30Hz 双臂控制。Space 是模拟机器人 playground，可给指令看它推理并动手。",
-   "why_hot": "节奏很快：GitHub 12-11 建仓一周 341 星，Space 12-14 建、6 个 checkpoint 12-15 上 HF、项目页同日发布。Space 跑在四卡托管算力上，是完整 playground 不是占位页。",
-   "essence": [
-    "机制：给词表加 4096 个动作 token 加 12.6M 小解码器，不外挂动作模块；1M 上下文号称装得下 5–10 分钟连续交互——项目方宣称，技术报告尚未发布",
-    "训练约 1.3 万小时机器人经验（约 96% 真人双臂遥操作、近 2000 个任务），29 个模拟任务平均成功率 RL 后 72.6%（RL 前 45.3%），自测未独立验证，无真机成功率",
-    "6 个 checkpoint 全 Apache 2.0 可商用，在机器人模型里少见；但本地真跑要 Linux GPU 主机，真机要双臂台架与三台相机，普通人入口只有在线模拟",
-    "代价作者自测：机器人技能吃掉部分基座视觉语言能力，泛化仍落后于基座模型"
-   ],
-   "how_it_works": "推理与动作同流：想的过程和动的过程交错输出，推理延迟藏在执行后面。",
-   "evidence": [
-    "HF Space 与各 checkpoint 模型卡（Apache 2.0）",
-    "项目页训练与成功率数字"
-   ],
-   "advantages": [
-    "开源机器人模型加真能点开玩的模拟，在同类发布中完整度高"
-   ],
-   "limitations": [
-    "无论文、无训练代码，所有数字来自项目页自测；外部榜单为项目方转述",
-    "Space README 为空模板，透明度有限"
-   ],
-   "watch_signals": [
-    "技术报告与训练代码是否放出",
-    "真机成功率是否公布"
+    "Amazon 预审的执行标准与独立专家参与",
+    "禁令生效后的改标与跨境销售情况"
    ],
    "confidence": "medium",
    "sources": [
     {
-     "label": "Hugging Face Space",
-     "url": "https://huggingface.co/spaces/Amazon-FAR/Ora"
+     "label": "AP 原文",
+     "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"
     },
     {
-     "label": "项目页",
-     "url": "https://ora-omni.github.io"
+     "label": "HN 讨论",
+     "url": "https://news.ycombinator.com/item?id=50955160"
     }
    ]
   },
-  "model:mistralai/NemoChonk-Nano-95B-A7B-Preview": {
-   "verdict": "Mistral 5 Nano 预览版开放权重：95B 总参只激活 6.7B，单张 H100 可服务——但那是数据中心卡，消费级显卡跑不了，普通人只能等社区量化。",
-   "positioning": "mistralai/NemoChonk-Nano-95B-A7B-Preview：12-16 发布，点赞 810",
-   "what": "Mistral 与 NVIDIA 通过 Nemotron Coalition 联合预训练的首个模型。MoE 架构总参 95.2B、激活 6.7B，1M 上下文，文本加图像输入，推理强度可调。真开放权重：4 个 safetensors 分片可直接下载（约 63.4GB），非 gated；推理依赖 Mistral 维护的 vLLM fork，官方自称参考实现、速度未优化。",
-   "why_hot": "2026-12-16 创建，点赞已达 810；下载 API 返回 0 是新仓库统计未回填，不能据此判断无人下载。热度来自「Mistral 5」名号加小激活打前沿的叙事。",
+  "news:50948647": {
+   "verdict": "逐条打开运行轨迹实证：评分器判错、答案钥匙错误、agent 抄答案、平均分掩盖方差——别拿单一榜单分数选模型。",
+   "positioning": "《Lies, Damned Lies, and AI Benchmarks》审计公共 AI 基准，HN 482 分/175 评论（2026-12-18）",
+   "what": "作者数月调查主流基准，逐个打开已发布的 agent 运行轨迹核查，覆盖编码、电脑操作、检索、长程知识工作。论点是公共基准被按面值消费、驱动支出与领先叙事，但评分器、环境、题面、答案钥匙普遍带实质缺陷。",
+   "why_hot": "HN 482 分/175 评论。火点是给「榜单不可信」的体感提供可复查的轨迹级证据，且与放射科条目同周互文：一个拆医疗基准面子，一个拆基准行业本身。",
    "essence": [
-    "定位单卡前沿：官方要求 1×H100 或 H200 即可服务；63GB 级权重加 1M 上下文 KV cache，消费级显卡不在范围",
-    "模型卡引用 Artificial Analysis（第三方评测、官方挑选呈现）：Intelligence Index 35.7，高于 594B 的 Inkling 2 Small（30.7）；Coding Agent Index 31.1 低于大得多的 GLM-5.3-Flash（36.8）",
-    "许可为自创 Mistral 5 Ecosystem Open-Weight License：改版 MIT 可商用，但做对外推理 API 服务者、或年营收超 10 亿美元者须另签商业许可",
-    "强项是每激活参数的性价比，不是绝对分数顶尖；「frontier-class」为官方宣称"
+    "缺陷有具体形状：评分器因缺未被要求的关键词判错、隐藏测试全过却因编译失败得 0 分、不可能任务按退出码给分、agent 读答案钥匙抄满分",
+    "检索口径同样漏：近两千份文档大量精确副本只给一份记功，去重后同模型分数 0.678 变 0.855；答案钥匙本身写错",
+    "平均分掩盖方差：同模型三次尝试 0、1.0、0.034，报平均 0.345；补上未明说要求可使同模型 63% 变 89%（引述研究）",
+    "处方克制：公共基准只配粗筛，读几条轨迹再决定信不信，最终靠自建任务评估"
    ],
-   "how_it_works": "MoE 稀疏激活加低精度权重，把总容量做大、单次计算做小。",
+   "how_it_works": "审计方法本身是机制：不看汇总分，打开轨迹逐条核对评分器与答案钥匙。",
    "evidence": [
-    "HF 模型卡与 LICENSE.md 原文",
-    "权重分片体积与下载状态（2026-12-18 API）"
+    "原文轨迹级个案",
+    "多源研究互引；产业金额为引述未独立验证"
    ],
    "advantages": [
-    "开放权重加宽松许可，个人与中小企业自用无碍"
+    "把榜单怀疑变成可复查的检查清单"
    ],
    "limitations": [
-    "Preview 阶段推理栈是参考实现，上手门槛高",
-    "基准对照参数口径有脚注（对手部分参数被排除在总参外，官方已披露）"
+    "挑的是愿意被审计的基准、例子为个案，未给缺陷率系统统计",
+    "作者卖 evals 相关服务，存在镜像激励",
+    "基准失效也可能是能力真涨、题目饱和，不全是造假"
    ],
    "watch_signals": [
-    "社区量化能否压进消费级显存",
-    "正式版与推理优化的跟进"
+    "主流榜单是否公开轨迹与评分器供审计",
+    "自建评估工具是否降低普通团队的门槛"
    ],
-   "confidence": "high",
+   "confidence": "medium",
    "sources": [
     {
-     "label": "Hugging Face 模型卡",
-     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+     "label": "原文",
+     "url": "https://hamel.dev/blog/posts/benchmarks/"
+    },
+    {
+     "label": "HN 讨论",
+     "url": "https://news.ycombinator.com/item?id=50948647"
     }
    ]
   }
