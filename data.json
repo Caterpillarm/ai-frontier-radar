@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T02:43:39.632Z",
+ "generated_at": "2026-12-20T02:26:27.511Z",
  "sources": {
   "github": {
    "status": "ok",
@@ -34,8 +34,8 @@
       "windows"
      ],
      "metrics": {
-      "stars": 30894,
-      "forks": 5354
+      "stars": 33960,
+      "forks": 5800
      }
     },
     {
@@ -45,7 +45,7 @@
      "url": "https://github.com/alesha-pro/llm.asm",
      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
      "created_at": "2026-11-25T07:28:51Z",
-     "updated_at": "2026-12-17T18:41:58Z",
+     "updated_at": "2026-12-19T19:35:55Z",
      "language": "Assembly",
      "topics": [
       "assembly",
@@ -64,8 +64,8 @@
       "x86-64"
      ],
      "metrics": {
-      "stars": 8927,
-      "forks": 1342
+      "stars": 9032,
+      "forks": 1356
      }
     },
     {
@@ -75,7 +75,7 @@
      "url": "https://github.com/HKUDS/Game-Anything",
      "description": "Game-Anything: Play Games. Learn Anything",
      "created_at": "2026-12-06T05:12:35Z",
-     "updated_at": "2026-12-18T16:19:26Z",
+     "updated_at": "2026-12-19T12:27:08Z",
      "language": "JavaScript",
      "topics": [
       "agentic-ai",
@@ -90,8 +90,8 @@
       "rl-environment"
      ],
      "metrics": {
-      "stars": 8398,
-      "forks": 810
+      "stars": 8563,
+      "forks": 824
      }
     },
     {
@@ -119,8 +119,8 @@
       "uncensored-ai"
      ],
      "metrics": {
-      "stars": 7961,
-      "forks": 845
+      "stars": 8151,
+      "forks": 880
      }
     },
     {
@@ -149,8 +149,41 @@
       "tokens"
      ],
      "metrics": {
-      "stars": 2223,
+      "stars": 2279,
       "forks": 216
+     }
+    },
+    {
+     "id": "github:codeWithNitish01/OpenUltron",
+     "source": "github",
+     "title": "codeWithNitish01/OpenUltron",
+     "url": "https://github.com/codeWithNitish01/OpenUltron",
+     "description": "Your own voice AI assistant (\"Ultron\") for your PC, for $0. It knows your voice and answers only you, not the TV or a stranger. Live neural-orb HUD, offline wake word, free NVIDIA Nemotron/OpenRouter brain, local Ollama fallback. Built on Stanford's OpenJarvis.",
+     "created_at": "2026-11-28T06:10:41Z",
+     "updated_at": "2026-12-19T10:56:48Z",
+     "language": "Python",
+     "topics": [
+      "ai-assistant",
+      "jarvis",
+      "llm",
+      "local-first",
+      "nemotron",
+      "ollama",
+      "openjarvis",
+      "openrouter",
+      "privacy",
+      "python",
+      "react",
+      "speech-recognition",
+      "ultron",
+      "voice-assistant",
+      "wake-word",
+      "whisper",
+      "windows"
+     ],
+     "metrics": {
+      "stars": 1978,
+      "forks": 322
      }
     },
     {
@@ -180,41 +213,31 @@
       "rust"
      ],
      "metrics": {
-      "stars": 1603,
-      "forks": 119
+      "stars": 1628,
+      "forks": 121
      }
     },
     {
-     "id": "github:codeWithNitish01/OpenUltron",
+     "id": "github:NVlabs/nanolize",
      "source": "github",
-     "title": "codeWithNitish01/OpenUltron",
-     "url": "https://github.com/codeWithNitish01/OpenUltron",
-     "description": "Your own voice AI assistant (\"Ultron\") for your PC, for $0. It knows your voice and answers only you, not the TV or a stranger. Live neural-orb HUD, offline wake word, free NVIDIA Nemotron/OpenRouter brain, local Ollama fallback. Built on Stanford's OpenJarvis.",
-     "created_at": "2026-11-28T06:10:41Z",
-     "updated_at": "2026-12-17T11:10:26Z",
+     "title": "NVlabs/nanolize",
+     "url": "https://github.com/NVlabs/nanolize",
+     "description": "Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD",
+     "created_at": "2026-12-04T16:03:58Z",
+     "updated_at": "2026-12-19T10:39:24Z",
      "language": "Python",
      "topics": [
-      "ai-assistant",
-      "jarvis",
+      "ai-agents",
+      "claude-code",
+      "codex",
+      "coding-agents",
       "llm",
-      "local-first",
-      "nemotron",
-      "ollama",
-      "openjarvis",
-      "openrouter",
-      "privacy",
-      "python",
-      "react",
-      "speech-recognition",
-      "ultron",
-      "voice-assistant",
-      "wake-word",
-      "whisper",
-      "windows"
+      "mcp",
+      "token-efficiency"
      ],
      "metrics": {
-      "stars": 1599,
-      "forks": 264
+      "stars": 1520,
+      "forks": 91
      }
     },
     {
@@ -224,7 +247,7 @@
      "url": "https://github.com/Gradiated/grad",
      "description": "Open-source post-training stack for developers. Train, evaluate and ship task-specific models.",
      "created_at": "2026-11-26T23:13:51Z",
-     "updated_at": "2026-12-19T01:59:01Z",
+     "updated_at": "2026-12-20T02:18:28Z",
      "language": "Python",
      "topics": [
       "ai",
@@ -237,54 +260,8 @@
       "training"
      ],
      "metrics": {
-      "stars": 1493,
-      "forks": 84
-     }
-    },
-    {
-     "id": "github:NVlabs/nanolize",
-     "source": "github",
-     "title": "NVlabs/nanolize",
-     "url": "https://github.com/NVlabs/nanolize",
-     "description": "Rewrite any repo into a nano one. https://discord.com/invite/dfVuTAB4GD",
-     "created_at": "2026-12-04T16:03:58Z",
-     "updated_at": "2026-12-18T20:06:48Z",
-     "language": "Python",
-     "topics": [
-      "ai-agents",
-      "claude-code",
-      "codex",
-      "coding-agents",
-      "llm",
-      "mcp",
-      "token-efficiency"
-     ],
-     "metrics": {
-      "stars": 1483,
-      "forks": 89
-     }
-    },
-    {
-     "id": "github:sous-labs/songe",
-     "source": "github",
-     "title": "sous-labs/songe",
-     "url": "https://github.com/sous-labs/songe",
-     "description": "A training engine for your local model, using your idle compute",
-     "created_at": "2026-11-20T11:01:20Z",
-     "updated_at": "2026-12-18T22:33:05Z",
-     "language": "Python",
-     "topics": [
-      "coding-agents",
-      "distillation",
-      "fine-tuning",
-      "llm",
-      "local-llm",
-      "lora",
-      "mlx"
-     ],
-     "metrics": {
-      "stars": 1352,
-      "forks": 114
+      "stars": 1510,
+      "forks": 88
      }
     },
     {
@@ -294,7 +271,7 @@
      "url": "https://github.com/gogoymh/ontology-anything",
      "description": "Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine.",
      "created_at": "2026-12-06T03:33:08Z",
-     "updated_at": "2026-12-18T19:16:27Z",
+     "updated_at": "2026-12-20T01:27:15Z",
      "language": "Rust",
      "topics": [
       "ai-agents",
@@ -312,8 +289,8 @@
       "yuniverse"
      ],
      "metrics": {
-      "stars": 1258,
-      "forks": 142
+      "stars": 1348,
+      "forks": 151
      }
     },
     {
@@ -344,31 +321,8 @@
       "trading-bot"
      ],
      "metrics": {
-      "stars": 1185,
+      "stars": 1193,
       "forks": 141
-     }
-    },
-    {
-     "id": "github:aporiafox/AI-Xue",
-     "source": "github",
-     "title": "aporiafox/AI-Xue",
-     "url": "https://github.com/aporiafox/AI-Xue",
-     "description": "Foundations of AI (《AI学》/ AI-Xue) — Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1–2 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.",
-     "created_at": "2026-12-04T04:57:01Z",
-     "updated_at": "2026-12-15T13:31:22Z",
-     "language": "Typst",
-     "topics": [
-      "ai",
-      "chinese",
-      "education",
-      "high-school",
-      "llm",
-      "textbook",
-      "typst"
-     ],
-     "metrics": {
-      "stars": 956,
-      "forks": 118
      }
     },
     {
@@ -398,33 +352,31 @@
       "python"
      ],
      "metrics": {
-      "stars": 954,
-      "forks": 156
+      "stars": 1059,
+      "forks": 157
      }
     },
     {
-     "id": "github:l0K1ngg/how-to-train-your-gpt-zh",
+     "id": "github:aporiafox/AI-Xue",
      "source": "github",
-     "title": "l0K1ngg/how-to-train-your-gpt-zh",
-     "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
-     "description": "How to Train Your GPT 中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释",
-     "created_at": "2026-12-01T09:45:30Z",
-     "updated_at": "2026-12-04T08:29:01Z",
-     "language": "Jupyter Notebook",
+     "title": "aporiafox/AI-Xue",
+     "url": "https://github.com/aporiafox/AI-Xue",
+     "description": "Foundations of AI (《AI学》/ AI-Xue) — Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1–2 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.",
+     "created_at": "2026-12-04T04:57:01Z",
+     "updated_at": "2026-12-15T13:31:22Z",
+     "language": "Typst",
      "topics": [
+      "ai",
       "chinese",
-      "deep-learning",
-      "from-scratch",
-      "gpt",
+      "education",
+      "high-school",
       "llm",
-      "lora",
-      "pytorch",
-      "transformer",
-      "tutorial"
+      "textbook",
+      "typst"
      ],
      "metrics": {
-      "stars": 778,
-      "forks": 61
+      "stars": 964,
+      "forks": 118
      }
     },
     {
@@ -434,7 +386,7 @@
      "url": "https://github.com/mirabase/mirabase",
      "description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
      "created_at": "2026-12-07T09:34:39Z",
-     "updated_at": "2026-12-18T23:34:32Z",
+     "updated_at": "2026-12-19T18:16:08Z",
      "language": "TypeScript",
      "topics": [
       "agent-memory",
@@ -459,38 +411,8 @@
       "versioning"
      ],
      "metrics": {
-      "stars": 760,
-      "forks": 6
-     }
-    },
-    {
-     "id": "github:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-     "source": "github",
-     "title": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-     "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
-     "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
-     "created_at": "2026-11-24T02:39:01Z",
-     "updated_at": "2026-12-10T05:20:12Z",
-     "language": "Python",
-     "topics": [
-      "biorxiv",
-      "biosignals",
-      "electrophysiology",
-      "godot",
-      "language-models",
-      "llm",
-      "llm-agents",
-      "microelectrode-arrays",
-      "neural-signals",
-      "organoid",
-      "preprint",
-      "reinforcement-learning",
-      "reproducible-research",
-      "survival-game"
-     ],
-     "metrics": {
-      "stars": 755,
-      "forks": 160
+      "stars": 916,
+      "forks": 25
      }
     },
     {
@@ -520,8 +442,63 @@
       "sqlite"
      ],
      "metrics": {
-      "stars": 744,
-      "forks": 7
+      "stars": 886,
+      "forks": 8
+     }
+    },
+    {
+     "id": "github:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "source": "github",
+     "title": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "description": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
+     "created_at": "2026-11-24T02:39:01Z",
+     "updated_at": "2026-12-10T05:20:12Z",
+     "language": "Python",
+     "topics": [
+      "biorxiv",
+      "biosignals",
+      "electrophysiology",
+      "godot",
+      "language-models",
+      "llm",
+      "llm-agents",
+      "microelectrode-arrays",
+      "neural-signals",
+      "organoid",
+      "preprint",
+      "reinforcement-learning",
+      "reproducible-research",
+      "survival-game"
+     ],
+     "metrics": {
+      "stars": 802,
+      "forks": 157
+     }
+    },
+    {
+     "id": "github:l0K1ngg/how-to-train-your-gpt-zh",
+     "source": "github",
+     "title": "l0K1ngg/how-to-train-your-gpt-zh",
+     "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
+     "description": "How to Train Your GPT 中文版：从零手写一个 GPT（分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调），每行代码都有中文注释",
+     "created_at": "2026-12-01T09:45:30Z",
+     "updated_at": "2026-12-04T08:29:01Z",
+     "language": "Jupyter Notebook",
+     "topics": [
+      "chinese",
+      "deep-learning",
+      "from-scratch",
+      "gpt",
+      "llm",
+      "lora",
+      "pytorch",
+      "transformer",
+      "tutorial"
+     ],
+     "metrics": {
+      "stars": 782,
+      "forks": 62
      }
     },
     {
@@ -546,7 +523,7 @@
       "vue"
      ],
      "metrics": {
-      "stars": 731,
+      "stars": 749,
       "forks": 0
      }
     },
@@ -572,8 +549,44 @@
       "uncensored-llm"
      ],
      "metrics": {
-      "stars": 528,
+      "stars": 532,
       "forks": 139
+     }
+    },
+    {
+     "id": "github:clipy-recorder/video-to-markdown",
+     "source": "github",
+     "title": "clipy-recorder/video-to-markdown",
+     "url": "https://github.com/clipy-recorder/video-to-markdown",
+     "description": "Convert any video to Markdown for AI agents: YouTube, Loom or MP4 to a timestamped transcript, key moments and screenshots. Open source, no account. Powered by Clipy.",
+     "created_at": "2026-12-06T09:09:07Z",
+     "updated_at": "2026-12-06T09:40:42Z",
+     "language": "Shell",
+     "topics": [
+      "ai-agents",
+      "arec",
+      "claude-code",
+      "cli",
+      "clipy",
+      "codex",
+      "cursor",
+      "documentation",
+      "llm",
+      "loom",
+      "markdown",
+      "rag",
+      "speech-to-text",
+      "transcript",
+      "transcription",
+      "video-to-markdown",
+      "video-to-text",
+      "youtube",
+      "youtube-to-markdown",
+      "youtube-transcript"
+     ],
+     "metrics": {
+      "stars": 526,
+      "forks": 419
      }
     },
     {
@@ -583,7 +596,7 @@
      "url": "https://github.com/langgenius/dify",
      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
      "created_at": "2023-04-12T07:40:24Z",
-     "updated_at": "2026-12-19T00:44:52Z",
+     "updated_at": "2026-12-20T02:17:34Z",
      "language": "Python",
      "topics": [
       "agent",
@@ -607,8 +620,8 @@
       "workflow"
      ],
      "metrics": {
-      "stars": 163305,
-      "forks": 25893
+      "stars": 163358,
+      "forks": 25900
      }
     },
     {
@@ -616,9 +629,9 @@
      "source": "github",
      "title": "Snailclimb/JavaGuide",
      "url": "https://github.com/Snailclimb/JavaGuide",
-     "description": "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发",
+     "description": "后端+AI 全栈面试指南，覆盖Java、Go、计算机基础、数据库、分布式、高并发、系统设计、 AI 应用开发和 AI 编程。",
      "created_at": "2018-05-07T13:27:00Z",
-     "updated_at": "2026-12-17T05:20:03Z",
+     "updated_at": "2026-12-19T15:15:55Z",
      "language": "JavaScript",
      "topics": [
       "agent",
@@ -636,8 +649,8 @@
       "system-design"
      ],
      "metrics": {
-      "stars": 159919,
-      "forks": 46053
+      "stars": 159920,
+      "forks": 46055
      }
     },
     {
@@ -658,8 +671,8 @@
       "trading"
      ],
      "metrics": {
-      "stars": 126704,
-      "forks": 24181
+      "stars": 126810,
+      "forks": 24197
      }
     },
     {
@@ -669,7 +682,7 @@
      "url": "https://github.com/OpenHands/OpenHands",
      "description": "🙌 OpenHands: AI-Driven Development",
      "created_at": "2024-03-13T03:33:31Z",
-     "updated_at": "2026-12-19T00:03:54Z",
+     "updated_at": "2026-12-20T01:17:56Z",
      "language": "TypeScript",
      "topics": [
       "agent",
@@ -683,8 +696,8 @@
       "openai"
      ],
      "metrics": {
-      "stars": 95850,
-      "forks": 12891
+      "stars": 95903,
+      "forks": 12905
      }
     }
    ]
@@ -712,8 +725,8 @@
       "superpowers"
      ],
      "metrics": {
-      "stars": 340478,
-      "forks": 30301
+      "stars": 340924,
+      "forks": 30338
      }
     },
     {
@@ -729,8 +742,8 @@
       "agent-skills"
      ],
      "metrics": {
-      "stars": 209547,
-      "forks": 24530
+      "stars": 209919,
+      "forks": 24559
      }
     },
     {
@@ -749,8 +762,8 @@
       "rag"
      ],
      "metrics": {
-      "stars": 148513,
-      "forks": 21926
+      "stars": 148592,
+      "forks": 21936
      }
     },
     {
@@ -760,7 +773,7 @@
      "url": "https://github.com/Leonxlnx/taste-skill",
      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
      "created_at": "2026-02-19T21:44:05Z",
-     "updated_at": "2026-12-19T02:38:49Z",
+     "updated_at": "2026-12-20T02:08:27Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -776,8 +789,8 @@
       "web-design"
      ],
      "metrics": {
-      "stars": 131047,
-      "forks": 8896
+      "stars": 131388,
+      "forks": 8927
      }
     },
     {
@@ -787,7 +800,7 @@
      "url": "https://github.com/addyosmani/agent-skills",
      "description": "Production-grade engineering skills for AI coding agents.",
      "created_at": "2026-02-15T20:20:26Z",
-     "updated_at": "2026-12-03T05:46:19Z",
+     "updated_at": "2026-12-19T18:46:25Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -798,8 +811,8 @@
       "skills"
      ],
      "metrics": {
-      "stars": 125653,
-      "forks": 13102
+      "stars": 125806,
+      "forks": 13119
      }
     },
     {
@@ -809,7 +822,7 @@
      "url": "https://github.com/tt-a1i/archify",
      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
      "created_at": "2026-04-15T05:27:37Z",
-     "updated_at": "2026-12-18T19:22:02Z",
+     "updated_at": "2026-12-20T02:12:12Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -834,8 +847,8 @@
       "visualization"
      ],
      "metrics": {
-      "stars": 112180,
-      "forks": 7691
+      "stars": 112442,
+      "forks": 7721
      }
     },
     {
@@ -849,8 +862,8 @@
      "language": "JavaScript",
      "topics": [],
      "metrics": {
-      "stars": 88810,
-      "forks": 6109
+      "stars": 89017,
+      "forks": 6132
      }
     },
     {
@@ -860,33 +873,33 @@
      "url": "https://github.com/mvanhorn/last30days-skill",
      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
      "created_at": "2026-01-23T20:37:37Z",
-     "updated_at": "2026-12-19T02:43:27Z",
+     "updated_at": "2026-12-19T23:15:34Z",
      "language": "Python",
      "topics": [
       "agent-skills",
+      "ai-agents",
       "artificial-intelligence",
       "automation",
-      "bot",
+      "claude-code",
+      "claude-code-plugin",
+      "claude-code-skills",
+      "claude-skills",
       "codex",
-      "command-line",
-      "data-science",
-      "dsh",
-      "dsh-plugin",
-      "golang",
+      "cursor",
       "instagram",
       "llms",
-      "nlp",
+      "mcp-server",
+      "openclaw",
       "osint",
       "python3",
       "reddit",
-      "terminal",
       "tiktok",
       "twitter",
       "youtube"
      ],
      "metrics": {
-      "stars": 85686,
-      "forks": 7753
+      "stars": 85919,
+      "forks": 7790
      }
     },
     {
@@ -896,7 +909,7 @@
      "url": "https://github.com/blader/humanizer",
      "description": "Agent skill that removes signs of AI-generated writing from text",
      "created_at": "2026-01-18T05:30:15Z",
-     "updated_at": "2026-12-13T07:49:04Z",
+     "updated_at": "2026-12-19T23:47:48Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -914,8 +927,8 @@
       "writing-tools"
      ],
      "metrics": {
-      "stars": 82199,
-      "forks": 6543
+      "stars": 82550,
+      "forks": 6573
      }
     },
     {
@@ -947,8 +960,8 @@
       "scientific-visualization"
      ],
      "metrics": {
-      "stars": 60938,
-      "forks": 5303
+      "stars": 61029,
+      "forks": 5309
      }
     },
     {
@@ -958,7 +971,7 @@
      "url": "https://github.com/sickn33/agentic-awesome-skills",
      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
      "created_at": "2026-01-14T17:48:09Z",
-     "updated_at": "2026-12-19T01:45:15Z",
+     "updated_at": "2026-12-20T00:36:35Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -983,8 +996,8 @@
       "skill-library"
      ],
      "metrics": {
-      "stars": 51760,
-      "forks": 7562
+      "stars": 52195,
+      "forks": 7598
      }
     },
     {
@@ -998,8 +1011,8 @@
      "language": "TypeScript",
      "topics": [],
      "metrics": {
-      "stars": 44194,
-      "forks": 3990
+      "stars": 44319,
+      "forks": 4000
      }
     },
     {
@@ -1034,8 +1047,8 @@
       "subagents"
      ],
      "metrics": {
-      "stars": 43926,
-      "forks": 4644
+      "stars": 43962,
+      "forks": 4646
      }
     },
     {
@@ -1058,8 +1071,8 @@
       "prompt-engineering"
      ],
      "metrics": {
-      "stars": 42256,
-      "forks": 5609
+      "stars": 42281,
+      "forks": 5608
      }
     },
     {
@@ -1069,7 +1082,7 @@
      "url": "https://github.com/virgiliojr94/book-to-skill",
      "description": "Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and apply knowledge across AI agents.",
      "created_at": "2026-05-01T02:09:39Z",
-     "updated_at": "2026-12-19T02:43:18Z",
+     "updated_at": "2026-12-20T00:18:45Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -1087,8 +1100,8 @@
       "study-tools"
      ],
      "metrics": {
-      "stars": 40565,
-      "forks": 4364
+      "stars": 40596,
+      "forks": 4370
      }
     },
     {
@@ -1115,8 +1128,8 @@
       "skills"
      ],
      "metrics": {
-      "stars": 38222,
-      "forks": 4527
+      "stars": 38240,
+      "forks": 4529
      }
     },
     {
@@ -1130,8 +1143,8 @@
      "language": "JavaScript",
      "topics": [],
      "metrics": {
-      "stars": 36094,
-      "forks": 3167
+      "stars": 36128,
+      "forks": 3175
      }
     },
     {
@@ -1150,8 +1163,8 @@
       "vizualization"
      ],
      "metrics": {
-      "stars": 31819,
-      "forks": 2748
+      "stars": 31952,
+      "forks": 2752
      }
     },
     {
@@ -1177,8 +1190,8 @@
       "web-ppt"
      ],
      "metrics": {
-      "stars": 31490,
-      "forks": 2149
+      "stars": 31521,
+      "forks": 2148
      }
     },
     {
@@ -1213,8 +1226,8 @@
       "prompt-engineering"
      ],
      "metrics": {
-      "stars": 31417,
-      "forks": 4281
+      "stars": 31448,
+      "forks": 4284
      }
     }
    ]
@@ -1247,8 +1260,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 90338,
-      "likes": 3846
+      "downloads": 110420,
+      "likes": 4091
      }
     },
     {
@@ -1318,8 +1331,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 6081,
-      "likes": 1489
+      "downloads": 15516,
+      "likes": 1781
      }
     },
     {
@@ -1343,153 +1356,34 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 403520,
-      "likes": 10603
+      "downloads": 423983,
+      "likes": 10758
      }
     },
     {
-     "id": "model:ACE-Music/ACE-Music-V1-Flash",
+     "id": "model:meta-models/Muse-Glimmer-1.5-30B",
      "source": "model",
-     "title": "ACE-Music/ACE-Music-V1-Flash",
-     "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
-     "description": "ACE Music V1 Flash Loop Is All You Need for SOTA Music Generation",
-     "created_at": "2026-12-11T04:24:00.000Z",
-     "updated_at": "2026-12-12T09:15:05.000Z",
-     "pipeline_tag": "text-to-audio",
-     "topics": [
-      "ace-music",
-      "safetensors",
-      "music",
-      "music-generation",
-      "song-generation",
-      "text-to-music",
-      "looped-transformer",
-      "text-to-audio",
-      "en",
-      "zh",
-      "ja",
-      "ko",
-      "es",
-      "pt",
-      "fr",
-      "de",
-      "ru",
-      "it",
-      "th",
-      "vi",
-      "id",
-      "sv",
-      "pl",
-      "ms",
-      "uk",
-      "ro",
-      "tl",
-      "hu",
-      "tr",
-      "da",
-      "cs",
-      "hi",
-      "nl",
-      "sr",
-      "af",
-      "bg",
-      "no",
-      "el",
-      "base_model:Qwen/Qwen3.5-2B-Base",
-      "base_model:finetune:Qwen/Qwen3.5-2B-Base",
-      "license:other",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 9944,
-      "likes": 1152
-     }
-    },
-    {
-     "id": "model:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-     "source": "model",
-     "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-     "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-     "description": "Across 2,400 paired runs, v6 with Repair used 19.1% fewer output tokens and took 17.1% less time than 1.8. Compare all eight formats . Atomic Chat and llama.cpp run Qwen4 locally. Download the GGUF shards or run v6 with Repair . For other formats, see 1.8 Safetensors , GGUFs with a separate n-gram…",
-     "created_at": "2026-12-04T06:23:33.000Z",
-     "updated_at": "2026-12-17T08:11:56.000Z",
+     "title": "meta-models/Muse-Glimmer-1.5-30B",
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+     "description": "This repository: Muse-Glimmer-1.5-30B . Full-precision BF16 weights. All variants are in the Muse Glimmer 1.5 collection.",
+     "created_at": "2026-12-10T21:32:05.000Z",
+     "updated_at": "2026-12-18T21:19:44.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
-      "gguf",
+      "transformers",
       "safetensors",
-      "llama.cpp",
-      "qwen4",
-      "uncensored",
-      "abliteration",
-      "imatrix",
-      "atomic-chat",
+      "muse_glimmer",
       "image-text-to-text",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:quantized:Qwen/Qwen4-35B-A3B",
-      "license:apache-2.0",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 14535156,
-      "likes": 4275
-     }
-    },
-    {
-     "id": "model:unsloth/Qwen4-35B-A3B-GGUF",
-     "source": "model",
-     "title": "unsloth/Qwen4-35B-A3B-GGUF",
-     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-     "description": "Qwen4’s Engram offloads to SSD, reducing RAM/VRAM use. Unsloth Desktop automates this, enabling 3-bit GGUF run on 18GB RAM. You can swap n-grams. Engram Guide MTP (optional) is built into every quant for faster inference. Read MTP Guide To run, use Unsloth Desktop app or llama.cpp. See…",
-     "created_at": "2026-12-03T04:11:31.000Z",
-     "updated_at": "2026-12-09T11:43:14.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "gguf",
-      "unsloth",
-      "qwen",
-      "qwen4_moe",
-      "image-text-to-text",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:quantized:Qwen/Qwen4-35B-A3B",
+      "conversational",
+      "arxiv:2504.13181",
+      "arxiv:2609.19969",
       "license:apache-2.0",
       "endpoints_compatible",
-      "region:us",
-      "conversational"
-     ],
-     "metrics": {
-      "downloads": 36286946,
-      "likes": 4332
-     }
-    },
-    {
-     "id": "model:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-     "source": "model",
-     "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-     "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-     "description": "Recommended: We mainly recommend Q3 K for a good balance between speed and quality. Our benchmarks show no meaningful difference between it and the larger Q3 K XL and Q4 K S builds. If you prefer a higher-precision quant, you can try those and see whether they make a difference on your workload.…",
-     "created_at": "2026-12-05T18:27:15.000Z",
-     "updated_at": "2026-12-16T10:00:54.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "gguf",
-      "gsq",
-      "rco",
-      "quantization",
-      "mixed-precision",
-      "ist-daslab",
-      "moe",
-      "qwen4",
-      "image-text-to-text",
-      "arxiv:2604.18556",
-      "arxiv:2605.00649",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:quantized:Qwen/Qwen4-35B-A3B",
-      "license:apache-2.0",
       "region:us"
      ],
      "metrics": {
-      "downloads": 5775642,
-      "likes": 2487
+      "downloads": 4645,
+      "likes": 814
      }
     },
     {
@@ -1559,8 +1453,147 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 1840,
-      "likes": 558
+      "downloads": 4434,
+      "likes": 661
+     }
+    },
+    {
+     "id": "model:ACE-Music/ACE-Music-V1-Flash",
+     "source": "model",
+     "title": "ACE-Music/ACE-Music-V1-Flash",
+     "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+     "description": "ACE Music V1 Flash Loop Is All You Need for SOTA Music Generation",
+     "created_at": "2026-12-11T04:24:00.000Z",
+     "updated_at": "2026-12-12T09:15:05.000Z",
+     "pipeline_tag": "text-to-audio",
+     "topics": [
+      "ace-music",
+      "safetensors",
+      "music",
+      "music-generation",
+      "song-generation",
+      "text-to-music",
+      "looped-transformer",
+      "text-to-audio",
+      "en",
+      "zh",
+      "ja",
+      "ko",
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "ru",
+      "it",
+      "th",
+      "vi",
+      "id",
+      "sv",
+      "pl",
+      "ms",
+      "uk",
+      "ro",
+      "tl",
+      "hu",
+      "tr",
+      "da",
+      "cs",
+      "hi",
+      "nl",
+      "sr",
+      "af",
+      "bg",
+      "no",
+      "el",
+      "base_model:Qwen/Qwen3.5-2B-Base",
+      "base_model:finetune:Qwen/Qwen3.5-2B-Base",
+      "license:other",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 10868,
+      "likes": 1226
+     }
+    },
+    {
+     "id": "model:unsloth/Qwen4-35B-A3B-GGUF",
+     "source": "model",
+     "title": "unsloth/Qwen4-35B-A3B-GGUF",
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+     "description": "Qwen4’s Engram offloads to SSD, reducing RAM/VRAM use. Unsloth Desktop automates this, enabling 3-bit GGUF run on 18GB RAM. You can swap n-grams. Engram Guide MTP (optional) is built into every quant for faster inference. Read MTP Guide To run, use Unsloth Desktop app or llama.cpp. See…",
+     "created_at": "2026-12-03T04:11:31.000Z",
+     "updated_at": "2026-12-09T11:43:14.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "gguf",
+      "unsloth",
+      "qwen",
+      "qwen4_moe",
+      "image-text-to-text",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:quantized:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+     ],
+     "metrics": {
+      "downloads": 37639329,
+      "likes": 4407
+     }
+    },
+    {
+     "id": "model:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "source": "model",
+     "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "description": "Across 2,400 paired runs, v6 with Repair used 19.1% fewer output tokens and took 17.1% less time than 1.8. Compare all eight formats . Atomic Chat and llama.cpp run Qwen4 locally. Download the GGUF shards or run v6 with Repair . For other formats, see 1.8 Safetensors , GGUFs with a separate n-gram…",
+     "created_at": "2026-12-04T06:23:33.000Z",
+     "updated_at": "2026-12-17T08:11:56.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "gguf",
+      "safetensors",
+      "llama.cpp",
+      "qwen4",
+      "uncensored",
+      "abliteration",
+      "imatrix",
+      "atomic-chat",
+      "image-text-to-text",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:quantized:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 15230957,
+      "likes": 4377
+     }
+    },
+    {
+     "id": "model:apple/FLiTo",
+     "source": "model",
+     "title": "apple/FLiTo",
+     "url": "https://huggingface.co/apple/FLiTo",
+     "description": "FLiTo is a fast one-step image-to-3D model: it takes 0.2 s on B200 and 3.2 s on a MacBook with M5 Max. We design novel losses that retain the high quality of LiTo (Surface Light Field Tokenization, ICLR 2026) during distillation. FLiTo generates the latent tokens of LiTo's tokenizer, which decodes…",
+     "created_at": "2026-12-14T20:22:01.000Z",
+     "updated_at": "2026-12-17T07:20:40.000Z",
+     "pipeline_tag": "image-to-3d",
+     "topics": [
+      "ml-flito",
+      "3d",
+      "gaussian-splatting",
+      "image-to-3d",
+      "mlx",
+      "dataset:allenai/objaverse",
+      "dataset:allenai/objaverse-xl",
+      "license:apple-amlr",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 0,
+      "likes": 545
      }
     },
     {
@@ -1587,68 +1620,39 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 147378,
-      "likes": 502
+      "downloads": 219511,
+      "likes": 573
      }
     },
     {
-     "id": "model:ukisai/Swift-Qwen4-35B-A3B",
+     "id": "model:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
      "source": "model",
-     "title": "ukisai/Swift-Qwen4-35B-A3B",
-     "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
-     "description": "Swift Qwen4-35B-A3B is UkisAI's reasoning-efficient derivative of Qwen4-35B-A3B, using 54.2% fewer thinking tokens (median on Terminal-Bench 2.1; 48.2% fewer mean ) while beating the base model across coding, math, instruction following, and agentic benchmarks ( +7.0pp on Terminal-Bench 2.1, +7.1pp…",
-     "created_at": "2026-12-07T18:55:29.000Z",
-     "updated_at": "2026-12-18T12:15:54.000Z",
+     "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+     "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+     "description": "Recommended: We mainly recommend Q3 K for a good balance between speed and quality. Our benchmarks show no meaningful difference between it and the larger Q3 K XL and Q4 K S builds. If you prefer a higher-precision quant, you can try those and see whether they make a difference on your workload.…",
+     "created_at": "2026-12-05T18:27:15.000Z",
+     "updated_at": "2026-12-16T10:00:54.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
-      "transformers",
-      "safetensors",
-      "qwen4_moe",
-      "image-text-to-text",
-      "qwen4",
+      "gguf",
+      "gsq",
+      "rco",
+      "quantization",
+      "mixed-precision",
+      "ist-daslab",
       "moe",
-      "reasoning",
-      "efficient-thinking",
-      "token-efficient",
-      "post-training",
-      "agentic",
-      "terminal-bench",
-      "arxiv:2608.07935",
-      "arxiv:2611.11901",
+      "qwen4",
+      "image-text-to-text",
+      "arxiv:2604.18556",
+      "arxiv:2605.00649",
       "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:finetune:Qwen/Qwen4-35B-A3B",
+      "base_model:quantized:Qwen/Qwen4-35B-A3B",
       "license:apache-2.0",
-      "endpoints_compatible",
       "region:us"
      ],
      "metrics": {
-      "downloads": 6181,
-      "likes": 721
-     }
-    },
-    {
-     "id": "model:apple/FLiTo",
-     "source": "model",
-     "title": "apple/FLiTo",
-     "url": "https://huggingface.co/apple/FLiTo",
-     "description": "FLiTo is a fast one-step image-to-3D model: it takes 0.2 s on B200 and 3.2 s on a MacBook with M5 Max. We design novel losses that retain the high quality of LiTo (Surface Light Field Tokenization, ICLR 2026) during distillation. FLiTo generates the latent tokens of LiTo's tokenizer, which decodes…",
-     "created_at": "2026-12-14T20:22:01.000Z",
-     "updated_at": "2026-12-17T07:20:40.000Z",
-     "pipeline_tag": "image-to-3d",
-     "topics": [
-      "ml-flito",
-      "3d",
-      "gaussian-splatting",
-      "image-to-3d",
-      "mlx",
-      "dataset:allenai/objaverse",
-      "dataset:allenai/objaverse-xl",
-      "license:apple-amlr",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 0,
-      "likes": 436
+      "downloads": 6040017,
+      "likes": 2513
      }
     },
     {
@@ -1692,32 +1696,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 3367235,
-      "likes": 16234
-     }
-    },
-    {
-     "id": "model:ideogram-ai/Ideogram-4.6-dev-Comfy",
-     "source": "model",
-     "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
-     "description": "",
-     "created_at": "2026-12-07T17:02:52.000Z",
-     "updated_at": "2026-12-09T18:20:53.000Z",
-     "pipeline_tag": "image-to-image",
-     "topics": [
-      "diffusion-single-file",
-      "comfyui",
-      "ideogram",
-      "image-to-image",
-      "image-editing",
-      "text-to-image",
-      "license:other",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 451787,
-      "likes": 1308
+      "downloads": 3407951,
+      "likes": 16365
      }
     },
     {
@@ -1742,96 +1722,8 @@
       "conversational"
      ],
      "metrics": {
-      "downloads": 1274213,
-      "likes": 443
-     }
-    },
-    {
-     "id": "model:thinkingmachines/Inkling-2-Mini-Base",
-     "source": "model",
-     "title": "thinkingmachines/Inkling-2-Mini-Base",
-     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-     "description": "Inkling 2 Mini Base is a pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training. It is intended as a research and fine-tuning checkpoint—for example, for character and non-assistant persona training, controlled experiments on midtraining and…",
-     "created_at": "2026-12-09T21:59:57.000Z",
-     "updated_at": "2026-12-11T18:16:53.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "transformers",
-      "safetensors",
-      "inkling2_loop",
-      "image-text-to-text",
-      "moe",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "8-bit",
-      "modelopt",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 10130,
-      "likes": 560
-     }
-    },
-    {
-     "id": "model:Cloudflare/clef-2",
-     "source": "model",
-     "title": "Cloudflare/clef-2",
-     "url": "https://huggingface.co/Cloudflare/clef-2",
-     "description": "Clef-2 is a multimodal decision model. It takes a state (text, JSON, images, or video) and a schema of typed questions, then returns probabilities for the allowed options in one forward pass. There is no free-form text generation or output parsing. Clef-2 uses the same Python and Jev/SystemOne…",
-     "created_at": "2026-12-08T22:06:42.000Z",
-     "updated_at": "2026-12-11T06:42:07.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "transformers",
-      "safetensors",
-      "qwen4_moe",
-      "image-text-to-text",
-      "clef",
-      "cloudflare",
-      "systemone",
-      "decision-model",
-      "qwen4",
-      "image-text-to-typed-output",
-      "multimodal",
-      "structured-output",
-      "classification",
-      "custom-code",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 3886,
-      "likes": 533
-     }
-    },
-    {
-     "id": "model:ideogram-ai/Ideogram-4.6-dev",
-     "source": "model",
-     "title": "ideogram-ai/Ideogram-4.6-dev",
-     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
-     "description": "",
-     "created_at": "2026-12-01T19:10:20.000Z",
-     "updated_at": "2026-12-09T18:25:56.000Z",
-     "pipeline_tag": "image-to-image",
-     "topics": [
-      "diffusers",
-      "safetensors",
-      "image-to-image",
-      "image-editing",
-      "text-to-image",
-      "image-generation",
-      "diffusion",
-      "flow-matching",
-      "dit",
-      "ideogram",
-      "license:other",
-      "diffusers:Ideogram46Pipeline",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 9515,
-      "likes": 1375
+      "downloads": 1469690,
+      "likes": 502
      }
     },
     {
@@ -1841,7 +1733,7 @@
      "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
      "description": "1-epoch native BF16 LoRA fine-tune of Qwen/Qwen4-35B-A3B on DSFFGFG456/fable-5-coding-and-debugging-traces , merged in FP32 into BF16 shards, and exported to 7 ready-to-run GGUFs ( Q8 0 down to IQ2 XXS ) plus the raw BF16 LoRA adapter ( adapter bf16.safetensors ).",
      "created_at": "2026-12-08T09:53:44.000Z",
-     "updated_at": "2026-12-14T07:01:24.000Z",
+     "updated_at": "2026-12-19T16:56:34.000Z",
      "pipeline_tag": "text-generation",
      "topics": [
       "gguf",
@@ -1866,8 +1758,37 @@
       "conversational"
      ],
      "metrics": {
-      "downloads": 378110,
-      "likes": 480
+      "downloads": 468812,
+      "likes": 535
+     }
+    },
+    {
+     "id": "model:unsloth/Muse-Glimmer-1.5-30B-GGUF",
+     "source": "model",
+     "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+     "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+     "description": "Muse Glimmer UD-Q4 K XL can run at 200 to 300 tokens / s on a RTX 5090 via Unsloth Desktop! See our Muse Glimmer 1.5 guide for RAM/VRAM requirements and how to run locally with Unsloth or llama.cpp. Our UD-Q4 K XL and NVFP4 GGUFs are near-lossless conversions of Meta’s INT4 and NVFP4 QAT models (…",
+     "created_at": "2026-12-18T22:10:22.000Z",
+     "updated_at": "2026-12-19T23:57:40.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "transformers",
+      "gguf",
+      "unsloth",
+      "meta",
+      "muse_glimmer",
+      "image-text-to-text",
+      "arxiv:2504.13181",
+      "base_model:meta-models/Muse-Glimmer-1.5-30B",
+      "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+     ],
+     "metrics": {
+      "downloads": 134024,
+      "likes": 345
      }
     },
     {
@@ -1898,62 +1819,62 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 6131,
-      "likes": 616
+      "downloads": 6925,
+      "likes": 663
      }
     },
     {
-     "id": "model:meta-models/Muse-Glimmer-1.5-30B",
+     "id": "model:ideogram-ai/Ideogram-4.6-dev-Comfy",
      "source": "model",
-     "title": "meta-models/Muse-Glimmer-1.5-30B",
-     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-     "description": "This repository: Muse-Glimmer-1.5-30B . Full-precision BF16 weights. All variants are in the Muse Glimmer 1.5 collection.",
-     "created_at": "2026-12-10T21:32:05.000Z",
-     "updated_at": "2026-12-18T21:19:44.000Z",
-     "pipeline_tag": "image-text-to-text",
+     "title": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "description": "",
+     "created_at": "2026-12-07T17:02:52.000Z",
+     "updated_at": "2026-12-09T18:20:53.000Z",
+     "pipeline_tag": "image-to-image",
      "topics": [
-      "transformers",
-      "safetensors",
-      "muse_glimmer",
-      "image-text-to-text",
-      "conversational",
-      "arxiv:2504.13181",
-      "arxiv:2609.19969",
-      "license:apache-2.0",
-      "endpoints_compatible",
+      "diffusion-single-file",
+      "comfyui",
+      "ideogram",
+      "image-to-image",
+      "image-editing",
+      "text-to-image",
+      "license:other",
       "region:us"
      ],
      "metrics": {
-      "downloads": 3,
-      "likes": 263
+      "downloads": 468535,
+      "likes": 1388
      }
     },
     {
-     "id": "model:SteelmanLabs/Dexter-1-0.8B",
+     "id": "model:AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
      "source": "model",
-     "title": "SteelmanLabs/Dexter-1-0.8B",
-     "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
-     "description": "Dexter-1 is a Vision-Language-Action model for computer use. Give it one short instruction, such as Click the \"Apply\" button . It perceives the screen as video and executes the clicks, drags, scrolls and other mouse actions by directly controlling the cursor.",
-     "created_at": "2026-12-10T13:37:26.000Z",
-     "updated_at": "2026-12-18T19:35:07.000Z",
-     "pipeline_tag": "robotics",
+     "title": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+     "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+     "description": "Atomic Chat is the best way to run it locally. It also runs in llama.cpp . For a smaller download, try GSQ-RCO . For the previous version, see Flash 1017 Uncensored . Or try DeepSeek V4.1 Flash 1214 Uncensored via API .",
+     "created_at": "2026-12-14T13:04:55.000Z",
+     "updated_at": "2026-12-15T09:06:37.000Z",
+     "pipeline_tag": "text-generation",
      "topics": [
-      "safetensors",
-      "computer use",
-      "browser use",
-      "gui agents",
-      "vla",
-      "action",
-      "robotics",
-      "en",
-      "base_model:Hcompany/Holo-3.1-0.8B",
-      "base_model:finetune:Hcompany/Holo-3.1-0.8B",
-      "license:apache-2.0",
+      "gguf",
+      "atomic-chat",
+      "deepseek",
+      "deepseek41",
+      "gsq",
+      "rco",
+      "uncensored",
+      "abliteration",
+      "refusal-direction",
+      "text-generation",
+      "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "license:mit",
       "region:us"
      ],
      "metrics": {
-      "downloads": 4101,
-      "likes": 640
+      "downloads": 446872,
+      "likes": 603
      }
     },
     {
@@ -1984,38 +1905,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 1647,
-      "likes": 379
-     }
-    },
-    {
-     "id": "model:AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-     "source": "model",
-     "title": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-     "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-     "description": "Atomic Chat is the best way to run it locally. It also runs in llama.cpp . For a smaller download, try GSQ-RCO . For the previous version, see Flash 1017 Uncensored . Or try DeepSeek V4.1 Flash 1214 Uncensored via API .",
-     "created_at": "2026-12-14T13:04:55.000Z",
-     "updated_at": "2026-12-15T09:06:37.000Z",
-     "pipeline_tag": "text-generation",
-     "topics": [
-      "gguf",
-      "atomic-chat",
-      "deepseek",
-      "deepseek41",
-      "gsq",
-      "rco",
-      "uncensored",
-      "abliteration",
-      "refusal-direction",
-      "text-generation",
-      "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "license:mit",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 357581,
-      "likes": 542
+      "downloads": 1856,
+      "likes": 411
      }
     },
     {
@@ -2047,8 +1938,133 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 2291,
-      "likes": 328
+      "downloads": 3266,
+      "likes": 377
+     }
+    },
+    {
+     "id": "model:SteelmanLabs/Dexter-1-0.8B",
+     "source": "model",
+     "title": "SteelmanLabs/Dexter-1-0.8B",
+     "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
+     "description": "Dexter-1 is a Vision-Language-Action model for computer use. Give it one short instruction, such as Click the \"Apply\" button . It perceives the screen as video and executes the clicks, drags, scrolls and other mouse actions by directly controlling the cursor.",
+     "created_at": "2026-12-10T13:37:26.000Z",
+     "updated_at": "2026-12-18T19:35:07.000Z",
+     "pipeline_tag": "robotics",
+     "topics": [
+      "safetensors",
+      "computer use",
+      "browser use",
+      "gui agents",
+      "vla",
+      "action",
+      "robotics",
+      "en",
+      "base_model:Hcompany/Holo-3.1-0.8B",
+      "base_model:finetune:Hcompany/Holo-3.1-0.8B",
+      "license:apache-2.0",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 4604,
+      "likes": 669
+     }
+    },
+    {
+     "id": "model:ukisai/Swift-Qwen4-35B-A3B",
+     "source": "model",
+     "title": "ukisai/Swift-Qwen4-35B-A3B",
+     "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+     "description": "Swift Qwen4-35B-A3B is UkisAI's reasoning-efficient derivative of Qwen4-35B-A3B, using 54.2% fewer thinking tokens (median on Terminal-Bench 2.1; 48.2% fewer mean ) while beating the base model across coding, math, instruction following, and agentic benchmarks ( +7.0pp on Terminal-Bench 2.1, +7.1pp…",
+     "created_at": "2026-12-07T18:55:29.000Z",
+     "updated_at": "2026-12-18T12:15:54.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "qwen4_moe",
+      "image-text-to-text",
+      "qwen4",
+      "moe",
+      "reasoning",
+      "efficient-thinking",
+      "token-efficient",
+      "post-training",
+      "agentic",
+      "terminal-bench",
+      "arxiv:2608.07935",
+      "arxiv:2611.11901",
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:finetune:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 6903,
+      "likes": 769
+     }
+    },
+    {
+     "id": "model:ideogram-ai/Ideogram-4.6-dev",
+     "source": "model",
+     "title": "ideogram-ai/Ideogram-4.6-dev",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+     "description": "",
+     "created_at": "2026-12-01T19:10:20.000Z",
+     "updated_at": "2026-12-09T18:25:56.000Z",
+     "pipeline_tag": "image-to-image",
+     "topics": [
+      "diffusers",
+      "safetensors",
+      "image-to-image",
+      "image-editing",
+      "text-to-image",
+      "image-generation",
+      "diffusion",
+      "flow-matching",
+      "dit",
+      "ideogram",
+      "license:other",
+      "diffusers:Ideogram46Pipeline",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 10028,
+      "likes": 1407
+     }
+    },
+    {
+     "id": "model:nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "source": "model",
+     "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+     "description": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across…",
+     "created_at": "2026-12-18T05:31:50.000Z",
+     "updated_at": "2026-12-19T00:12:06.000Z",
+     "pipeline_tag": "text-generation",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "nemotron_h",
+      "text-generation",
+      "nvidia",
+      "nemotron-labs-cascade-3",
+      "mixture-of-experts",
+      "reasoning",
+      "agentic-coding",
+      "tool-use",
+      "conversational",
+      "custom_code",
+      "base_model:nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+      "base_model:finetune:nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+      "license:other",
+      "endpoints_compatible",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 1392,
+      "likes": 264
      }
     }
    ]
@@ -2063,13 +2079,13 @@
      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
      "description": "Which coding-agent harness should you use for your model?",
      "created_at": "2026-10-15T06:00:13.000Z",
-     "updated_at": "2026-12-18T23:10:14.000Z",
+     "updated_at": "2026-12-19T07:55:55.000Z",
      "topics": [
       "docker",
       "region:us"
      ],
      "metrics": {
-      "likes": 916
+      "likes": 925
      }
     },
     {
@@ -2086,7 +2102,39 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 1410
+      "likes": 1425
+     }
+    },
+    {
+     "id": "spaces:MiniMaxAI/minimax-h3-image",
+     "source": "spaces",
+     "title": "MiniMaxAI/minimax-h3-image",
+     "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+     "description": "Text-to-image and multi-image editing in 6 steps",
+     "created_at": "2026-11-09T13:26:35.000Z",
+     "updated_at": "2026-11-10T08:42:18.000Z",
+     "topics": [
+      "gradio",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 692
+     }
+    },
+    {
+     "id": "spaces:Lakonik/pi-H3",
+     "source": "spaces",
+     "title": "Lakonik/pi-H3",
+     "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+     "description": "MiniMax H3 video in 2–4 steps without a VAE decoder",
+     "created_at": "2026-11-09T04:59:51.000Z",
+     "updated_at": "2026-12-03T00:29:58.000Z",
+     "topics": [
+      "gradio",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 553
      }
     },
     {
@@ -2103,39 +2151,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 109
-     }
-    },
-    {
-     "id": "spaces:Lakonik/pi-H3",
-     "source": "spaces",
-     "title": "Lakonik/pi-H3",
-     "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
-     "description": "MiniMax H3 video in 2–4 steps without a VAE decoder",
-     "created_at": "2026-11-09T04:59:51.000Z",
-     "updated_at": "2026-12-03T00:29:58.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 563
-     }
-    },
-    {
-     "id": "spaces:MiniMaxAI/minimax-h3-image",
-     "source": "spaces",
-     "title": "MiniMaxAI/minimax-h3-image",
-     "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
-     "description": "Text-to-image and multi-image editing in 6 steps",
-     "created_at": "2026-11-09T13:26:35.000Z",
-     "updated_at": "2026-11-10T08:42:18.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 690
+      "likes": 118
      }
     },
     {
@@ -2152,7 +2168,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 92
+      "likes": 109
      }
     },
     {
@@ -2169,56 +2185,24 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 378
+      "likes": 393
      }
     },
     {
-     "id": "spaces:ideogram-ai/ideogram-4.6",
+     "id": "spaces:Poij3012/Myspace",
      "source": "spaces",
-     "title": "ideogram-ai/ideogram-4.6",
-     "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
-     "description": "Ideogram 4.6 text-to-image and iterative editing",
-     "created_at": "2026-12-07T18:46:00.000Z",
-     "updated_at": "2026-12-09T15:22:43.000Z",
+     "title": "Poij3012/Myspace",
+     "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+     "description": "Uncensored Qwen-Image-2.1 generate + edit",
+     "created_at": "2026-12-10T10:30:20.000Z",
+     "updated_at": "2026-12-18T13:40:29.000Z",
      "topics": [
       "gradio",
+      "mcp-server",
       "region:us"
      ],
      "metrics": {
-      "likes": 106
-     }
-    },
-    {
-     "id": "spaces:kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-     "source": "spaces",
-     "title": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-     "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-     "description": "One-step upscaling with Flash 2B and Original 4B",
-     "created_at": "2026-11-25T12:32:06.000Z",
-     "updated_at": "2026-12-18T18:47:38.000Z",
-     "topics": [
-      "gradio",
-      "ml-intern",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 477
-     }
-    },
-    {
-     "id": "spaces:CohereLabs/cohere-transcribe-2.0",
-     "source": "spaces",
-     "title": "CohereLabs/cohere-transcribe-2.0",
-     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
-     "description": "Speech recognition in 14 languages with Transcribe 2.",
-     "created_at": "2026-12-03T15:54:58.000Z",
-     "updated_at": "2026-12-07T13:41:51.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 181
+      "likes": 63
      }
     },
     {
@@ -2238,7 +2222,23 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 3477
+      "likes": 3482
+     }
+    },
+    {
+     "id": "spaces:ideogram-ai/ideogram-4.6",
+     "source": "spaces",
+     "title": "ideogram-ai/ideogram-4.6",
+     "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
+     "description": "Ideogram 4.6 text-to-image and iterative editing",
+     "created_at": "2026-12-07T18:46:00.000Z",
+     "updated_at": "2026-12-09T15:22:43.000Z",
+     "topics": [
+      "gradio",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 115
      }
     },
     {
@@ -2254,24 +2254,55 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 41
+      "likes": 44
      }
     },
     {
-     "id": "spaces:Poij3012/Myspace",
+     "id": "spaces:CohereLabs/cohere-transcribe-2.0",
      "source": "spaces",
-     "title": "Poij3012/Myspace",
-     "url": "https://huggingface.co/spaces/Poij3012/Myspace",
-     "description": "Uncensored Qwen-Image-2.1 generate + edit",
-     "created_at": "2026-12-10T10:30:20.000Z",
-     "updated_at": "2026-12-18T13:40:29.000Z",
+     "title": "CohereLabs/cohere-transcribe-2.0",
+     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
+     "description": "Speech recognition in 14 languages with Transcribe 2.",
+     "created_at": "2026-12-03T15:54:58.000Z",
+     "updated_at": "2026-12-07T13:41:51.000Z",
      "topics": [
       "gradio",
-      "mcp-server",
       "region:us"
      ],
      "metrics": {
-      "likes": 52
+      "likes": 176
+     }
+    },
+    {
+     "id": "spaces:KingNish/Chotu-TTS",
+     "source": "spaces",
+     "title": "KingNish/Chotu-TTS",
+     "url": "https://huggingface.co/spaces/KingNish/Chotu-TTS",
+     "description": "",
+     "created_at": "2026-11-15T15:09:15.000Z",
+     "updated_at": "2026-12-15T16:46:07.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 38
+     }
+    },
+    {
+     "id": "spaces:webgpu-kernels/diffusers.js",
+     "source": "spaces",
+     "title": "webgpu-kernels/diffusers.js",
+     "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+     "description": "Image, video and music generation in your browser on WebGPU",
+     "created_at": "2026-12-15T08:50:37.000Z",
+     "updated_at": "2026-12-15T19:56:03.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 39
      }
     },
     {
@@ -2288,23 +2319,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 4038
-     }
-    },
-    {
-     "id": "spaces:FrameAI4687/Omni-Video-Factory",
-     "source": "spaces",
-     "title": "FrameAI4687/Omni-Video-Factory",
-     "url": "https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory",
-     "description": "text to video, image to video, video extend",
-     "created_at": "2026-02-15T06:09:12.000Z",
-     "updated_at": "2026-03-06T11:12:22.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 1798
+      "likes": 4035
      }
     },
     {
@@ -2322,7 +2337,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 56
+      "likes": 59
      }
     }
    ]
@@ -2340,7 +2355,7 @@
      "updated_at": "2026-12-14T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 0,
+      "likes": 1,
       "comments": 2
      }
     },
@@ -2354,7 +2369,7 @@
      "updated_at": "2026-12-14T13:55:40.000Z",
      "topics": [],
      "metrics": {
-      "likes": 1,
+      "likes": 3,
       "comments": 2
      }
     },
@@ -2369,7 +2384,7 @@
      "topics": [],
      "metrics": {
       "likes": 1,
-      "comments": 1
+      "comments": 2
      }
     },
     {
@@ -2382,8 +2397,8 @@
      "updated_at": "2026-12-17T04:52:55.000Z",
      "topics": [],
      "metrics": {
-      "likes": 8,
-      "comments": 1
+      "likes": 12,
+      "comments": 3
      }
     },
     {
@@ -2396,8 +2411,8 @@
      "updated_at": "2026-12-17T13:51:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 7,
-      "comments": 1
+      "likes": 8,
+      "comments": 2
      }
     },
     {
@@ -2410,7 +2425,7 @@
      "updated_at": "2026-12-14T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 30,
+      "likes": 52,
       "comments": 2
      }
     },
@@ -2425,7 +2440,7 @@
      "topics": [],
      "metrics": {
       "likes": 3,
-      "comments": 1
+      "comments": 2
      }
     },
     {
@@ -2438,8 +2453,8 @@
      "updated_at": "2026-12-17T07:24:06.000Z",
      "topics": [],
      "metrics": {
-      "likes": 4,
-      "comments": 1
+      "likes": 7,
+      "comments": 2
      }
     },
     {
@@ -2452,8 +2467,8 @@
      "updated_at": "2026-12-17T02:40:36.000Z",
      "topics": [],
      "metrics": {
-      "likes": 2,
-      "comments": 1
+      "likes": 4,
+      "comments": 2
      }
     },
     {
@@ -2466,8 +2481,8 @@
      "updated_at": "2026-12-16T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 10,
-      "comments": 1
+      "likes": 11,
+      "comments": 2
      }
     },
     {
@@ -2480,8 +2495,8 @@
      "updated_at": "2026-12-17T09:40:18.000Z",
      "topics": [],
      "metrics": {
-      "likes": 3,
-      "comments": 1
+      "likes": 4,
+      "comments": 2
      }
     },
     {
@@ -2494,8 +2509,8 @@
      "updated_at": "2026-12-17T09:40:56.000Z",
      "topics": [],
      "metrics": {
-      "likes": 70,
-      "comments": 1
+      "likes": 82,
+      "comments": 3
      }
     },
     {
@@ -2508,8 +2523,8 @@
      "updated_at": "2026-12-17T13:59:35.000Z",
      "topics": [],
      "metrics": {
-      "likes": 4,
-      "comments": 1
+      "likes": 5,
+      "comments": 2
      }
     },
     {
@@ -2523,7 +2538,7 @@
      "topics": [],
      "metrics": {
       "likes": 2,
-      "comments": 1
+      "comments": 2
      }
     },
     {
@@ -2537,7 +2552,7 @@
      "topics": [],
      "metrics": {
       "likes": 3,
-      "comments": 1
+      "comments": 2
      }
     },
     {
@@ -2550,8 +2565,8 @@
      "updated_at": "2026-12-17T13:59:59.000Z",
      "topics": [],
      "metrics": {
-      "likes": 1,
-      "comments": 1
+      "likes": 2,
+      "comments": 2
      }
     }
    ]
@@ -2560,143 +2575,45 @@
    "status": "ok",
    "items": [
     {
-     "id": "news:50921804",
+     "id": "news:50960304",
      "source": "news",
-     "title": "AI undermines decades of research on effective problem solving",
-     "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
-     "description": "Problem-solving research from biology, art, & industrial design contradicts our current AI trajectory",
-     "created_at": "2026-12-16T16:23:17Z",
-     "updated_at": "2026-12-16T16:23:17Z",
+     "title": "Expanding our safeguards on AI research",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+     "description": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+     "created_at": "2026-12-19T01:45:19Z",
+     "updated_at": "2026-12-19T01:45:19Z",
      "topics": [],
      "metrics": {
-      "points": 629,
-      "comments": 272
-     }
-    },
-    {
-     "id": "news:50921426",
-     "source": "news",
-     "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
-     "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-     "description": "",
-     "created_at": "2026-12-16T15:54:59Z",
-     "updated_at": "2026-12-16T15:54:59Z",
-     "topics": [],
-     "metrics": {
-      "points": 625,
-      "comments": 264
-     }
-    },
-    {
-     "id": "news:50917761",
-     "source": "news",
-     "title": "Are radiologists out of a job? I tested 8 AI models to find out",
-     "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
-     "description": "Frontier AI catches 90% of limb fractures on X-ray, yet on 70 full Chest and Abdominal CTs even the strongest model wrote only 13/70 reports without a major error on sampled slices (rising to 8/70–20/70 across the three flagships with full native 3D volumes).",
-     "created_at": "2026-12-16T11:02:32Z",
-     "updated_at": "2026-12-16T11:02:32Z",
-     "topics": [],
-     "metrics": {
-      "points": 577,
-      "comments": 349
-     }
-    },
-    {
-     "id": "news:50921788",
-     "source": "news",
-     "title": "Allstate has been attacked almost continuously by AI tools",
-     "url": "https://www.allstate.com/serviceupdate",
-     "description": "/ Service Update Protecting Allstate's Customers 12/15/2026 Artificial intelligence advances are here and offer both benefits and risks to our daily lives. Allstate has the technology expertise to protect and deliver value to our customers in this new world.",
-     "created_at": "2026-12-16T16:22:03Z",
-     "updated_at": "2026-12-16T16:22:03Z",
-     "topics": [],
-     "metrics": {
-      "points": 555,
-      "comments": 408
-     }
-    },
-    {
-     "id": "news:50914441",
-     "source": "news",
-     "title": "AI attack tools are making margin calls on tech debt",
-     "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-     "description": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that…",
-     "created_at": "2026-12-16T03:26:39Z",
-     "updated_at": "2026-12-16T03:26:39Z",
-     "topics": [],
-     "metrics": {
-      "points": 523,
-      "comments": 298
-     }
-    },
-    {
-     "id": "news:50927560",
-     "source": "news",
-     "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-     "url": "https://wisdomtable.ai/",
-     "description": "Hi HN. I'm 80. Over a long life I've been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicing Zen in Suzuki Roshi's lineage. I'm not a programmer. I built this over a few months on my iPad, by talking it through with Claude. The…",
-     "created_at": "2026-12-16T23:02:25Z",
-     "updated_at": "2026-12-16T23:02:25Z",
-     "topics": [],
-     "metrics": {
-      "points": 504,
-      "comments": 152
+      "points": 761,
+      "comments": 775
      }
     },
     {
      "id": "news:50948647",
      "source": "news",
-     "title": "Lies, Damned Lies, and AI Benchmarks",
+     "title": "Lies, damned lies, and AI benchmarks",
      "url": "https://hamel.dev/blog/posts/benchmarks/",
      "description": "Don’t use somebody else’s score to choose a model.",
      "created_at": "2026-12-18T08:44:07Z",
      "updated_at": "2026-12-18T08:44:07Z",
      "topics": [],
      "metrics": {
-      "points": 494,
-      "comments": 178
+      "points": 544,
+      "comments": 191
      }
     },
     {
-     "id": "news:50921838",
+     "id": "news:50970379",
      "source": "news",
-     "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
-     "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
-     "description": "Superheat, the company behind the H1C water heater that mines Bitcoin, has unveiled a prototype of its latest creation, the Superheat I2C, which comes with the tagline...",
-     "created_at": "2026-12-16T16:24:50Z",
-     "updated_at": "2026-12-16T16:24:50Z",
+     "title": "Cancel Claude and Keep AI Research Open",
+     "url": "https://dumpclaude.com/",
+     "description": "See why we oppose Anthropic’s limits on AI research. Follow the sources, cancel your Claude subscription, and add a self-reported cancellation to the ledger.",
+     "created_at": "2026-12-19T21:29:21Z",
+     "updated_at": "2026-12-19T21:29:21Z",
      "topics": [],
      "metrics": {
-      "points": 222,
-      "comments": 231
-     }
-    },
-    {
-     "id": "news:50935626",
-     "source": "news",
-     "title": "If AI takes all the jobs, what will people do all day?",
-     "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
-     "description": "",
-     "created_at": "2026-12-17T13:40:46Z",
-     "updated_at": "2026-12-17T13:40:46Z",
-     "topics": [],
-     "metrics": {
-      "points": 171,
-      "comments": 481
-     }
-    },
-    {
-     "id": "news:50922488",
-     "source": "news",
-     "title": "Ask HN: Why is there such glee for AI subsuming humanity?",
-     "url": "https://news.ycombinator.com/item?id=50922488",
-     "description": "I ask this here, because I see it here so often. HN seems to be biased in favor of AI, possibly through bots, or possibly authentically. I don't have enough information to differentiate. For some topics, it's obviously bots - see Waymo. I also feel glee- at the prospect of all of the tech companies…",
-     "created_at": "2026-12-16T17:10:35Z",
-     "updated_at": "2026-12-16T17:10:35Z",
-     "topics": [],
-     "metrics": {
-      "points": 170,
-      "comments": 280
+      "points": 229,
+      "comments": 54
      }
     },
     {
@@ -2709,22 +2626,22 @@
      "updated_at": "2026-12-18T16:59:32Z",
      "topics": [],
      "metrics": {
-      "points": 148,
-      "comments": 225
+      "points": 192,
+      "comments": 268
      }
     },
     {
-     "id": "news:50943084",
+     "id": "news:50935626",
      "source": "news",
-     "title": "AI companies said the quiet part out loud",
-     "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
-     "description": "Why AI leaders keep promising an AI supergod, and what their talk of merging into one company reveals about their business model.",
-     "created_at": "2026-12-17T21:33:07Z",
-     "updated_at": "2026-12-17T21:33:07Z",
+     "title": "If AI takes all the jobs, what will people do all day?",
+     "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+     "description": "",
+     "created_at": "2026-12-17T13:40:46Z",
+     "updated_at": "2026-12-17T13:40:46Z",
      "topics": [],
      "metrics": {
-      "points": 141,
-      "comments": 211
+      "points": 181,
+      "comments": 515
      }
     },
     {
@@ -2737,8 +2654,22 @@
      "updated_at": "2026-12-18T20:30:37Z",
      "topics": [],
      "metrics": {
-      "points": 135,
-      "comments": 216
+      "points": 156,
+      "comments": 249
+     }
+    },
+    {
+     "id": "news:50943084",
+     "source": "news",
+     "title": "AI companies said the quiet part out loud",
+     "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
+     "description": "Why AI leaders keep promising an AI supergod, and what their talk of merging into one company reveals about their business model.",
+     "created_at": "2026-12-17T21:33:07Z",
+     "updated_at": "2026-12-17T21:33:07Z",
+     "topics": [],
+     "metrics": {
+      "points": 142,
+      "comments": 220
      }
     },
     {
@@ -2751,8 +2682,8 @@
      "updated_at": "2026-12-18T18:16:57Z",
      "topics": [],
      "metrics": {
-      "points": 107,
-      "comments": 57
+      "points": 121,
+      "comments": 64
      }
     },
     {
@@ -2765,22 +2696,50 @@
      "updated_at": "2026-12-18T09:50:47Z",
      "topics": [],
      "metrics": {
-      "points": 71,
-      "comments": 40
+      "points": 73,
+      "comments": 43
      }
     },
     {
-     "id": "news:50925606",
+     "id": "news:50967788",
      "source": "news",
-     "title": "You have to be disagreeable to use AI well",
-     "url": "https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/",
-     "description": "Like the palantir from The Lord of the Rings, using AI requires strength of will. If you master it, it can be a powerful tool, but if you’re not careful it will…",
-     "created_at": "2026-12-16T20:28:57Z",
-     "updated_at": "2026-12-16T20:28:57Z",
+     "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+     "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+     "description": "Chicane uses decoys to slow down AI-powered attacks on websites and APIs. See what agents try to read or change with Manifold’s free, open-source tool.",
+     "created_at": "2026-12-19T17:41:33Z",
+     "updated_at": "2026-12-19T17:41:33Z",
+     "topics": [],
+     "metrics": {
+      "points": 68,
+      "comments": 8
+     }
+    },
+    {
+     "id": "news:50969502",
+     "source": "news",
+     "title": "Young people fear AI taking their jobs. Mounting evidence suggests they're right",
+     "url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
+     "description": "",
+     "created_at": "2026-12-19T20:04:52Z",
+     "updated_at": "2026-12-19T20:04:52Z",
      "topics": [],
      "metrics": {
       "points": 57,
       "comments": 15
+     }
+    },
+    {
+     "id": "news:50957731",
+     "source": "news",
+     "title": "AIs Shouldn't Be Landlords",
+     "url": "https://sydneywingender.com/posts/ais-shouldn-t-be-landlords/",
+     "description": "I cofounded Tedy. I write about what I get wrong (and sometimes right) about running a startup.",
+     "created_at": "2026-12-18T21:42:04Z",
+     "updated_at": "2026-12-18T21:42:04Z",
+     "topics": [],
+     "metrics": {
+      "points": 51,
+      "comments": 32
      }
     },
     {
@@ -2793,22 +2752,8 @@
      "updated_at": "2026-12-18T10:52:02Z",
      "topics": [],
      "metrics": {
-      "points": 46,
-      "comments": 40
-     }
-    },
-    {
-     "id": "news:50960304",
-     "source": "news",
-     "title": "Expanding our safeguards on AI research",
-     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-     "description": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
-     "created_at": "2026-12-19T01:45:19Z",
-     "updated_at": "2026-12-19T01:45:19Z",
-     "topics": [],
-     "metrics": {
-      "points": 44,
-      "comments": 22
+      "points": 49,
+      "comments": 43
      }
     },
     {
@@ -2835,8 +2780,78 @@
      "updated_at": "2026-12-17T12:24:57Z",
      "topics": [],
      "metrics": {
-      "points": 41,
+      "points": 42,
       "comments": 6
+     }
+    },
+    {
+     "id": "news:50968353",
+     "source": "news",
+     "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+     "url": "https://news.ycombinator.com/item?id=50968353",
+     "description": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on our data. I've been using OpenAI and OpenCode for most of my code for some time now. Recently, we got a Claude For Science where scientific…",
+     "created_at": "2026-12-19T18:29:30Z",
+     "updated_at": "2026-12-19T18:29:30Z",
+     "topics": [],
+     "metrics": {
+      "points": 1121,
+      "comments": 371
+     }
+    },
+    {
+     "id": "news:50933107",
+     "source": "news",
+     "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+     "url": "https://news.ycombinator.com/item?id=50933107",
+     "description": "My prompt \"Do some research on HUawei Atlas300i, i am curious on how to use 2 of them in a setup to run local models. 192gb VRAM should be enough for alot of things. What drivers are there on linux, what hardware is required, what speeds can be reached? And while there is the atlas350 already…",
+     "created_at": "2026-12-17T09:18:12Z",
+     "updated_at": "2026-12-17T09:18:12Z",
+     "topics": [],
+     "metrics": {
+      "points": 754,
+      "comments": 351
+     }
+    },
+    {
+     "id": "news:50968901",
+     "source": "news",
+     "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+     "url": "https://news.ycombinator.com/item?id=50968901",
+     "description": "I offer \"services\" - a feature offered by LinkedIn to showcase the services on your profile that people can connect with you for, Eg. Consulting, Development, Designing. It's arbitrary. You can have multiple service offerings. And for each of these, people can \"request\" services. This goes into a…",
+     "created_at": "2026-12-19T19:18:21Z",
+     "updated_at": "2026-12-19T19:18:21Z",
+     "topics": [],
+     "metrics": {
+      "points": 449,
+      "comments": 82
+     }
+    },
+    {
+     "id": "news:50950472",
+     "source": "news",
+     "title": "Ask HN: Should HN have its own /meet page?",
+     "url": "https://news.ycombinator.com/item?id=50950472",
+     "description": "meet.hn creator here. With meet.hn trending again ( ), I'd like to discuss adding /meet to HN itself again. When I reached out to dang back in September 2024, he said that he was \"open to the idea long-term\". This was important to me then and it's even more important now imho. With the AI boom,…",
+     "created_at": "2026-12-18T12:25:18Z",
+     "updated_at": "2026-12-18T12:25:18Z",
+     "topics": [],
+     "metrics": {
+      "points": 370,
+      "comments": 170
+     }
+    },
+    {
+     "id": "news:50934336",
+     "source": "news",
+     "title": "Ask HN: Do you notice any change in the quality of software around you?",
+     "url": "https://news.ycombinator.com/item?id=50934336",
+     "description": "With such growth of AI tooling which, according to Jevons paradox advocates, shall increase the demand for the software and start resolve longstanding issues with average quality of software around us, do you notice any substantial improvement in 2026? Like your banking, insurance company,…",
+     "created_at": "2026-12-17T11:44:23Z",
+     "updated_at": "2026-12-17T11:44:23Z",
+     "topics": [],
+     "metrics": {
+      "points": 69,
+      "comments": 112
      }
     }
    ]
