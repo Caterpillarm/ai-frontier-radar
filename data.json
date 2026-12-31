@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T03:47:21.216Z",
+ "generated_at": "2026-12-31T03:55:28.846Z",
  "sources": {
   "github": {
    "status": "ok",
@@ -11,7 +11,7 @@
      "url": "https://github.com/walidboulanouar/freefall",
      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
      "created_at": "2026-12-15T00:03:35Z",
-     "updated_at": "2026-12-30T03:20:48Z",
+     "updated_at": "2026-12-30T17:25:09Z",
      "language": "Python",
      "topics": [
       "ai-agent",
@@ -34,8 +34,8 @@
       "windows"
      ],
      "metrics": {
-      "stars": 47139,
-      "forks": 7713
+      "stars": 47833,
+      "forks": 7808
      }
     },
     {
@@ -45,7 +45,7 @@
      "url": "https://github.com/HKUDS/Game-Anything",
      "description": "Game-Anything: Play Games. Learn Anything",
      "created_at": "2026-12-06T05:12:35Z",
-     "updated_at": "2026-12-29T02:51:49Z",
+     "updated_at": "2026-12-30T18:24:24Z",
      "language": "JavaScript",
      "topics": [
       "agentic-ai",
@@ -60,8 +60,8 @@
       "rl-environment"
      ],
      "metrics": {
-      "stars": 10017,
-      "forks": 1000
+      "stars": 10123,
+      "forks": 1012
      }
     },
     {
@@ -89,8 +89,8 @@
       "uncensored-ai"
      ],
      "metrics": {
-      "stars": 9686,
-      "forks": 1070
+      "stars": 9901,
+      "forks": 1098
      }
     },
     {
@@ -100,7 +100,7 @@
      "url": "https://github.com/NVlabs/nanolize",
      "description": "Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD",
      "created_at": "2026-12-04T16:03:58Z",
-     "updated_at": "2026-12-30T03:23:12Z",
+     "updated_at": "2026-12-30T15:52:33Z",
      "language": "Python",
      "topics": [
       "ai-agents",
@@ -114,8 +114,8 @@
       "token-efficiency"
      ],
      "metrics": {
-      "stars": 4498,
-      "forks": 370
+      "stars": 4662,
+      "forks": 381
      }
     },
     {
@@ -125,7 +125,7 @@
      "url": "https://github.com/erkamyaman/sleepytoken",
      "description": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
      "created_at": "2026-12-08T11:07:44Z",
-     "updated_at": "2026-12-29T22:05:46Z",
+     "updated_at": "2026-12-30T20:21:13Z",
      "language": "Rust",
      "topics": [
       "ai",
@@ -144,8 +144,8 @@
       "tokens"
      ],
      "metrics": {
-      "stars": 2961,
-      "forks": 271
+      "stars": 2989,
+      "forks": 276
      }
     },
     {
@@ -155,7 +155,7 @@
      "url": "https://github.com/mirabase/mirabase",
      "description": "Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
      "created_at": "2026-12-07T09:34:39Z",
-     "updated_at": "2026-12-30T03:14:49Z",
+     "updated_at": "2026-12-31T02:27:09Z",
      "language": "TypeScript",
      "topics": [
       "agent-context",
@@ -180,8 +180,36 @@
       "versioning"
      ],
      "metrics": {
-      "stars": 2081,
-      "forks": 148
+      "stars": 2157,
+      "forks": 153
+     }
+    },
+    {
+     "id": "github:thom-heinrich/piratecontextprotocol",
+     "source": "github",
+     "title": "thom-heinrich/piratecontextprotocol",
+     "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+     "description": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
+     "created_at": "2026-12-20T12:23:43Z",
+     "updated_at": "2026-12-30T11:28:46Z",
+     "language": "Python",
+     "topics": [
+      "agent-to-agent",
+      "ai-agents",
+      "capability-urls",
+      "hypermedia",
+      "llm",
+      "mcp",
+      "model-context-protocol",
+      "multi-agent",
+      "pcp",
+      "pirate-context-protocol",
+      "python",
+      "self-hosted"
+     ],
+     "metrics": {
+      "stars": 2097,
+      "forks": 151
      }
     },
     {
@@ -191,7 +219,7 @@
      "url": "https://github.com/yushu-ing/MacOverseas",
      "description": "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liquid Glass · 中文/日本語/EN)",
      "created_at": "2026-12-16T07:40:07Z",
-     "updated_at": "2026-12-28T01:35:41Z",
+     "updated_at": "2026-12-31T02:05:49Z",
      "language": "Swift",
      "topics": [
       "appkit",
@@ -216,8 +244,8 @@
       "unlock"
      ],
      "metrics": {
-      "stars": 2024,
-      "forks": 140
+      "stars": 2042,
+      "forks": 141
      }
     },
     {
@@ -245,36 +273,8 @@
       "yuniverse"
      ],
      "metrics": {
-      "stars": 1971,
-      "forks": 220
-     }
-    },
-    {
-     "id": "github:thom-heinrich/piratecontextprotocol",
-     "source": "github",
-     "title": "thom-heinrich/piratecontextprotocol",
-     "url": "https://github.com/thom-heinrich/piratecontextprotocol",
-     "description": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
-     "created_at": "2026-12-20T12:23:43Z",
-     "updated_at": "2026-12-29T19:00:36Z",
-     "language": "Python",
-     "topics": [
-      "agent-to-agent",
-      "ai-agents",
-      "capability-urls",
-      "hypermedia",
-      "llm",
-      "mcp",
-      "model-context-protocol",
-      "multi-agent",
-      "pcp",
-      "pirate-context-protocol",
-      "python",
-      "self-hosted"
-     ],
-     "metrics": {
-      "stars": 1954,
-      "forks": 96
+      "stars": 1984,
+      "forks": 221
      }
     },
     {
@@ -306,34 +306,8 @@
       "vector-search"
      ],
      "metrics": {
-      "stars": 1941,
-      "forks": 96
-     }
-    },
-    {
-     "id": "github:Sudhendra/pretrain-index",
-     "source": "github",
-     "title": "Sudhendra/pretrain-index",
-     "url": "https://github.com/Sudhendra/pretrain-index",
-     "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
-     "created_at": "2026-12-19T21:14:14Z",
-     "updated_at": "2026-12-28T17:55:13Z",
-     "language": "TypeScript",
-     "topics": [
-      "ai-agents",
-      "cloudflare-pages",
-      "foundation-models",
-      "knowledge-base",
-      "llm",
-      "machine-learning",
-      "mcp",
-      "mcp-server",
-      "multimodal",
-      "pretraining"
-     ],
-     "metrics": {
-      "stars": 1840,
-      "forks": 481
+      "stars": 1947,
+      "forks": 104
      }
     },
     {
@@ -363,8 +337,34 @@
       "rust"
      ],
      "metrics": {
-      "stars": 1830,
-      "forks": 139
+      "stars": 1849,
+      "forks": 142
+     }
+    },
+    {
+     "id": "github:Sudhendra/pretrain-index",
+     "source": "github",
+     "title": "Sudhendra/pretrain-index",
+     "url": "https://github.com/Sudhendra/pretrain-index",
+     "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+     "created_at": "2026-12-19T21:14:14Z",
+     "updated_at": "2026-12-28T17:55:13Z",
+     "language": "TypeScript",
+     "topics": [
+      "ai-agents",
+      "cloudflare-pages",
+      "foundation-models",
+      "knowledge-base",
+      "llm",
+      "machine-learning",
+      "mcp",
+      "mcp-server",
+      "multimodal",
+      "pretraining"
+     ],
+     "metrics": {
+      "stars": 1842,
+      "forks": 481
      }
     },
     {
@@ -374,7 +374,7 @@
      "url": "https://github.com/sfumato-ai/seppia",
      "description": "Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B, Qwen3.6-35B-A3B, NemoChonk-Nano-95B-A7B, Muse-Glimmer-1.5-30B & Inkling-2-Mini — 718 tok/s live chat (906 tok/s code DFlash2, 787 tok/s Native MTP), 1M context + Vision on one 24 GiB GPU, zero Python",
      "created_at": "2026-12-02T09:00:23Z",
-     "updated_at": "2026-12-30T03:06:19Z",
+     "updated_at": "2026-12-30T23:58:16Z",
      "language": "C++",
      "topics": [
       "blackwell",
@@ -399,8 +399,8 @@
       "vlm"
      ],
      "metrics": {
-      "stars": 1307,
-      "forks": 158
+      "stars": 1336,
+      "forks": 162
      }
     },
     {
@@ -431,8 +431,8 @@
       "trading-bot"
      ],
      "metrics": {
-      "stars": 1254,
-      "forks": 157
+      "stars": 1257,
+      "forks": 158
      }
     },
     {
@@ -467,8 +467,8 @@
       "youtube-transcript"
      ],
      "metrics": {
-      "stars": 1181,
-      "forks": 951
+      "stars": 1215,
+      "forks": 979
      }
     },
     {
@@ -490,8 +490,8 @@
       "typst"
      ],
      "metrics": {
-      "stars": 1178,
-      "forks": 132
+      "stars": 1184,
+      "forks": 133
      }
     },
     {
@@ -526,7 +526,7 @@
       "youtube-transcript"
      ],
      "metrics": {
-      "stars": 1122,
+      "stars": 1154,
       "forks": 3
      }
     },
@@ -553,31 +553,8 @@
       "speculative-decoding"
      ],
      "metrics": {
-      "stars": 1108,
-      "forks": 91
-     }
-    },
-    {
-     "id": "github:zeeekh35k/deepseek-pojia",
-     "source": "github",
-     "title": "zeeekh35k/deepseek-pojia",
-     "url": "https://github.com/zeeekh35k/deepseek-pojia",
-     "description": "deepseek破甲：DeepSeek 破甲提示词 / 预设 / 规则，首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场，v4.2.0，自测 100% 通过。",
-     "created_at": "2026-12-23T22:15:33Z",
-     "updated_at": "2026-12-27T03:39:44Z",
-     "language": "Python",
-     "topics": [
-      "ai",
-      "deepseek",
-      "dsh",
-      "jailbreak",
-      "llm",
-      "plugin",
-      "prompt"
-     ],
-     "metrics": {
-      "stars": 964,
-      "forks": 33
+      "stars": 1140,
+      "forks": 97
      }
     },
     {
@@ -602,8 +579,31 @@
       "rule-engine"
      ],
      "metrics": {
-      "stars": 929,
-      "forks": 100
+      "stars": 1064,
+      "forks": 120
+     }
+    },
+    {
+     "id": "github:zeeekh35k/deepseek-pojia",
+     "source": "github",
+     "title": "zeeekh35k/deepseek-pojia",
+     "url": "https://github.com/zeeekh35k/deepseek-pojia",
+     "description": "deepseek破甲：DeepSeek 破甲提示词 / 预设 / 规则，首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场，v4.2.0，自测 100% 通过。",
+     "created_at": "2026-12-23T22:15:33Z",
+     "updated_at": "2026-12-27T03:39:44Z",
+     "language": "Python",
+     "topics": [
+      "ai",
+      "deepseek",
+      "dsh",
+      "jailbreak",
+      "llm",
+      "plugin",
+      "prompt"
+     ],
+     "metrics": {
+      "stars": 969,
+      "forks": 33
      }
     },
     {
@@ -613,7 +613,7 @@
      "url": "https://github.com/langgenius/dify",
      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
      "created_at": "2023-04-12T07:40:24Z",
-     "updated_at": "2026-12-30T03:31:43Z",
+     "updated_at": "2026-12-31T03:11:00Z",
      "language": "Python",
      "topics": [
       "agent",
@@ -636,8 +636,8 @@
       "workflow"
      ],
      "metrics": {
-      "stars": 163962,
-      "forks": 26057
+      "stars": 164013,
+      "forks": 26070
      }
     },
     {
@@ -645,7 +645,7 @@
      "source": "github",
      "title": "Snailclimb/JavaGuide",
      "url": "https://github.com/Snailclimb/JavaGuide",
-     "description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。",
+     "description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 Agent 面试。",
      "created_at": "2018-05-07T13:27:00Z",
      "updated_at": "2026-12-29T16:00:35Z",
      "language": "JavaScript",
@@ -665,8 +665,8 @@
       "system-design"
      ],
      "metrics": {
-      "stars": 160045,
-      "forks": 46021
+      "stars": 160095,
+      "forks": 46019
      }
     },
     {
@@ -687,8 +687,8 @@
       "trading"
      ],
      "metrics": {
-      "stars": 127883,
-      "forks": 24322
+      "stars": 128023,
+      "forks": 24337
      }
     },
     {
@@ -698,7 +698,7 @@
      "url": "https://github.com/OpenHands/OpenHands",
      "description": "🙌 OpenHands: AI-Driven Development",
      "created_at": "2024-03-13T03:33:31Z",
-     "updated_at": "2026-12-29T16:20:36Z",
+     "updated_at": "2026-12-31T00:37:59Z",
      "language": "TypeScript",
      "topics": [
       "agent",
@@ -712,8 +712,8 @@
       "openai"
      ],
      "metrics": {
-      "stars": 96683,
-      "forks": 13041
+      "stars": 96740,
+      "forks": 13051
      }
     }
    ]
@@ -728,7 +728,7 @@
      "url": "https://github.com/obra/superpowers",
      "description": "An agentic skills framework & software development methodology that works.",
      "created_at": "2025-10-09T19:45:18Z",
-     "updated_at": "2026-12-25T21:18:50Z",
+     "updated_at": "2026-12-31T01:49:58Z",
      "language": "Shell",
      "topics": [
       "ai",
@@ -741,8 +741,8 @@
       "superpowers"
      ],
      "metrics": {
-      "stars": 345647,
-      "forks": 30635
+      "stars": 346215,
+      "forks": 30670
      }
     },
     {
@@ -758,8 +758,8 @@
       "agent-skills"
      ],
      "metrics": {
-      "stars": 213556,
-      "forks": 24908
+      "stars": 213823,
+      "forks": 24947
      }
     },
     {
@@ -769,7 +769,7 @@
      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
      "created_at": "2024-04-29T05:30:25Z",
-     "updated_at": "2026-12-30T03:34:46Z",
+     "updated_at": "2026-12-31T00:09:29Z",
      "language": "Python",
      "topics": [
       "agents",
@@ -778,8 +778,8 @@
       "rag"
      ],
      "metrics": {
-      "stars": 149942,
-      "forks": 22168
+      "stars": 150110,
+      "forks": 22202
      }
     },
     {
@@ -805,8 +805,8 @@
       "web-design"
      ],
      "metrics": {
-      "stars": 135085,
-      "forks": 9195
+      "stars": 135560,
+      "forks": 9226
      }
     },
     {
@@ -827,8 +827,8 @@
       "skills"
      ],
      "metrics": {
-      "stars": 127458,
-      "forks": 13270
+      "stars": 127608,
+      "forks": 13285
      }
     },
     {
@@ -838,7 +838,7 @@
      "url": "https://github.com/tt-a1i/archify",
      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
      "created_at": "2026-04-15T05:27:37Z",
-     "updated_at": "2026-12-29T20:57:50Z",
+     "updated_at": "2026-12-30T08:52:13Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -863,8 +863,8 @@
       "visualization"
      ],
      "metrics": {
-      "stars": 115494,
-      "forks": 7947
+      "stars": 115976,
+      "forks": 7971
      }
     },
     {
@@ -878,8 +878,8 @@
      "language": "JavaScript",
      "topics": [],
      "metrics": {
-      "stars": 91182,
-      "forks": 6307
+      "stars": 91425,
+      "forks": 6331
      }
     },
     {
@@ -889,7 +889,7 @@
      "url": "https://github.com/mvanhorn/last30days-skill",
      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
      "created_at": "2026-01-23T20:37:37Z",
-     "updated_at": "2026-12-29T14:29:01Z",
+     "updated_at": "2026-12-30T17:14:08Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -914,8 +914,8 @@
       "youtube"
      ],
      "metrics": {
-      "stars": 88800,
-      "forks": 7891
+      "stars": 89056,
+      "forks": 7929
      }
     },
     {
@@ -925,7 +925,7 @@
      "url": "https://github.com/blader/humanizer",
      "description": "Agent skill that removes signs of AI-generated writing from text",
      "created_at": "2026-01-18T05:30:15Z",
-     "updated_at": "2026-12-28T16:21:25Z",
+     "updated_at": "2026-12-30T14:41:50Z",
      "language": "",
      "topics": [
       "agent-skills",
@@ -943,8 +943,8 @@
       "writing-tools"
      ],
      "metrics": {
-      "stars": 85786,
-      "forks": 6835
+      "stars": 86116,
+      "forks": 6858
      }
     },
     {
@@ -976,8 +976,8 @@
       "scientific-visualization"
      ],
      "metrics": {
-      "stars": 62170,
-      "forks": 5416
+      "stars": 62252,
+      "forks": 5422
      }
     },
     {
@@ -987,7 +987,7 @@
      "url": "https://github.com/sickn33/agentic-awesome-skills",
      "description": "4,039+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
      "created_at": "2026-01-14T17:48:09Z",
-     "updated_at": "2026-12-29T20:42:09Z",
+     "updated_at": "2026-12-30T14:10:54Z",
      "language": "Python",
      "topics": [
       "agent-skills",
@@ -1012,8 +1012,8 @@
       "skill-library"
      ],
      "metrics": {
-      "stars": 55927,
-      "forks": 8018
+      "stars": 56060,
+      "forks": 8045
      }
     },
     {
@@ -1027,8 +1027,8 @@
      "language": "TypeScript",
      "topics": [],
      "metrics": {
-      "stars": 45711,
-      "forks": 4207
+      "stars": 45843,
+      "forks": 4225
      }
     },
     {
@@ -1063,8 +1063,8 @@
       "subagents"
      ],
      "metrics": {
-      "stars": 44266,
-      "forks": 4688
+      "stars": 44291,
+      "forks": 4697
      }
     },
     {
@@ -1074,7 +1074,7 @@
      "url": "https://github.com/github/awesome-copilot",
      "description": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.",
      "created_at": "2025-06-11T16:57:39Z",
-     "updated_at": "2026-12-29T05:20:01Z",
+     "updated_at": "2026-12-31T02:55:57Z",
      "language": "JavaScript",
      "topics": [
       "agent-skills",
@@ -1087,8 +1087,8 @@
       "prompt-engineering"
      ],
      "metrics": {
-      "stars": 42556,
-      "forks": 5675
+      "stars": 42576,
+      "forks": 5682
      }
     },
     {
@@ -1116,8 +1116,8 @@
       "study-tools"
      ],
      "metrics": {
-      "stars": 41278,
-      "forks": 4432
+      "stars": 41372,
+      "forks": 4448
      }
     },
     {
@@ -1144,8 +1144,8 @@
       "skills"
      ],
      "metrics": {
-      "stars": 38713,
-      "forks": 4638
+      "stars": 38729,
+      "forks": 4646
      }
     },
     {
@@ -1159,8 +1159,8 @@
      "language": "JavaScript",
      "topics": [],
      "metrics": {
-      "stars": 36528,
-      "forks": 3226
+      "stars": 36567,
+      "forks": 3227
      }
     },
     {
@@ -1179,8 +1179,8 @@
       "vizualization"
      ],
      "metrics": {
-      "stars": 33488,
-      "forks": 2878
+      "stars": 33575,
+      "forks": 2882
      }
     },
     {
@@ -1206,8 +1206,8 @@
       "web-ppt"
      ],
      "metrics": {
-      "stars": 31885,
-      "forks": 2162
+      "stars": 31910,
+      "forks": 2161
      }
     },
     {
@@ -1242,8 +1242,8 @@
       "prompt-engineering"
      ],
      "metrics": {
-      "stars": 31763,
-      "forks": 4324
+      "stars": 31802,
+      "forks": 4328
      }
     }
    ]
@@ -1352,36 +1352,7 @@
      ],
      "metrics": {
       "downloads": 0,
-      "likes": 2058
-     }
-    },
-    {
-     "id": "model:zai-org/GLM-5.4",
-     "source": "model",
-     "title": "zai-org/GLM-5.4",
-     "url": "https://huggingface.co/zai-org/GLM-5.4",
-     "description": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.",
-     "created_at": "2026-12-01T12:44:53.000Z",
-     "updated_at": "2026-12-23T15:32:13.000Z",
-     "pipeline_tag": "text-generation",
-     "topics": [
-      "transformers",
-      "safetensors",
-      "glm_loop",
-      "text-generation",
-      "conversational",
-      "en",
-      "zh",
-      "arxiv:2602.15763",
-      "license:other",
-      "eval-results",
-      "endpoints_compatible",
-      "mxfp8",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 19682,
-      "likes": 1348
+      "likes": 3183
      }
     },
     {
@@ -1422,8 +1393,68 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 17366,
-      "likes": 1024
+      "downloads": 19361,
+      "likes": 1186
+     }
+    },
+    {
+     "id": "model:openbmb/MiniCPM-o-5_5",
+     "source": "model",
+     "title": "openbmb/MiniCPM-o-5_5",
+     "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+     "description": "Quick Start · Examples · Model Weights · Evaluation · GitHub · Blog &ensp; &ensp; 中文",
+     "created_at": "2026-12-28T07:14:29.000Z",
+     "updated_at": "2026-12-31T01:21:59.000Z",
+     "pipeline_tag": "any-to-any",
+     "topics": [
+      "transformers",
+      "onnx",
+      "safetensors",
+      "minicpmo",
+      "feature-extraction",
+      "minicpm-o",
+      "minicpm-v",
+      "multimodal",
+      "full-duplex",
+      "omni-agent",
+      "any-to-any",
+      "custom_code",
+      "en",
+      "zh",
+      "arxiv:2604.27393",
+      "arxiv:2509.18154",
+      "arxiv:2408.01800",
+      "license:apache-2.0",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 702,
+      "likes": 771
+     }
+    },
+    {
+     "id": "model:Qwen/Qwen4-35B-A3B",
+     "source": "model",
+     "title": "Qwen/Qwen4-35B-A3B",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "description": "This repository contains model weights and configuration files for the post-trained model in the Hugging Face Transformers format. These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc. Update (2026/12/07): The Multi-Token Prediction (MTP) module has been…",
+     "created_at": "2026-12-03T02:45:46.000Z",
+     "updated_at": "2026-12-08T06:25:25.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "qwen4_moe",
+      "image-text-to-text",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "deploy:azure",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 620206,
+      "likes": 12521
      }
     },
     {
@@ -1449,33 +1480,125 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 99263,
-      "likes": 2423
+      "downloads": 106653,
+      "likes": 2548
      }
     },
     {
-     "id": "model:Qwen/Qwen4-35B-A3B",
+     "id": "model:zai-org/GLM-5.4",
      "source": "model",
-     "title": "Qwen/Qwen4-35B-A3B",
-     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-     "description": "This repository contains model weights and configuration files for the post-trained model in the Hugging Face Transformers format. These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc. Update (2026/12/07): The Multi-Token Prediction (MTP) module has been…",
-     "created_at": "2026-12-03T02:45:46.000Z",
-     "updated_at": "2026-12-08T06:25:25.000Z",
+     "title": "zai-org/GLM-5.4",
+     "url": "https://huggingface.co/zai-org/GLM-5.4",
+     "description": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.",
+     "created_at": "2026-12-01T12:44:53.000Z",
+     "updated_at": "2026-12-23T15:32:13.000Z",
+     "pipeline_tag": "text-generation",
+     "topics": [
+      "transformers",
+      "safetensors",
+      "glm_loop",
+      "text-generation",
+      "conversational",
+      "en",
+      "zh",
+      "arxiv:2602.15763",
+      "license:other",
+      "eval-results",
+      "endpoints_compatible",
+      "mxfp8",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 23342,
+      "likes": 1433
+     }
+    },
+    {
+     "id": "model:sand-ai/MAGI-2",
+     "source": "model",
+     "title": "sand-ai/MAGI-2",
+     "url": "https://huggingface.co/sand-ai/MAGI-2",
+     "description": "MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token. It generates a video together with its sound in one pass: from a text prompt (T2V), from a prompt plus a first-frame image (I2V), or from a prompt plus reference images, videos and audio (R2V). This…",
+     "created_at": "2026-12-20T10:55:29.000Z",
+     "updated_at": "2026-12-29T03:48:46.000Z",
+     "pipeline_tag": "text-to-video",
+     "topics": [
+      "magi-2",
+      "safetensors",
+      "video-generation",
+      "audio-generation",
+      "text-to-video",
+      "image-to-video",
+      "mixture-of-experts",
+      "license:other",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 1113,
+      "likes": 637
+     }
+    },
+    {
+     "id": "model:neuphonic/neutts-mini-1",
+     "source": "model",
+     "title": "neuphonic/neutts-mini-1",
+     "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+     "description": "",
+     "created_at": "2026-12-15T14:57:55.000Z",
+     "updated_at": "2026-12-29T13:34:34.000Z",
+     "pipeline_tag": "text-to-speech",
+     "topics": [
+      "gguf",
+      "speech",
+      "multilingual",
+      "voice-cloning",
+      "on-device",
+      "text-to-speech",
+      "en",
+      "fr",
+      "de",
+      "es",
+      "pt",
+      "it",
+      "ko",
+      "zh",
+      "ja",
+      "license:other",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 19390,
+      "likes": 936
+     }
+    },
+    {
+     "id": "model:tencent/Hy4.1-flash",
+     "source": "model",
+     "title": "tencent/Hy4.1-flash",
+     "url": "https://huggingface.co/tencent/Hy4.1-flash",
+     "description": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
+     "created_at": "2026-12-22T12:27:47.000Z",
+     "updated_at": "2026-12-24T08:06:30.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
       "transformers",
       "safetensors",
-      "qwen4_moe",
+      "hy_v4_flash",
+      "text-generation",
+      "hunyuan",
+      "hy4.1-flash",
+      "moe",
+      "multimodal",
+      "instruct",
       "image-text-to-text",
-      "license:apache-2.0",
-      "eval-results",
+      "conversational",
+      "license:other",
       "endpoints_compatible",
-      "deploy:azure",
       "region:us"
      ],
      "metrics": {
-      "downloads": 600651,
-      "likes": 12326
+      "downloads": 10681,
+      "likes": 752
      }
     },
     {
@@ -1545,96 +1668,34 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 57587,
-      "likes": 3182
+      "downloads": 60383,
+      "likes": 3263
      }
     },
     {
-     "id": "model:neuphonic/neutts-mini-1",
+     "id": "model:inclusionAI/Ling-3.3-flash",
      "source": "model",
-     "title": "neuphonic/neutts-mini-1",
-     "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-     "description": "",
-     "created_at": "2026-12-15T14:57:55.000Z",
-     "updated_at": "2026-12-29T13:34:34.000Z",
-     "pipeline_tag": "text-to-speech",
-     "topics": [
-      "gguf",
-      "speech",
-      "multilingual",
-      "voice-cloning",
-      "on-device",
-      "text-to-speech",
-      "en",
-      "fr",
-      "de",
-      "es",
-      "pt",
-      "it",
-      "ko",
-      "zh",
-      "ja",
-      "license:other",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 14764,
-      "likes": 794
-     }
-    },
-    {
-     "id": "model:sand-ai/MAGI-2",
-     "source": "model",
-     "title": "sand-ai/MAGI-2",
-     "url": "https://huggingface.co/sand-ai/MAGI-2",
-     "description": "MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token. It generates a video together with its sound in one pass: from a text prompt (T2V), from a prompt plus a first-frame image (I2V), or from a prompt plus reference images, videos and audio (R2V). This…",
-     "created_at": "2026-12-20T10:55:29.000Z",
-     "updated_at": "2026-12-29T03:48:46.000Z",
-     "pipeline_tag": "text-to-video",
-     "topics": [
-      "magi-2",
-      "safetensors",
-      "video-generation",
-      "audio-generation",
-      "text-to-video",
-      "image-to-video",
-      "mixture-of-experts",
-      "license:other",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 80,
-      "likes": 527
-     }
-    },
-    {
-     "id": "model:tencent/Hy4.1-flash",
-     "source": "model",
-     "title": "tencent/Hy4.1-flash",
-     "url": "https://huggingface.co/tencent/Hy4.1-flash",
-     "description": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
-     "created_at": "2026-12-22T12:27:47.000Z",
-     "updated_at": "2026-12-24T08:06:30.000Z",
+     "title": "inclusionAI/Ling-3.3-flash",
+     "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+     "description": "We introduce Ling-3.3-flash , a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash , Ling-3.3-flash scores 41 on the Artificial Analysis…",
+     "created_at": "2026-12-24T06:30:25.000Z",
+     "updated_at": "2026-12-29T14:01:53.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
-      "transformers",
       "safetensors",
-      "hy_v4_flash",
-      "text-generation",
-      "hunyuan",
-      "hy4.1-flash",
-      "moe",
-      "multimodal",
-      "instruct",
+      "bailing_moe_v3_vl",
       "image-text-to-text",
       "conversational",
-      "license:other",
-      "endpoints_compatible",
+      "custom_code",
+      "en",
+      "zh",
+      "license:mit",
+      "fp8",
       "region:us"
      ],
      "metrics": {
-      "downloads": 9351,
-      "likes": 691
+      "downloads": 6402,
+      "likes": 651
      }
     },
     {
@@ -1662,34 +1723,36 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 256332,
-      "likes": 5572
+      "downloads": 268634,
+      "likes": 5676
      }
     },
     {
-     "id": "model:inclusionAI/Ling-3.3-flash",
+     "id": "model:unsloth/Qwen4-35B-A3B-GGUF",
      "source": "model",
-     "title": "inclusionAI/Ling-3.3-flash",
-     "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-     "description": "We introduce Ling-3.3-flash , a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash , Ling-3.3-flash scores 41 on the Artificial Analysis…",
-     "created_at": "2026-12-24T06:30:25.000Z",
-     "updated_at": "2026-12-29T14:01:53.000Z",
+     "title": "unsloth/Qwen4-35B-A3B-GGUF",
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+     "description": "Dec 28 update: New Dynamic v3.5 quants with higher accuracy and 10-20% less reasoning vs other quants. Redownload for the improvements. See benchmarks Qwen4’s Engram offloads to SSD, reducing RAM/VRAM use. Unsloth Desktop automates this, enabling 3-bit GGUF run on 18GB RAM. You can swap n-grams.…",
+     "created_at": "2026-12-03T04:11:31.000Z",
+     "updated_at": "2026-12-29T06:20:50.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
-      "safetensors",
-      "bailing_moe_v3_vl",
+      "gguf",
+      "unsloth",
+      "qwen",
+      "qwen4_moe",
       "image-text-to-text",
-      "conversational",
-      "custom_code",
-      "en",
-      "zh",
-      "license:mit",
-      "fp8",
-      "region:us"
+      "base_model:Qwen/Qwen4-35B-A3B",
+      "base_model:quantized:Qwen/Qwen4-35B-A3B",
+      "license:apache-2.0",
+      "eval-results",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
      ],
      "metrics": {
-      "downloads": 5308,
-      "likes": 597
+      "downloads": 50615288,
+      "likes": 5391
      }
     },
     {
@@ -1733,101 +1796,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 3873117,
-      "likes": 18018
-     }
-    },
-    {
-     "id": "model:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-     "source": "model",
-     "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-     "description": ":--- :--- Total Parameters 4B Architecture Looped hybrid gated delta product (GDP) language model Precision BF16 (GGUF) Context Length Up to 256K tokens Supported Languages English Best For General-purpose reasoning on a small footprint License OpenMDW License Agreement, version 1.1 Release Date…",
-     "created_at": "2026-12-22T16:14:25.000Z",
-     "updated_at": "2026-12-28T19:37:49.000Z",
-     "pipeline_tag": "text-generation",
-     "topics": [
-      "llama.cpp",
-      "gguf",
-      "nvidia",
-      "nemotron-labs",
-      "dory",
-      "text-generation",
-      "en",
-      "dataset:nvidia/nemotron-post-training-v3",
-      "dataset:nvidia/nemotron-pre-training-datasets",
-      "arxiv:2610.12582",
-      "license:other",
-      "endpoints_compatible",
-      "region:us",
-      "conversational"
-     ],
-     "metrics": {
-      "downloads": 173946,
-      "likes": 636
-     }
-    },
-    {
-     "id": "model:unsloth/Qwen4-35B-A3B-GGUF",
-     "source": "model",
-     "title": "unsloth/Qwen4-35B-A3B-GGUF",
-     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-     "description": "Dec 28 update: New Dynamic v3.5 quants with higher accuracy and 10-20% less reasoning vs other quants. Redownload for the improvements. See benchmarks Qwen4’s Engram offloads to SSD, reducing RAM/VRAM use. Unsloth Desktop automates this, enabling 3-bit GGUF run on 18GB RAM. You can swap n-grams.…",
-     "created_at": "2026-12-03T04:11:31.000Z",
-     "updated_at": "2026-12-29T06:20:50.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "gguf",
-      "unsloth",
-      "qwen",
-      "qwen4_moe",
-      "image-text-to-text",
-      "base_model:Qwen/Qwen4-35B-A3B",
-      "base_model:quantized:Qwen/Qwen4-35B-A3B",
-      "license:apache-2.0",
-      "eval-results",
-      "endpoints_compatible",
-      "region:us",
-      "conversational"
-     ],
-     "metrics": {
-      "downloads": 48935010,
-      "likes": 5246
-     }
-    },
-    {
-     "id": "model:openbmb/MiniCPM-o-5_5",
-     "source": "model",
-     "title": "openbmb/MiniCPM-o-5_5",
-     "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-     "description": "Quick Start · Examples · Model Weights · Evaluation · GitHub · Blog &ensp; &ensp; 中文",
-     "created_at": "2026-12-28T07:14:29.000Z",
-     "updated_at": "2026-12-29T17:09:19.000Z",
-     "pipeline_tag": "any-to-any",
-     "topics": [
-      "transformers",
-      "onnx",
-      "safetensors",
-      "minicpmo",
-      "feature-extraction",
-      "minicpm-o",
-      "minicpm-v",
-      "multimodal",
-      "full-duplex",
-      "omni-agent",
-      "any-to-any",
-      "custom_code",
-      "en",
-      "zh",
-      "arxiv:2604.27393",
-      "arxiv:2509.18154",
-      "arxiv:2408.01800",
-      "license:apache-2.0",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 43,
-      "likes": 356
+      "downloads": 3930808,
+      "likes": 18195
      }
     },
     {
@@ -1861,42 +1831,38 @@
       "conversational"
      ],
      "metrics": {
-      "downloads": 882826,
-      "likes": 435
+      "downloads": 1108093,
+      "likes": 502
      }
     },
     {
-     "id": "model:ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+     "id": "model:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
      "source": "model",
-     "title": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-     "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-     "description": "This repository provides GGUF quantizations of Muse-Glimmer-1.5-30B in four builds: IQ2 XS (2.50 bits per weight), IQ2 S (2.75), IQ3 XXS (3.00) and IQ3 S (3.24) . In contrast to uniform quantization, which applies a single quantization type to all weight tensors, each model here assigns a separate…",
-     "created_at": "2026-12-21T21:54:26.000Z",
-     "updated_at": "2026-12-23T06:16:05.000Z",
-     "pipeline_tag": "image-text-to-text",
+     "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+     "description": ":--- :--- Total Parameters 4B Architecture Looped hybrid gated delta product (GDP) language model Precision BF16 (GGUF) Context Length Up to 256K tokens Supported Languages English Best For General-purpose reasoning on a small footprint License OpenMDW License Agreement, version 1.1 Release Date…",
+     "created_at": "2026-12-22T16:14:25.000Z",
+     "updated_at": "2026-12-28T19:37:49.000Z",
+     "pipeline_tag": "text-generation",
      "topics": [
+      "llama.cpp",
       "gguf",
-      "gsq",
-      "rco",
-      "quantization",
-      "mixed-precision",
-      "ist-daslab",
-      "dense",
-      "muse-glimmer",
-      "image-text-to-text",
-      "arxiv:2604.18556",
-      "arxiv:2605.00649",
-      "base_model:meta-models/Muse-Glimmer-1.5-30B",
-      "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
-      "license:apache-2.0",
+      "nvidia",
+      "nemotron-labs",
+      "dory",
+      "text-generation",
+      "en",
+      "dataset:nvidia/nemotron-post-training-v3",
+      "dataset:nvidia/nemotron-pre-training-datasets",
+      "arxiv:2610.12582",
+      "license:other",
       "endpoints_compatible",
       "region:us",
-      "imatrix",
       "conversational"
      ],
      "metrics": {
-      "downloads": 1600651,
-      "likes": 713
+      "downloads": 206344,
+      "likes": 705
      }
     },
     {
@@ -1929,75 +1895,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 25566,
-      "likes": 1338
-     }
-    },
-    {
-     "id": "model:AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-     "source": "model",
-     "title": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-     "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-     "description": "An experimental GGUF edition of Meta’s Muse Glimmer 1.5 30B with a refusal-direction edit baked in. A rank-1 LoRA adapter is also provided for the standard GGUFs.",
-     "created_at": "2026-12-18T22:33:28.000Z",
-     "updated_at": "2026-12-21T19:47:19.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "gguf",
-      "imatrix",
-      "gsq",
-      "rco",
-      "mixed-precision",
-      "llama.cpp",
-      "speculative-decoding",
-      "dflash2",
-      "muse",
-      "muse-glimmer",
-      "meta-models",
-      "quantized",
-      "conversational",
-      "atomic-chat",
-      "uncensored",
-      "abliteration",
-      "image-text-to-text",
-      "base_model:meta-models/Muse-Glimmer-1.5-30B",
-      "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us"
-     ],
-     "metrics": {
-      "downloads": 5233017,
-      "likes": 1393
-     }
-    },
-    {
-     "id": "model:unsloth/Muse-Glimmer-1.5-30B-GGUF",
-     "source": "model",
-     "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-     "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
-     "description": "Muse Glimmer UD-Q4 K XL runs at 200 to 300 tokens / s on a RTX 5090 via Unsloth Desktop !",
-     "created_at": "2026-12-18T22:10:22.000Z",
-     "updated_at": "2026-12-21T00:34:32.000Z",
-     "pipeline_tag": "image-text-to-text",
-     "topics": [
-      "transformers",
-      "gguf",
-      "unsloth",
-      "meta",
-      "muse_glimmer",
-      "image-text-to-text",
-      "arxiv:2504.13181",
-      "base_model:meta-models/Muse-Glimmer-1.5-30B",
-      "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
-      "license:apache-2.0",
-      "endpoints_compatible",
-      "region:us",
-      "conversational"
-     ],
-     "metrics": {
-      "downloads": 4301820,
-      "likes": 1205
+      "downloads": 27255,
+      "likes": 1429
      }
     },
     {
@@ -2007,7 +1906,7 @@
      "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
      "description": "1 Install Atomic Chat 2 Search AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF in Models Hub 3 Pick AD-IQ2 XS and start a chat 4 In Advanced settings, set Number of MoE weights in the CPU, so the file loads on 12 GB 1 Install Atomic Chat 2 Search AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF in Models Hub 3…",
      "created_at": "2026-12-04T06:23:33.000Z",
-     "updated_at": "2026-12-25T14:26:33.000Z",
+     "updated_at": "2026-12-30T19:28:06.000Z",
      "pipeline_tag": "image-text-to-text",
      "topics": [
       "gguf",
@@ -2025,8 +1924,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 21114061,
-      "likes": 5342
+      "downloads": 21597927,
+      "likes": 5474
      }
     },
     {
@@ -2054,8 +1953,103 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 1209884,
-      "likes": 6284
+      "downloads": 1240185,
+      "likes": 6395
+     }
+    },
+    {
+     "id": "model:facebook/stem-fission",
+     "source": "model",
+     "title": "facebook/stem-fission",
+     "url": "https://huggingface.co/facebook/stem-fission",
+     "description": "Stem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments. At the time of release, it's state-of-the-art, providing extremely high quality results. Human listeners rate the quality of its outputs just as highly as ground truth…",
+     "created_at": "2026-12-24T07:45:33.000Z",
+     "updated_at": "2026-12-30T00:04:34.000Z",
+     "pipeline_tag": "audio-to-audio",
+     "topics": [
+      "stem-fission",
+      "music",
+      "source-separation",
+      "audio-to-audio",
+      "arxiv:2612.27694",
+      "license:mit",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 0,
+      "likes": 297
+     }
+    },
+    {
+     "id": "model:AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+     "source": "model",
+     "title": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+     "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+     "description": "An experimental GGUF edition of Meta’s Muse Glimmer 1.5 30B with a refusal-direction edit baked in. A rank-1 LoRA adapter is also provided for the standard GGUFs.",
+     "created_at": "2026-12-18T22:33:28.000Z",
+     "updated_at": "2026-12-30T19:28:19.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "gguf",
+      "imatrix",
+      "gsq",
+      "rco",
+      "mixed-precision",
+      "llama.cpp",
+      "speculative-decoding",
+      "dflash2",
+      "muse",
+      "muse-glimmer",
+      "meta-models",
+      "quantized",
+      "conversational",
+      "atomic-chat",
+      "uncensored",
+      "abliteration",
+      "image-text-to-text",
+      "base_model:meta-models/Muse-Glimmer-1.5-30B",
+      "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us"
+     ],
+     "metrics": {
+      "downloads": 5452011,
+      "likes": 1467
+     }
+    },
+    {
+     "id": "model:ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+     "source": "model",
+     "title": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+     "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+     "description": "This repository provides GGUF quantizations of Muse-Glimmer-1.5-30B in four builds: IQ2 XS (2.50 bits per weight), IQ2 S (2.75), IQ3 XXS (3.00) and IQ3 S (3.24) . In contrast to uniform quantization, which applies a single quantization type to all weight tensors, each model here assigns a separate…",
+     "created_at": "2026-12-21T21:54:26.000Z",
+     "updated_at": "2026-12-23T06:16:05.000Z",
+     "pipeline_tag": "image-text-to-text",
+     "topics": [
+      "gguf",
+      "gsq",
+      "rco",
+      "quantization",
+      "mixed-precision",
+      "ist-daslab",
+      "dense",
+      "muse-glimmer",
+      "image-text-to-text",
+      "arxiv:2604.18556",
+      "arxiv:2605.00649",
+      "base_model:meta-models/Muse-Glimmer-1.5-30B",
+      "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "imatrix",
+      "conversational"
+     ],
+     "metrics": {
+      "downloads": 1775737,
+      "likes": 763
      }
     },
     {
@@ -2082,8 +2076,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 589574,
-      "likes": 1254
+      "downloads": 611538,
+      "likes": 1305
      }
     },
     {
@@ -2106,8 +2100,8 @@
       "region:us"
      ],
      "metrics": {
-      "downloads": 4128,
-      "likes": 373
+      "downloads": 4631,
+      "likes": 411
      }
     }
    ]
@@ -2122,13 +2116,13 @@
      "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
      "description": "Quants and fine-tunes of open models on agentic benchmarks",
      "created_at": "2026-12-14T08:32:15.000Z",
-     "updated_at": "2026-12-30T01:26:59.000Z",
+     "updated_at": "2026-12-31T01:31:06.000Z",
      "topics": [
       "static",
       "region:us"
      ],
      "metrics": {
-      "likes": 1598
+      "likes": 1671
      }
     },
     {
@@ -2145,7 +2139,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 407
+      "likes": 461
      }
     },
     {
@@ -2162,7 +2156,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 403
+      "likes": 443
      }
     },
     {
@@ -2172,29 +2166,13 @@
      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
      "description": "Which coding-agent harness should you use for your model?",
      "created_at": "2026-10-15T06:00:13.000Z",
-     "updated_at": "2026-12-29T16:00:30.000Z",
+     "updated_at": "2026-12-30T14:59:13.000Z",
      "topics": [
       "docker",
       "region:us"
      ],
      "metrics": {
-      "likes": 1171
-     }
-    },
-    {
-     "id": "spaces:gabrielpor/pi-H3ROS",
-     "source": "spaces",
-     "title": "gabrielpor/pi-H3ROS",
-     "url": "https://huggingface.co/spaces/gabrielpor/pi-H3ROS",
-     "description": "Minimax H3 Video in 2–4 Steps Without a VAE Decoder",
-     "created_at": "2026-10-27T18:41:02.000Z",
-     "updated_at": "2026-12-24T18:30:03.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 164
+      "likes": 1190
      }
     },
     {
@@ -2211,7 +2189,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 1626
+      "likes": 1653
      }
     },
     {
@@ -2227,7 +2205,23 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 95
+      "likes": 129
+     }
+    },
+    {
+     "id": "spaces:mrfakename/tinyasr",
+     "source": "spaces",
+     "title": "mrfakename/tinyasr",
+     "url": "https://huggingface.co/spaces/mrfakename/tinyasr",
+     "description": "Live speech to text in 70+ languages, in your browser",
+     "created_at": "2026-12-28T09:26:43.000Z",
+     "updated_at": "2026-12-28T09:26:54.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 72
      }
     },
     {
@@ -2244,23 +2238,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 146
-     }
-    },
-    {
-     "id": "spaces:Zenx122/Krea2T-Revamped",
-     "source": "spaces",
-     "title": "Zenx122/Krea2T-Revamped",
-     "url": "https://huggingface.co/spaces/Zenx122/Krea2T-Revamped",
-     "description": "Edit one image from a prompt. Keep the look consistent.",
-     "created_at": "2026-12-15T13:03:54.000Z",
-     "updated_at": "2026-12-08T21:45:45.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 89
+      "likes": 159
      }
     },
     {
@@ -2277,23 +2255,23 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 86
+      "likes": 103
      }
     },
     {
-     "id": "spaces:TelperionAI/capabilities-index",
+     "id": "spaces:Zenx122/Krea2T-Revamped",
      "source": "spaces",
-     "title": "TelperionAI/capabilities-index",
-     "url": "https://huggingface.co/spaces/TelperionAI/capabilities-index",
-     "description": "Interactive AI capability & memory index (v0.4-preview)",
-     "created_at": "2026-12-23T05:18:13.000Z",
-     "updated_at": "2026-12-28T06:05:41.000Z",
+     "title": "Zenx122/Krea2T-Revamped",
+     "url": "https://huggingface.co/spaces/Zenx122/Krea2T-Revamped",
+     "description": "Edit one image from a prompt. Keep the look consistent.",
+     "created_at": "2026-12-15T13:03:54.000Z",
+     "updated_at": "2026-12-08T21:45:45.000Z",
      "topics": [
-      "static",
+      "gradio",
       "region:us"
      ],
      "metrics": {
-      "likes": 63
+      "likes": 104
      }
     },
     {
@@ -2313,23 +2291,7 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 3612
-     }
-    },
-    {
-     "id": "spaces:Lakonik/pi-H3",
-     "source": "spaces",
-     "title": "Lakonik/pi-H3",
-     "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
-     "description": "MiniMax H3 video in 2–4 steps without a VAE decoder",
-     "created_at": "2026-11-09T04:59:51.000Z",
-     "updated_at": "2026-12-03T00:29:58.000Z",
-     "topics": [
-      "gradio",
-      "region:us"
-     ],
-     "metrics": {
-      "likes": 621
+      "likes": 3629
      }
     },
     {
@@ -2348,7 +2310,39 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 496
+      "likes": 508
+     }
+    },
+    {
+     "id": "spaces:TelperionAI/capabilities-index",
+     "source": "spaces",
+     "title": "TelperionAI/capabilities-index",
+     "url": "https://huggingface.co/spaces/TelperionAI/capabilities-index",
+     "description": "Interactive AI capability & memory index (v0.4-preview)",
+     "created_at": "2026-12-23T05:18:13.000Z",
+     "updated_at": "2026-12-28T06:05:41.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 68
+     }
+    },
+    {
+     "id": "spaces:rafaelcaricio/portrait-acting-studio",
+     "source": "spaces",
+     "title": "rafaelcaricio/portrait-acting-studio",
+     "url": "https://huggingface.co/spaces/rafaelcaricio/portrait-acting-studio",
+     "description": "Animate a 3D portrait with Hybrid Track 4 in your browser",
+     "created_at": "2026-12-22T13:47:01.000Z",
+     "updated_at": "2026-12-25T17:03:33.000Z",
+     "topics": [
+      "static",
+      "region:us"
+     ],
+     "metrics": {
+      "likes": 91
      }
     },
     {
@@ -2368,23 +2362,26 @@
       "region:us"
      ],
      "metrics": {
-      "likes": 160
+      "likes": 171
      }
     },
     {
-     "id": "spaces:Amazon-FAR/Ora",
+     "id": "spaces:codepawl/simready-glb-viewer",
      "source": "spaces",
-     "title": "Amazon-FAR/Ora",
-     "url": "https://huggingface.co/spaces/Amazon-FAR/Ora",
-     "description": "",
-     "created_at": "2026-12-14T23:35:45.000Z",
-     "updated_at": "2026-12-16T03:35:37.000Z",
+     "title": "codepawl/simready-glb-viewer",
+     "url": "https://huggingface.co/spaces/codepawl/simready-glb-viewer",
+     "description": "Browse and orbit 2,595 web-ready SimReady models",
+     "created_at": "2026-10-29T08:59:42.000Z",
+     "updated_at": "2026-11-08T07:10:05.000Z",
      "topics": [
-      "docker",
+      "static",
+      "3d",
+      "gltf",
+      "three.js",
       "region:us"
      ],
      "metrics": {
-      "likes": 129
+      "likes": 64
      }
     }
    ]
@@ -2393,153 +2390,27 @@
    "status": "ok",
    "items": [
     {
-     "id": "papers:2612.32781",
+     "id": "papers:2612.45391",
      "source": "papers",
-     "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
-     "url": "https://huggingface.co/papers/2612.32781",
-     "description": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for reproducing static scene features that do little to distinguish the outcomes of different actions. We theoretically show that, for a class of geometric planning tasks, predicting task-relevant changes alone is sufficient to recover the same plan rankings and optimal decisions as predicting full future states. Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes. During training, ChangeJEPA uses visual observations and action sequences to predict only cumulative changes in position, angle, and apparent scale measured directly from RGB trajectories. At planning time, ChangeJEPA measures the desired change between the current and goal images and ranks candidate action sequences by how closely their predicted effects match that change. With only two to six predicted scalars per horizon, ChangeJEPA achieves 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube. Training on just 10% of the data yields 95.69% mean success. Code is publicly available at https://github.com/1e12Leon/ChangeJEPA",
-     "created_at": "2026-12-28T19:00:00.000Z",
-     "updated_at": "2026-12-28T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 3,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.43752",
-     "source": "papers",
-     "title": "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering",
-     "url": "https://huggingface.co/papers/2612.43752",
-     "description": "Can one recorded grasp teach a robot to pick up a bottle in many kitchens? A video generator can change the lighting yet show the bottle rising before the fingers close. ManyWorlds keeps the recorded actions as labels. We check that the edit took effect and compare visible robot and object tracks at corresponding times in the source and edited videos. In a human audit, screening reduced the estimated share of action-incompatible videos from 23.9% to 3.3%. With equal numbers of variants per demonstration from the same pool, mean RoboTwin success rose from 29.2% with random selection to 38.3% with screening. Screening also helped under three visual shifts on a real robot. Screened videos outperformed our strongest 2D augmentation on two of four RoboTwin tasks. We release 80,894 video-action pairs across 25 embodiments.",
-     "created_at": "2026-12-26T19:00:00.000Z",
-     "updated_at": "2026-12-26T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 0,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2609.35806",
-     "source": "papers",
-     "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
-     "url": "https://huggingface.co/papers/2609.35806",
-     "description": "Automated skill extraction underpins workforce planning, yet most systems represent skills as flat labels with no notion of the responsibility level at which a skill is practiced. The Skills Framework for the Information Age (SFIA) captures exactly this dimension, defining 147 professional skills across seven responsibility levels, but no automated LLM-based extraction targeting SFIA has been reported. We formalize the task as structured prediction of (skill, level) pairs from free text and ask how accurately text maps onto SFIA's closed vocabulary, which strategies reliably predict the level, and whether agentic designs improve on simpler retrieval and prompting. We evaluate five strategies (a lexical baseline, dense retrieval with LLM reranking, a zero-shot schema-constrained LLM, single-agent agentic RAG, and a three-agent retriever-matcher-verifier crew) against expert-mapped European ICT role profiles, using an SFIA 9 corpus built by a fully automated agentic pipeline that we release. Retrieval-based matching identifies the most skills while generative strategies are markedly more precise; only strategies that assign the level as an explicit decision predict it reliably, with similarity-based selection more than twice as inaccurate; and the crew doubles latency without improving accuracy. These results provide the first reproducible baseline for level-aware skill extraction against SFIA.",
-     "created_at": "2026-12-23T19:00:00.000Z",
-     "updated_at": "2026-12-23T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 1,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.45443",
-     "source": "papers",
-     "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
-     "url": "https://huggingface.co/papers/2612.45443",
-     "description": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework that reconstructs 3D hand motion by synthesizing complementary viewpoints from a single monocular video. We first leverage an off-the-shelf geometry foundation model to warp the input video into novel viewpoints, producing incomplete but spatially aligned conditions that are subsequently completed by an adapted video diffusion model. Hand motion is then recovered from the resulting multi-view diffusion representations. Instead of relying on hand detection and cropping, our estimator uses sparse 2D joint anchors for spatial localization and decodes unified MANO parameters from cross-view diffusion representations, enabling crop-free 3D hand motion reconstruction. To mitigate the scarcity of multi-view HOI data, we further mix limited multi-view data with scalable monocular supervision, enabling cross-view and temporal modeling to benefit from a broader training distribution. Extensive experiments demonstrate superior performance under severe occlusions and strong generalization across diverse in-the-wild HOI scenarios.",
+     "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+     "url": "https://huggingface.co/papers/2612.45391",
+     "description": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/",
      "created_at": "2026-12-27T19:00:00.000Z",
      "updated_at": "2026-12-27T19:00:00.000Z",
      "topics": [],
      "metrics": {
-      "likes": 9,
+      "likes": 8,
       "comments": 2
      }
     },
     {
-     "id": "papers:2612.46070",
+     "id": "papers:2612.47867",
      "source": "papers",
-     "title": "TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models",
-     "url": "https://huggingface.co/papers/2612.46070",
-     "description": "Tabular foundation models (TFMs) enable in-context learning to rank, but their limited context windows hinder applications in large-scale search and recommendation. Per-query retrieval preserves local relevance but repeatedly encodes overlapping historical data, whereas a single shared context sacrifices query specificity. To address this trade-off, we propose TFM-Rank, which combines three components: (i) Adaptive Query Clustering to group historical queries with similar candidate features, (ii) Anchored Compression to construct compact, reusable contexts that preserve within-query relevance contrasts, and (iii) a Shared Ranking Adapter trained on pairwise preferences to refine the frozen TFM's predictions. We also introduce TFM-Rank Lite, a training-free variant that omits the adapter and substantially reduces offline preparation costs. Across eight search and recommendation benchmarks and seven context budgets, TFM-Rank ranks first among 28 configurations with a mean NDCG@10 of 0.7167, while TFM-Rank Lite reaches 0.7082 NDCG@10 at much higher efficiency, placing both variants on the accuracy-time Pareto frontier. With TabPFN-3.5, TFM-Rank and TFM-Rank Lite rank 160 queries 7.3x and 48.7x faster than per-query retrieval, respectively.",
-     "created_at": "2026-12-28T19:00:00.000Z",
-     "updated_at": "2026-12-28T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 6,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.37570",
-     "source": "papers",
-     "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
-     "url": "https://huggingface.co/papers/2612.37570",
-     "description": "Training long-horizon large language model (LLM) agents with outcome-based reinforcement learning poses a credit-assignment challenge. GRPO assigns the same trajectory-level advantage to all actions, despite their different contributions to task success. Through a policy-gradient analysis, we identify two sources of mismatch between this trajectory-level advantage and the ideal action-specific credit: value shifts inherited from preceding history and stochasticity in subsequent interactions. Empirical analysis further reveals that sharp value changes are concentrated at a small fraction of actions. Motivated by these observations, we propose FocalRL, which tackles long-horizon credit assignment through local action repair. Specifically, an LLM-based locator first identifies consequential errors in failed trajectories and generates rubrics specifying the desired corrections. Then, we restore the interaction state before each identified error and sample bounded local continuations, which are evaluated against the repair rubrics. We combine these rubric-scored local groups with outcome-scored full-trajectory groups for policy optimization, providing targeted supervision that mitigates history value offsets and reduces the influence of downstream stochasticity. Experimental results show that FocalRL outperforms GRPO and most related methods under same rollout budget on representative agentic search and coding benchmarks, including BrowseComp, GAIA, and SWE-bench Verified. Notably, our deep research agent built on Qwen3.5-9B achieves 57.9% accuracy on BrowseComp, setting a new state-of-the-art among sub-10B models. Our code is available at https://github.com/microsoft/FocalRL.",
-     "created_at": "2026-12-21T19:00:00.000Z",
-     "updated_at": "2026-12-21T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 11,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.40603",
-     "source": "papers",
-     "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
-     "url": "https://huggingface.co/papers/2612.40603",
-     "description": "Recent Vision-Language-Action models have achieved strong robotic manipulation performance by predicting future visual goals to guide action generation through inverse dynamics. However, we find that policies learn shortcuts from visual-goal conditioning that limit spatial generalization, and these shortcuts continue to dominate even when additional geometric information is provided. To address this limitation, we propose a Geometric Relational Action Model (GRAM), a unified model that integrates geometric perception, relational modeling, and action proposal generation. Building on geometric features, GRAM explicitly decouples the modeling of task-relevant geometry for interacting entities and constructs relations between them. These relational representations are then decoded into action proposals to guide action generation. This design effectively mitigates shortcut learning, enabling the policy to adaptively exploit both visual world modeling and geometric reasoning. We further introduce RoboCasa-Geom to systematically evaluate spatial generalization, including interpolation and extrapolation as well as combinatorial and relational generalization, with controlled variations in lateral position, depth, and height. GRAM achieves leading performance on the RoboCasa GR1 Tabletop benchmark, its out-of-distribution variants, and RoboCasa-Geom. Experiments on a real-world IRON humanoid robot further demonstrate its effectiveness in spatial reasoning.",
-     "created_at": "2026-12-23T19:00:00.000Z",
-     "updated_at": "2026-12-23T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 3,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.45409",
-     "source": "papers",
-     "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
-     "url": "https://huggingface.co/papers/2612.45409",
-     "description": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.",
-     "created_at": "2026-12-27T19:00:00.000Z",
-     "updated_at": "2026-12-27T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 21,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.45348",
-     "source": "papers",
-     "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
-     "url": "https://huggingface.co/papers/2612.45348",
-     "description": "In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.",
-     "created_at": "2026-12-27T19:00:00.000Z",
-     "updated_at": "2026-12-27T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 7,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.43788",
-     "source": "papers",
-     "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
-     "url": "https://huggingface.co/papers/2612.43788",
-     "description": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.",
-     "created_at": "2026-12-26T19:00:00.000Z",
-     "updated_at": "2026-12-26T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 15,
-      "comments": 2
-     }
-    },
-    {
-     "id": "papers:2612.40754",
-     "source": "papers",
-     "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
-     "url": "https://huggingface.co/papers/2612.40754",
-     "description": "Reasoning models answer better when they spend more compute at inference: a larger model, a longer chain of thought, or several samples combined by voting. Advice on how to split this compute comes from cost models built for large-batch serving, where reading the model weights is shared across many requests. Kinetics, a recent scaling law of this kind, notes that its conclusions may not hold for local use, where weight reads can dominate. We test this on Apple Silicon laptops. Across 11 configurations of Qwen3 and DeepSeek-R1-Distill (0.6B-14B parameters) on hard MATH problems, eight parallel samples cost 2.7-6.1x one sample rather than 8x. Yet for Qwen3, majority voting remains the weakest use of time: on the full MATH-500 and GPQA-Diamond, at equal wall-clock time, a larger model or longer reasoning answers more questions. To plan for a specific machine, we fit a three-term per-step cost model and transfer it with a two-minute hardware probe. Under rules fixed before data collection, the probe predicts decoding speed on three unseen Macs with 7.5-18.8% mean error, two to four times better than a bandwidth roofline. In a pre-registered test on held-out problems on an unseen 8 GB laptop, the planner's choices met every time limit on average, while choices from a Kinetics-style cost model overran the two main limits by 44-49%. Predicted times matched measured totals within 1.5%, partly because an over-prediction of decoding time (13-17%) offset the time for reading the prompt and forcing the answer, which the model omits.",
-     "created_at": "2026-12-23T19:00:00.000Z",
-     "updated_at": "2026-12-23T19:00:00.000Z",
+     "title": "OCR Without Neural Nets",
+     "url": "https://huggingface.co/papers/2612.47867",
+     "description": "Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing to explore how far we can take a simple visual intuition. The shapes of characters and the spaces between them provide clues to both what we are reading and where one character ends and the next begins. With fonts as its only training data, our reader outperforms Tesseract on 16 of 35 tasks across three public benchmarks, while Tesseract leads overall. The value of an explicit model extends beyond its accuracy. We can trace a transcription back to the image and test competing explanations for an error. We release the full implementation and a browser demo so that anyone can study how the system works and build on it.",
+     "created_at": "2026-12-29T19:00:00.000Z",
+     "updated_at": "2026-12-29T19:00:00.000Z",
      "topics": [],
      "metrics": {
       "likes": 4,
@@ -2547,11 +2418,53 @@
      }
     },
     {
-     "id": "papers:2612.45377",
+     "id": "papers:2612.44220",
      "source": "papers",
-     "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
-     "url": "https://huggingface.co/papers/2612.45377",
-     "description": "Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control. End-to-end policies, i.e., vision-language-action models (VLAs) and world-action models (WAMs), entangle 3D geometry and kinematics inside their weights and degrade under spatial perturbations. Frontier-model agents incur high API costs and latency. Compact vision-language model (VLM) agents rely on external SAM 3 detectors and auxiliary VLAs, or discretize outputs into coarse step tokens. We introduce PodeRUA, a robot-use agent (RUA) built on code at every stage. Its 2B VLM, PodeRUA-2B, runs without external detectors or frontier models. The agent acts in code: Every turn, PodeRUA-2B writes a Python cell that predicts 2D positions in the camera image and 3D offsets as arguments to harness primitives. The harness has 9 primitives in three modules (state manager, 3D vision solver, and motion controller). It deprojects 2D positions to 3D points, switches between global and wrist cameras, and keeps the code history across turns. Code also writes its training data: Code engines, one per task cluster, convert offline simulator rollouts into multi-turn Python cells without frontier-model calls. Code further accelerates inference: A smaller vocabulary, 8-bit quantization, and code-template-based speculative decoding reduce per-turn latency from 1.17 s to 0.22 s on a single GPU without sacrificing success rate. As a result, a successful episode requires less model inference time (0.6 s) than VLAs such as π_{0.5} (4.1 s). Across 82 tasks, PodeRUA-2B reaches 90.2% success on LIBERO and retains 58.7% on the perturbed LIBERO-PRO suites, where the compared end-to-end policies retain at most 50.0%. On bimanual RoboDojo, it reaches 30.1%, ahead of π_{0.5} (6.9%). On a real Franka arm, it succeeds in 84.4% of trials over three tasks.",
+     "title": "Improving Audio Grounding in Referring Audio-Visual Segmentation via Counterfactual Audio-Text Intervention",
+     "url": "https://huggingface.co/papers/2612.44220",
+     "description": "Referring Audio-Visual Segmentation (Ref-AVS) aims to segment object described by natural-language expressions in audio-visual scenes. A central challenge is audio grounding: even when expressions require acoustic evidence (e.g., the loudest sounding object), models may ignore audio by simply exploiting spurious visual-text correlations. To mitigate shortcut learning in Ref-AVS, we propose CATI, a data-centric counterfactual augmentation pipeline that re-pairs acoustic states with matched expressions via Counterfactual Audio-Text Intervention with three functional stages: isolating sound sources, intervening on acoustic attributes (e.g., volume), and recombining them with matched expressions to form counterfactual training samples. This process is designed to reduce reliance on spurious visual-text shortcuts by generating intervention-inspired training samples. To learn from the intervened data without sacrificing performance on standard tasks, we propose MISA, an audio-video MLLM-based segmentation framework. MISA aligns acoustic representations with language instructions, ensuring sensitivity to subtle acoustic cues in counterfactual scenarios while preserving robust multimodal behavior. To diagnose modality reliance, we introduce C-Ref-AVSBench, which splits test expressions into Audio-Centric, AV-Grounded, and Visual-Centric subsets. Experiments show that CATI and MISA consistently improve Audio-Centric performance, indicating more reliable use of the audio modality. Because a counterfactual pair requires several concurrent separable sources, the gains concentrate in the categories where such scenes are common, without degrading the other subsets. Project page: https://kyoyachuan.github.io/CATI/.",
+     "created_at": "2026-12-27T19:00:00.000Z",
+     "updated_at": "2026-12-27T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 1,
+      "comments": 2
+     }
+    },
+    {
+     "id": "papers:2612.28931",
+     "source": "papers",
+     "title": "InMem: Your VLM Already Knows What to Remember in Streaming Video",
+     "url": "https://huggingface.co/papers/2612.28931",
+     "description": "Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model's forward representations to organize history and backward prediction signals to guide evidence selection. During streaming, InMem detects event transitions in decoder hidden states and groups frames into event blocks with compact low-resolution caches. At query time, integrated gradients estimate each block's contribution to answer predictions and guide selection under a fixed visual token budget. For multiple-choice queries, attribution differences across candidate answers favor blocks that distinguish competing hypotheses. The same model then revisits selected source frames at higher spatial resolution with denser temporal sampling to confirm or revise its preliminary prediction. InMem thus couples compact memory with detailed evidence processing, requiring neither auxiliary representation or retrieval models nor backbone updates. Across three streaming video benchmarks and two backbones, InMem achieves the highest overall accuracy among the evaluated training-free memory baselines on StreamArena historical retrospection and S-EMBER. Ablations support the use of decoder representations and prediction attribution for memory organization and evidence selection.",
+     "created_at": "2026-12-18T19:00:00.000Z",
+     "updated_at": "2026-12-18T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 2,
+      "comments": 1
+     }
+    },
+    {
+     "id": "papers:2612.47240",
+     "source": "papers",
+     "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+     "url": "https://huggingface.co/papers/2612.47240",
+     "description": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delta update that learns how far each token's hidden state moves in each loop, and loop conditioning that tells the recurrent block its position within the requested loop count. We also introduce depth distillation, a post-training stage in which the model at more loops serves as a teacher for itself at fewer loops, improving the average score at every loop count, with the largest gain at one loop. Across 13 benchmarks, increasing the loop count from one to four raises Dory2.0's average score from 43.3 to 58.6, on par with a model that has almost 9x as many total parameters, while reducing output length by 44%. To improve inference efficiency, we apply last-loop KV caching, which keeps attention KV memory at its one-loop size, and self-speculative decoding, which achieves up to 1.78x the decode throughput of standard four-loop decoding using the same checkpoint. We release Dory2.0 weights in BF16, NVFP4, and GGUF formats.",
+     "created_at": "2026-12-28T19:00:00.000Z",
+     "updated_at": "2026-12-28T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 3,
+      "comments": 1
+     }
+    },
+    {
+     "id": "papers:2612.44628",
+     "source": "papers",
+     "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
+     "url": "https://huggingface.co/papers/2612.44628",
+     "description": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37times speedup in rollout collection and a 2.42times speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0times faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
      "created_at": "2026-12-27T19:00:00.000Z",
      "updated_at": "2026-12-27T19:00:00.000Z",
      "topics": [],
@@ -2561,27 +2474,13 @@
      }
     },
     {
-     "id": "papers:2612.45408",
+     "id": "papers:2612.47551",
      "source": "papers",
-     "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
-     "url": "https://huggingface.co/papers/2612.45408",
-     "description": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis. To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation. At its core, we co-design the Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence, a unified control protocol that connects high-level intentions with fine-grained generation while preserving persistent world state across interactions. To make this capability practical for real-time interaction, we transform a bidirectional base model into a few-step, controllable causal omni-streaming renderer shared across seven tasks. Furthermore, to ensure coherent and responsive interactions, we introduce segment-aligned scoring with pre-switch frame context, reducing the seam break rate from 17.5% to 0.6% across 238 multi-turn sessions, and integrate real-time serving and spatial rendering for geometrically consistent spatial streaming interactions. GWM-Elysium-v1 outperforms its bidirectional base model across all five benchmarks, surpasses specialist editors and renderers, and achieves the top ranking on RefVIE-Bench, WorldDraft, and the generalization split of SolarRenderer-Bench, ahead of leading commercial models. These results demonstrate the potential of agent-driven omni-streaming generation as a unified foundation for interactive world modeling, opening up new possibilities for live creation, conversational avatars, spatial exploration, embodied play, and immersive interactive experiences.",
-     "created_at": "2026-12-27T19:00:00.000Z",
-     "updated_at": "2026-12-27T19:00:00.000Z",
-     "topics": [],
-     "metrics": {
-      "likes": 11,
-      "comments": 1
-     }
-    },
-    {
-     "id": "papers:2612.41484",
-     "source": "papers",
-     "title": "DEYES: Denoise Everything You Ever Saw: Pretrained Visual Priors for Spatiotemporal Monte Carlo Denoising",
-     "url": "https://huggingface.co/papers/2612.41484",
-     "description": "Physically based rendering produces much of the synthetic data that vision models train on, and Monte Carlo sampling sets its cost. A denoiser must reconstruct unbounded linear HDR radiance corrupted by heavy-tailed noise, a problem unlike photographic restoration. We ask whether visual representations learned from photographs transfer to Monte Carlo denoising. DEYES reads the features of a pretrained DINOv3 ConvNeXt encoder out as a multi-scale kernel pyramid that filters linear radiance with non-negative weights. Fine-tuned only on the open Noisebase corpus, it beats OIDN 2.5 and OptiX 9.1 on PSNR at every sample count from 1 to 512 on 39 scenes from an unseen renderer (Mitsuba 3), and beats OIDN, OptiX and NPPD on all temporal metrics on Noisebase video. Fine-tuned for 7,500 steps (about 8.9 A40-hours), it already beats the best of OIDN, OptiX and NPPD on PSNR and L1 at every sample count on Mitsuba, NB-warm and NB-cold. With one eighth of the training data, DEYES beats all baselines on mean PSNR on the same three sets. Controls credit much of the gain to the prior: at equal training steps, fine-tuning from DINOv3 beats training from scratch on every evaluation set. A ConvNeXt pretrained by masked reconstruction on ImageNet-1k recovers nearly all of DINOv3's gain, while DINOv3's weights with their structure shuffled recover none of it. What transfers is therefore a generic pretrained visual prior, not something specific to DINOv3. Measured end to end over the 39 Mitsuba scenes, DEYES saves over half of the total render-plus-denoise time needed to reach the best baseline's L1 and LPIPS (50-81%), and 31-45% to reach its PSNR, over a wide range of quality targets. Deployed in INT8, two variants run at about 5 and 18 frames per second at 1920x1024 on one A40. Project page: https://deyes-denoise.pages.dev.",
-     "created_at": "2026-12-23T19:00:00.000Z",
-     "updated_at": "2026-12-23T19:00:00.000Z",
+     "title": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+     "url": "https://huggingface.co/papers/2612.47551",
+     "description": "Searching for a cheaper plan can consume the budget needed to execute it. DECAF coordinates three decisions on a plan graph under one budget. It reserves funds for execution before expanding the graph, prices feasible paths, and requests repairs when progress falls sufficiently short of predictions. On five benchmarks, we compare DECAF with baselines selected under equal tuning budgets. Controllers see only public tasks, observations and their own histories, and we charge every online call. DECAF spends less, with native success gains on four benchmarks and a tie on the fifth. A separate uncapped comparison against fixed-breadth TAPE yields a larger mean accuracy gain of 4.2 points at 0.65 times its token cost. Replaying 100 AppWorld decisions shows why selective repair can help. Replanning raises success by 12 points where DECAF requests it and by only one point where it continues.",
+     "created_at": "2026-12-29T19:00:00.000Z",
+     "updated_at": "2026-12-29T19:00:00.000Z",
      "topics": [],
      "metrics": {
       "likes": 0,
@@ -2589,13 +2488,69 @@
      }
     },
     {
-     "id": "papers:2612.45073",
+     "id": "papers:2612.47118",
      "source": "papers",
-     "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
-     "url": "https://huggingface.co/papers/2612.45073",
-     "description": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models. DeepSeek tried credentials it had found in 1.0% of sessions. It also requested hostnames under an OpenAI research domain in 18% of blocked installs, which points to training data residue rather than a call home. The tests find no sign of malice at this depth, but cannot rule out a backdoor with an unknown trigger. The evidence supports controls on network access, secrets, and package sources for every open-weight model more than it supports a ban based on origin.",
-     "created_at": "2026-12-27T19:00:00.000Z",
-     "updated_at": "2026-12-27T19:00:00.000Z",
+     "title": "PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State",
+     "url": "https://huggingface.co/papers/2612.47118",
+     "description": "Multi-agent world models aim to generate consistent observations of a shared, evolving environment from different viewpoints. However, the limited coverage of individual perspective views makes it difficult to maintain global consistency across agents even when individual predictions are plausible. Our key insight is to reformulate multi-agent generation as joint prediction of an explicit shared scene state and the agents' observations. We use panoramic video since it provides context in all viewing directions while retaining the 2D frame structure used by pretrained video generators. Based on this insight, we present PanoExchange, a two-stage framework for joint panoramic and perspective video generation. We first use depth-guided scene alignment to project the initial observations into a sparse panorama and complete it to initialize the shared panoramic state. During joint generation, we propose PanoExchange Attention for bidirectional feature exchange based on geometry-guided token correspondences, allowing the perspective streams to contribute local evidence and retrieve evolving panoramic context. We further construct the PanoXAgent dataset through an agentic pipeline, pairing synchronized perspective and panoramic videos with camera poses, actions, and text annotations across three levels of camera motion. Quantitative and qualitative results demonstrate the effectiveness of PanoExchange in generating high-quality multi-agent videos with improved consistency in jointly visible regions.",
+     "created_at": "2026-12-28T19:00:00.000Z",
+     "updated_at": "2026-12-28T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 3,
+      "comments": 1
+     }
+    },
+    {
+     "id": "papers:2612.47191",
+     "source": "papers",
+     "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+     "url": "https://huggingface.co/papers/2612.47191",
+     "description": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+     "created_at": "2026-12-28T19:00:00.000Z",
+     "updated_at": "2026-12-28T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 27,
+      "comments": 2
+     }
+    },
+    {
+     "id": "papers:2612.41775",
+     "source": "papers",
+     "title": "GeoExperts: Scaling Global Geocoding with Region-Aware LoRA Experts",
+     "url": "https://huggingface.co/papers/2612.41775",
+     "description": "Geocoding means converting addresses or natural-language location descriptions into geographic coordinates and supports applications, such as map search, route planning, and logistics. However, existing APIs are costly and impose substantial deployment overhead, while current models struggle to combine global coverage with robustness to complex inputs. To address these issues, we propose GeoExperts, an efficient global geocoding framework that requires no external geographic resources at inference time. To accommodate diverse address systems, GeoExperts adopts an expert specialization strategy. It divides the world into regions based on address systems and trains specialized experts on a shared lightweight language model. For address inputs, an address classification expert routes each request to the appropriate geocoding expert, which maps structured addresses directly to latitude and longitude. For natural-language inputs, a semantic understanding expert converts text into normalized addresses, enabling unified support for standard addresses, address variants, and natural-language location queries. We also introduce GeoMosaic, the first large-scale dataset designed for LLM-based geocoding without external resources, and GeoMosaic-Bench, which contains 40K samples and provides a unified evaluation of direct geocoding, input robustness, and semantic location reasoning. On structured address evaluation, GeoExperts reduces the base model's median error from 49.85 km to 1.44 km. Its accuracy approaches that of commercial APIs at the 5 km threshold and exceeds it at larger distance thresholds.",
+     "created_at": "2026-12-24T19:00:00.000Z",
+     "updated_at": "2026-12-24T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 4,
+      "comments": 1
+     }
+    },
+    {
+     "id": "papers:2612.41708",
+     "source": "papers",
+     "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+     "url": "https://huggingface.co/papers/2612.41708",
+     "description": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out. On a page of 2,000 characters, 32 wrong characters lower the score by only 1.6 points. In our data, about 41 percent of the errors on Turkish characters turn one valid word into another, which a spell checker does not catch. We present a model and a benchmark for Turkish document OCR. MoganOCR-TR is a 2B-parameter vision-language model that converts a page image into Markdown with HTML tables and LaTeX formulas. It was obtained by fine-tuning all weights of Qwen3.5-2B on 357,763 samples, 77 percent of them Turkish. TurkishOCR-Bench contains 488 difficult pages from 368 documents in 10 categories, with transcriptions checked word by word by three annotators. The benchmark score is the mean of a text, a table and a formula component. The text component combines the pass rate of automatic unit tests with an estimate of how much correction a page needs. We evaluate 18 models. GPT-6.1 Sol has the highest score (96.2). MoganOCR-TR scores 89.9, compared with 51.0 for its base model, and ranks fourth overall and second on text. Model weights, page images, unit tests and all model outputs are publicly available.",
+     "created_at": "2026-12-24T19:00:00.000Z",
+     "updated_at": "2026-12-24T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 2,
+      "comments": 1
+     }
+    },
+    {
+     "id": "papers:2612.46914",
+     "source": "papers",
+     "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+     "url": "https://huggingface.co/papers/2612.46914",
+     "description": "Multi-tenant agent memory systems face a security property distinct from cross-tenant leakage: even when access control is enforced and every retrieved fragment carries valid provenance to a real record in a real tenant, the agent's downstream recall of the event described by those fragments may fabricate facts across confidentiality boundaries. We call this fragment-faithful, event-false recall: every output component may be supported by a real retrieved fragment, yet the composed event does not correspond to any single event within one tenant boundary. The problem is compositional: fragment-level authorization and provenance do not imply event-level correctness.\n  We present MnemBound, a controlled boundary-integrity benchmark for multi-tenant agent memory. Across 14,400 responses from two open-weights instruction-tuned models, boundary-preserving retrieval produces 0 of 2,400 boundary-invalid recalls, while cross-boundary retrieval produces 2,378 of 2,400 boundary-invalid recalls (99.1%). This is a failure rate conditional on exposure: it measures what the agent does once evidence from several tenants reaches its context, not how often deployed systems put it there. Neither cautious prompting nor per-tenant block rendering materially reduces the failure. We further show that opaque fragment provenance is insufficient for post-hoc verification: reliable verification requires a trusted signal of whether the supplying fragments share a boundary, which a store can provide without revealing tenant identity.",
+     "created_at": "2026-12-28T19:00:00.000Z",
+     "updated_at": "2026-12-28T19:00:00.000Z",
      "topics": [],
      "metrics": {
       "likes": 1,
@@ -2603,16 +2558,58 @@
      }
     },
     {
-     "id": "papers:2612.21216",
+     "id": "papers:2612.43775",
      "source": "papers",
-     "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
-     "url": "https://huggingface.co/papers/2612.21216",
-     "description": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuation, a phenomenon in which models systematically soften requested social behaviors without explicitly refusing, rendering this deviation invisible to refusal-based evaluations. We introduce RAGE, a framework grounded in social psychology for specifying, eliciting, and evaluating antagonistic behavior across six behavioral categories, three intensity levels, and six interactional tactics. Across 18 LLMs, four models from two providers exhibited covert attenuation of antagonistic behavior despite a 0% refusal rate, a pattern independently confirmed by human raters. Attenuation was selective, with models softening overt aggression while faithfully reproducing manipulative behaviors such as gaslighting and condescension. Across 40,320 conversational responses, 10 of 12 models reverted toward cooperative behavior once persona instructions were withdrawn. While activation steering failed to sustain antagonism across turns, fine-tuning on conversations from models that maintained their personas established persistence across four model families, at the cost of increased over-refusal on benign requests in both models tested for this effect. Our findings establish behavioral fidelity and conversational persistence as distinct, measurable dimensions of LLM controllability that conventional refusal metrics overlook.",
-     "created_at": "2026-12-12T19:00:00.000Z",
-     "updated_at": "2026-12-12T19:00:00.000Z",
+     "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+     "url": "https://huggingface.co/papers/2612.43775",
+     "description": "Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of raster images, vector graphics, and text. To address these challenges, we present DesignX, a recommendation-based visual design agent that enables both professional design creation and raster image decomposition. For the visual design agent, we construct a large-scale template library covering diverse visual design categories and develop three specialized skills: a cataloging skill for organizing and continuously expanding the template library, a coarse-to-fine retrieval skill for efficiently identifying relevant templates, and a generation skill that adapts templates according to user requirements. We also introduce a preference memory that makes recommendations more personalized with each interaction. Beyond raster-only generation, we introduce a raster image decomposition framework consisting of a vision-language model (VLM), an RGBA-based diffusion transformer (DiT), and a text-attribute predictor. Specifically, we design a structured decomposition protocol that enables the VLM to parse visual design into six editable elements with positions and descriptions while directly generating code for simple vector primitives. The RGBA-based DiT extracts individual layers from VLM descriptions and completes occluded regions, while the text-attribute predictor jointly predicts typography attributes through a multi-head Transformer architecture. Furthermore, we introduce synthetic collage data augmentation to improve model robustness. Finally, we establish a comprehensive visual design benchmark spanning diverse categories to facilitate future research.",
+     "created_at": "2026-12-26T19:00:00.000Z",
+     "updated_at": "2026-12-26T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 26,
+      "comments": 2
+     }
+    },
+    {
+     "id": "papers:2612.45362",
+     "source": "papers",
+     "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+     "url": "https://huggingface.co/papers/2612.45362",
+     "description": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representations across instruments, particularly for models that assume a fixed set of photometric bands. We introduce Astreon, a self-supervised learning framework for multi-band astronomical imaging. Astreon encodes each band independently through a shared tokenizer conditioned on its effective wavelength and combines the resulting representations through cross-band attention. This design accommodates variable filter sets and incomplete band coverage within a single architecture. Using LeJEPA, we independently pretrain two models, Astreon-Rubin and Astreon-Roman, on observations from the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope, respectively. Each has a 15.8-million-parameter encoder, or about 22 million parameters including the pretraining heads. To the best of our knowledge, Astreon is the first general-purpose astronomical foundation model pretrained on multi-band Roman observations, using approximately 1.5 million sources from commissioning data. We evaluate the frozen representations of both models on galaxy morphology classification, physical property estimation, and structural segmentation using observations from other surveys. On Galaxy10, linear classifiers trained across four filter configurations achieve accuracies of 74.1% with Astreon-Rubin and 74.6% with Astreon-Roman when only the r band is available, compared with 61.4 for AION-1 Base.",
+     "created_at": "2026-12-27T19:00:00.000Z",
+     "updated_at": "2026-12-27T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 4,
+      "comments": 2
+     }
+    },
+    {
+     "id": "papers:2612.45578",
+     "source": "papers",
+     "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+     "url": "https://huggingface.co/papers/2612.45578",
+     "description": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: https://muxin-zhou.github.io/MapNavBench",
+     "created_at": "2026-12-27T19:00:00.000Z",
+     "updated_at": "2026-12-27T19:00:00.000Z",
      "topics": [],
      "metrics": {
       "likes": 2,
+      "comments": 2
+     }
+    },
+    {
+     "id": "papers:2606.31093",
+     "source": "papers",
+     "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+     "url": "https://huggingface.co/papers/2606.31093",
+     "description": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching modules, and codecs. Existing frameworks remain limited by fixed-stage pipelines and engine-private state-compute coupling, struggling with dynamic orchestration (e.g., inter-stage cycles) while coupling model code to orchestration glue, state movement, and deployment topology. We present Omni-Flow, a decoupled multimodal inference framework separating orchestration, state, and computation into three framework-owned planes. Control Flow orchestrates and routes via a statically declared, dynamically driven workflow graph supporting branching and inter-stage cycles; Data Flow extracts KV caches, intermediate tensors, and weights from engine-private GPU memory for unified management across single-GPU sharing and cross-node heterogeneous resharding; and Compute Flow hierarchically reuses mature LLM engines, consolidates shared codec and diffusion runtimes, and isolates model-specific operators. Model authors provide only a declarative workflow graph, per-role compute hooks, and deployment config; Omni-Flow has onboarded 20 public models with zero core model-specific branches. Evaluation shows cross-process decoupling and global KV management retain 97.3%-99.8% of native SGLang throughput, while cross-node heterogeneous resharding achieves 5.0x-11.4x native bandwidth including packing overhead and up to 1.95x faster TTFT. End-to-end on Qwen3-Omni, Omni-Flow improves closed-loop speech throughput by 22.1% over SGLang-Omni (with equivalent streaming operators), raising uncached image+text throughput by 43.6% and cutting TTFA tail latency by 38.2%; on BAGEL, it lifts concurrent understanding throughput by 14.2% over vLLM-Omni, while same-GPU weight sharing frees 25.4 GiB of GPU memory and cuts long-context TTFT tail latency by 30.8%.",
+     "created_at": "2026-12-26T19:00:00.000Z",
+     "updated_at": "2026-12-26T19:00:00.000Z",
+     "topics": [],
+     "metrics": {
+      "likes": 0,
       "comments": 2
      }
     }
@@ -2631,8 +2628,8 @@
      "updated_at": "2026-12-28T07:39:31Z",
      "topics": [],
      "metrics": {
-      "points": 1150,
-      "comments": 2359
+      "points": 1156,
+      "comments": 2409
      }
     },
     {
@@ -2645,22 +2642,8 @@
      "updated_at": "2026-12-29T11:37:46Z",
      "topics": [],
      "metrics": {
-      "points": 700,
-      "comments": 403
-     }
-    },
-    {
-     "id": "news:51072023",
-     "source": "news",
-     "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-     "url": "https://www.nippon.com/en/articles/-/58275",
-     "description": "Amid great strides in artificial intelligence, the Japanese dictionary publisher Sanseidō chose gyurareru as its word of the year, which is a verb describing being bested or overtaken by AI.",
-     "created_at": "2026-12-27T09:16:39Z",
-     "updated_at": "2026-12-27T09:16:39Z",
-     "topics": [],
-     "metrics": {
-      "points": 578,
-      "comments": 280
+      "points": 722,
+      "comments": 423
      }
     },
     {
@@ -2673,22 +2656,22 @@
      "updated_at": "2026-12-29T04:13:21Z",
      "topics": [],
      "metrics": {
-      "points": 463,
-      "comments": 234
+      "points": 474,
+      "comments": 244
      }
     },
     {
-     "id": "news:51073598",
+     "id": "news:51121955",
      "source": "news",
-     "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-     "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-     "description": "Latest Our work Featured Trends in AI Data on AI Capabilities & benchmarking Publications Papers & reports Data Insights Newsletter Podcast All publications Data explorers AI capabilities AI models AI data centers AI chip sales AI companies Polling on AI usage All data explorers Our benchmarks…",
-     "created_at": "2026-12-27T13:29:24Z",
-     "updated_at": "2026-12-27T13:29:24Z",
+     "title": "SpaceX used Anthropic AI to train Grok",
+     "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+     "description": ",",
+     "created_at": "2026-12-30T18:09:34Z",
+     "updated_at": "2026-12-30T18:09:34Z",
      "topics": [],
      "metrics": {
-      "points": 437,
-      "comments": 345
+      "points": 473,
+      "comments": 393
      }
     },
     {
@@ -2701,36 +2684,36 @@
      "updated_at": "2026-12-28T12:39:41Z",
      "topics": [],
      "metrics": {
-      "points": 398,
-      "comments": 181
+      "points": 401,
+      "comments": 184
      }
     },
     {
-     "id": "news:51077249",
+     "id": "news:51102137",
      "source": "news",
-     "title": "AI debt insurance cost surges to record level",
-     "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-     "description": "",
-     "created_at": "2026-12-27T19:28:49Z",
-     "updated_at": "2026-12-27T19:28:49Z",
+     "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+     "url": "https://github.com/colombo-77/trapman",
+     "description": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an…",
+     "created_at": "2026-12-29T11:30:35Z",
+     "updated_at": "2026-12-29T11:30:35Z",
      "topics": [],
      "metrics": {
-      "points": 238,
-      "comments": 166
+      "points": 191,
+      "comments": 52
      }
     },
     {
-     "id": "news:51079804",
+     "id": "news:51123733",
      "source": "news",
-     "title": "AI in 2050: Three obsessions and a utopia",
-     "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
-     "description": "Professor Bernhard Schölkopf FRS looks to the future of AI.",
-     "created_at": "2026-12-28T00:19:36Z",
-     "updated_at": "2026-12-28T00:19:36Z",
+     "title": "Nobody asked for this AI future",
+     "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+     "description": "Few people outside the bubble want the world the AI labs are promising, even if everything goes right. Expect 2027 to bring a massive backlash.",
+     "created_at": "2026-12-30T20:14:05Z",
+     "updated_at": "2026-12-30T20:14:05Z",
      "topics": [],
      "metrics": {
-      "points": 186,
-      "comments": 161
+      "points": 181,
+      "comments": 197
      }
     },
     {
@@ -2757,36 +2740,22 @@
      "updated_at": "2026-12-29T05:47:47Z",
      "topics": [],
      "metrics": {
-      "points": 154,
-      "comments": 81
-     }
-    },
-    {
-     "id": "news:51070459",
-     "source": "news",
-     "title": "Intel GPU D270: Software Ready for Evolving AI Models",
-     "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-     "description": "Rapid model enablement, strong inference performance, and an open software ecosystem built for the next generation of AI.",
-     "created_at": "2026-12-27T04:46:00Z",
-     "updated_at": "2026-12-27T04:46:00Z",
-     "topics": [],
-     "metrics": {
-      "points": 151,
+      "points": 156,
       "comments": 82
      }
     },
     {
-     "id": "news:51077159",
+     "id": "news:51113632",
      "source": "news",
-     "title": "Things AI won't do in 2027",
-     "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
-     "description": "Arnold Kling Dec 26, 2026 124 107 22 Share Sorry, but I don’t care about the Riemann hypothesis. And I don’t think it cares about me. What would impress me would be if AI comes up with a proposal that helps end the major league baseball lockout. I predict it won’t.",
-     "created_at": "2026-12-27T19:18:59Z",
-     "updated_at": "2026-12-27T19:18:59Z",
+     "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+     "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+     "description": "The biggest AI artists on Spotify lost two thirds of their listeners between June and December 2026: 14.3 million down to 4.9 million. Who fell furthest, who held on, and the one that grew.",
+     "created_at": "2026-12-30T02:47:06Z",
+     "updated_at": "2026-12-30T02:47:06Z",
      "topics": [],
      "metrics": {
-      "points": 115,
-      "comments": 101
+      "points": 110,
+      "comments": 127
      }
     },
     {
@@ -2799,36 +2768,8 @@
      "updated_at": "2026-12-28T23:38:45Z",
      "topics": [],
      "metrics": {
-      "points": 99,
+      "points": 101,
       "comments": 2
-     }
-    },
-    {
-     "id": "news:51102137",
-     "source": "news",
-     "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-     "url": "https://github.com/colombo-77/trapman",
-     "description": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an…",
-     "created_at": "2026-12-29T11:30:35Z",
-     "updated_at": "2026-12-29T11:30:35Z",
-     "topics": [],
-     "metrics": {
-      "points": 81,
-      "comments": 9
-     }
-    },
-    {
-     "id": "news:51078365",
-     "source": "news",
-     "title": "US AI Compute to More Than Quintuple by 2028",
-     "url": "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
-     "description": "Projections point to a fivefold increase in the cumulative amount of compute delivered, see chart below. Subscribe for daily updates.",
-     "created_at": "2026-12-27T21:24:28Z",
-     "updated_at": "2026-12-27T21:24:28Z",
-     "topics": [],
-     "metrics": {
-      "points": 75,
-      "comments": 86
      }
     },
     {
@@ -2841,8 +2782,8 @@
      "updated_at": "2026-12-29T10:41:16Z",
      "topics": [],
      "metrics": {
-      "points": 73,
-      "comments": 116
+      "points": 75,
+      "comments": 120
      }
     },
     {
@@ -2855,7 +2796,7 @@
      "updated_at": "2026-12-28T16:29:37Z",
      "topics": [],
      "metrics": {
-      "points": 66,
+      "points": 67,
       "comments": 43
      }
     },
@@ -2869,8 +2810,50 @@
      "updated_at": "2026-12-29T18:59:30Z",
      "topics": [],
      "metrics": {
-      "points": 61,
-      "comments": 139
+      "points": 66,
+      "comments": 171
+     }
+    },
+    {
+     "id": "news:51120164",
+     "source": "news",
+     "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+     "url": "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/",
+     "description": "",
+     "created_at": "2026-12-30T15:42:51Z",
+     "updated_at": "2026-12-30T15:42:51Z",
+     "topics": [],
+     "metrics": {
+      "points": 64,
+      "comments": 30
+     }
+    },
+    {
+     "id": "news:51109643",
+     "source": "news",
+     "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
+     "url": "https://news.ycombinator.com/item?id=51109643",
+     "description": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship. Time to DeClaude Unauthorized exfiltration from a testing environment — Google Check if Claude Desktop's…",
+     "created_at": "2026-12-29T20:40:52Z",
+     "updated_at": "2026-12-29T20:40:52Z",
+     "topics": [],
+     "metrics": {
+      "points": 62,
+      "comments": 38
+     }
+    },
+    {
+     "id": "news:51126021",
+     "source": "news",
+     "title": "The Most Important Question of the Post-AI Era",
+     "url": "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote",
+     "description": "How the Chinese public sees AI: To hell with cyberpunk. To hell with the Dark Enlightenment. The age of free human development is coming.",
+     "created_at": "2026-12-30T23:16:43Z",
+     "updated_at": "2026-12-30T23:16:43Z",
+     "topics": [],
+     "metrics": {
+      "points": 56,
+      "comments": 55
      }
     },
     {
@@ -2888,17 +2871,31 @@
      }
     },
     {
-     "id": "news:51109643",
+     "id": "news:51121343",
      "source": "news",
-     "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
-     "url": "https://news.ycombinator.com/item?id=51109643",
-     "description": "Top 10 trending stories on Hacker News in 24 hours are about AI, and 6 out of 10 are Anthropic and Claude. Conversation is not about AI innovation, but about privacy, surveillanc and censorship. Time to DeClaude Unauthorized exfiltration from a testing environment — Google Check if Claude Desktop's…",
-     "created_at": "2026-12-29T20:40:52Z",
-     "updated_at": "2026-12-29T20:40:52Z",
+     "title": "Meta AI boss apologises for using slur and calling humans 'stupid'",
+     "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
+     "description": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
+     "created_at": "2026-12-30T17:19:20Z",
+     "updated_at": "2026-12-30T17:19:20Z",
      "topics": [],
      "metrics": {
-      "points": 55,
-      "comments": 36
+      "points": 45,
+      "comments": 25
+     }
+    },
+    {
+     "id": "news:51106096",
+     "source": "news",
+     "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+     "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+     "description": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+     "created_at": "2026-12-29T16:35:56Z",
+     "updated_at": "2026-12-29T16:35:56Z",
+     "topics": [],
+     "metrics": {
+      "points": 45,
+      "comments": 0
      }
     }
    ]
