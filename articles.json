@@ -1,0 +1,247 @@
+{
+  "generated_at": "2027-01-01T11:00:00+08:00",
+  "editions": [
+    {
+      "date": "2027-01-01",
+      "articles": [
+        {
+          "id": "2027-01-01-khazix-chaotic-era",
+          "title": "2027，欢迎来到AI时代的乱纪元。",
+          "author": "卡兹克",
+          "source": "数字生命卡兹克（微信公众号）",
+          "source_url": "https://aihot.news/items/wo1mddwiowd56tyqcp35yay1b",
+          "published_at": "2026-12-31T08:11:00+08:00",
+          "language": "zh",
+          "read_minutes": 9,
+          "summary": "卡兹克在 2026 年最后一天放弃常规年终总结，借《三体》的「乱纪元」概括这一年：AI 让技术更新周期首次全面短于人类成长周期，稳定的预期失效。但想法变现实的成本也被 AI 压到极低，普通人应以连续实验代替先预测再行动。注：公众号原文直链未被抓取工具暴露，链接为收录页，可从中跳转微信原文。",
+          "key_points": [
+            "2026 年事件密度异常：上半年 App Store 新增 56 万款应用、近去年全年量，同期下载量仅增 2%。",
+            "「稳定的预期」是现代文明的基础设施；大模型半衰期已被压缩到以「月」甚至「周」为单位，积累可能变折旧，时间不再必然复利。",
+            "从想法到现实的时间大幅缩短，获取「想法行不行」的答案代价大幅下降，但成功本身并不因此更容易，竞争反而更激烈。",
+            "乱纪元是中性的：旧壁垒被震出缝隙，失败成本低到了尘埃里；给 2027 年的建议只有十个字——行动、实验、再行动、再实验。"
+          ],
+          "excerpts": [
+            {
+              "text": "未来不可知，亦不可预测。"
+            },
+            {
+              "text": "过去，我们需要看清未来，才敢开始行动。"
+            },
+            {
+              "text": "行动，实验，再行动，再实验。"
+            }
+          ],
+          "caveats": "观点散文而非实证研究；文中串联的 2026 年大事件未附出处链接，引用时宜回查一手信源。「行动实验」对需要长期资质积累的领域适用边界文中未展开。",
+          "tags": [
+            "观点",
+            "年终",
+            "Agent"
+          ]
+        },
+        {
+          "id": "2027-01-01-simon-grok5-river1",
+          "title": "Grok 5 与 River-1-Base：年末同日双发，罕见的算力透明",
+          "title_original": "Grok 5 and River-1-Base",
+          "author": "Simon Willison",
+          "source": "Simon Willison",
+          "source_url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published_at": "2026-12-31",
+          "language": "en",
+          "read_minutes": 2,
+          "summary": "2026 年最后一天两家实验室各发一个大模型：闭源 Grok 5 进入封闭 beta，开放权重 River-1-Base 同日发布。作者重点不在跑分，而在两家罕见地公开了训练算力与功耗细节。",
+          "key_points": [
+            "Grok 5 为 1.8 万亿参数 looped transformer，用 100 万亿 token 训练，在 220,000 张 NVIDIA GPU 上 11 天训完；训练时中位机柜跑在额定功率 136kW 的 86%。",
+            "Artificial Analysis 给 Grok 5 打 60 分，与 Gemini 4 Neon 持平，比上一代 Grok 4.7 高 25 分；内部工程基准为厂商自报。",
+            "River-1-Base 为 2.66 万亿参数开放权重模型（52.8B 激活、1M 上下文），4 人团队约 60 天建成，耗约 138 万 GB300 GPU 小时、约 750 万美元。",
+            "River 权重在 Hugging Face 上达 5.32 TB，许可证要求下游模型名称必须带「River」。"
+          ],
+          "excerpts": [
+            {
+              "text": "two separate labs are rushing out one last model",
+              "translation": "两家实验室都在赶着发今年最后一个模型。"
+            },
+            {
+              "text": "trained on 220,000 NVIDIA GPUs in 11 days",
+              "translation": "在 22 万张 NVIDIA GPU 上 11 天训完。"
+            },
+            {
+              "text": "refreshing to finish the year with some transparency",
+              "translation": "以一点透明度收尾这一年，令人耳目一新。"
+            }
+          ],
+          "caveats": "作者明确说两个模型自己都没试过：Grok 5 封闭 beta 无权限，River-1 在等 instruct 版。透明度高不等于能力已独立验证。",
+          "tags": [
+            "大模型",
+            "开源权重",
+            "算力"
+          ]
+        },
+        {
+          "id": "2027-01-01-appso-magi25",
+          "title": "实测 MAGI-2.5：连创意都省了，我让 AI 自己当导演拍了部跨年动画",
+          "author": "张子豪、单玉喆",
+          "source": "APPSO",
+          "source_url": "https://www.ifanr.com/1705670",
+          "published_at": "2026-12-31T14:27:00+08:00",
+          "language": "zh",
+          "read_minutes": 6,
+          "summary": "APPSO 实测视频生成模型 MAGI-2.5，用一镜到底、无台词对手戏等任务检验高速运动稳定性与原生音画同步；更进一步让 Agent 自己当导演完成剧本、分镜与生成，做出 90 秒跨年动画，讨论「连创意都可外包」后的创作分工。",
+          "key_points": [
+            "单次生成 4–30 秒、1080p、25 FPS 有声视频；国内 API 实时生成每秒 0.5 元、批量每秒 0.3 元。",
+            "参考素材上限从上一代 20 个增至 70 个（参考图片最多 50 张），定位为更适合被 Agent 调用的视频工具。",
+            "Agent 导演案例：五组镜头、约 100 秒生成素材，剪成 90 秒羊毛毡定格动画；主题与角色一致性由 Agent 规划、模型执行。",
+            "作者判断：当一部作品涉及几十个镜头、上百次调用时，生成价格与指令遵循直接决定制作成本。"
+          ],
+          "excerpts": [
+            {
+              "text": "我们似乎连创意都可以省去。"
+            },
+            {
+              "text": "就是让视频模型更好地服务于实际的创作需求。"
+            }
+          ],
+          "caveats": "实测为编辑部自选任务、无对照模型同题盲测，画面质量需点开视频自行判断；「连创意都省了」是标题化表达，Agent 的主题仍源于编辑部给定的跨年命题。",
+          "tags": [
+            "视频生成",
+            "实测",
+            "Agent"
+          ]
+        },
+        {
+          "id": "2027-01-01-latent-qwen-image-audio",
+          "title": "阿里发布第 3 名图像模型与第 1 名 TTS 模型，但不再开放权重",
+          "title_original": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+          "author": "Latent Space AINews",
+          "source": "Latent Space",
+          "source_url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "published_at": "2026-12-30T22:33:49-08:00",
+          "language": "en",
+          "read_minutes": 32,
+          "summary": "Latent Space 日报以阿里 Qwen 双发为标题故事：Qwen-Image-3.5 与 Qwen-Audio-4-TTS 分别冲到图像与语音榜单前列，但不再默认开放权重、也未公布训练细节。标题故事约 5 分钟可读完，同刊另汇总当日信号。",
+          "key_points": [
+            "Qwen-Image-3.5 为统一文生图/图生图/多轮编辑模型，宣称 100+ 轮编辑保持像素级稳定，支持最多 10 张参考图融合、原生 RGBA 透明输出，最高 420 万像素。",
+            "定价：输入图 0.008 美元/张，输出 1K 0.012 美元、2K 0.024 美元；Arena 图像编辑榜并列第 3（1,481 分）。",
+            "Qwen-Audio-4-TTS 在 Artificial Analysis 英语语音榜两个榜单均居第 1，普通话第 3，API 目前仅限阿里云。",
+            "同刊称 Anthropic 撤销 Opus 5.6 的广泛零数据保留保证，客户需单独豁免或接受 30 天日志留存。"
+          ],
+          "excerpts": [
+            {
+              "text": "just not releasing open weights by default",
+              "translation": "只是不再默认开放权重了。"
+            },
+            {
+              "text": "There's nothing released on training detail",
+              "translation": "训练细节什么都没公布。"
+            }
+          ],
+          "caveats": "阿里未发布训练细节，排名依赖 Arena/Artificial Analysis 榜单口径；日报其余内容多为二手汇总，引用时需与一手披露区分。",
+          "tags": [
+            "Qwen",
+            "图像模型",
+            "TTS",
+            "开源"
+          ]
+        },
+        {
+          "id": "2027-01-01-jiqizhixin-xeeagi",
+          "title": "开源第一！清华Nature封面团队发布XeeAGI时空稀疏视觉大模型",
+          "author": "杜伟（编辑）",
+          "source": "机器之心",
+          "source_url": "https://yetianai.cn/news/36812",
+          "published_at": "2026-12-31T09:26:00+08:00",
+          "language": "zh",
+          "read_minutes": 10,
+          "summary": "清华类脑计算研究中心孵化的晰见科技发布时空稀疏视觉大模型 XeeAGI-Vision 与实时电脑操作智能体。文章用跑分与对照 Demo 说明：只在变化快、需细节处加密采样，可把视觉 Token 削减近九成，让 AI「全天候睁眼」在成本上变得可行。注：机器之心原文直链未被抓取工具暴露，链接为全文转载页。",
+          "key_points": [
+            "企业披露的 21 项视频能力评测中，XeeAGI-Vision（9B）综合 66.6 分，总榜第二、开源第一，仅差榜首 GPT-6 Sol 0.8 分。",
+            "1 秒 4K、30fps 视频按常规编码约产生 12.2 万个视觉 Token；稀疏方案在 Demo 中视觉 Token 减少 89.5% 与 84%，准确率反而更高。",
+            "打靶对决中其实时操作智能体命中 30 个目标用 2.50 秒，对照方案用 22.80 秒，约为 9.12 倍速。",
+            "时空稀疏表示可适配 Qwen、DeepSeek、Kimi、GLM 等开源语言模型，后续将在 Hugging Face 开源。"
+          ],
+          "excerpts": [
+            {
+              "text": "它想给 AI 换一双眼睛。"
+            },
+            {
+              "text": "视觉 Token 数量累计减少近九成。"
+            },
+            {
+              "text": "在变化快的地方多看几眼"
+            }
+          ],
+          "caveats": "跑分与 Demo 均为企业披露口径，未见第三方独立复测；「开源第一」以其自选评测与参评模型为限，权重尚未实际放出。",
+          "tags": [
+            "视觉大模型",
+            "开源",
+            "具身智能"
+          ]
+        },
+        {
+          "id": "2027-01-01-qbitai-moore-threads",
+          "title": "国产GPU高光时刻：这片晶圆，纯国产的！",
+          "author": "金磊",
+          "source": "量子位",
+          "source_url": "https://www.qbitai.com/2026/12/520127.html",
+          "published_at": "2026-12-30T19:51:56+08:00",
+          "language": "zh",
+          "read_minutes": 13,
+          "summary": "量子位报道摩尔线程 MUSA 开发者大会：创始人展示一片全国产晶圆，宣布历时三年、联合数百家伙伴的「庐山」工程打通从芯片设计到智算集群的全链条国产化，并依次拆解旗舰 GPU、超节点、十万卡集群与消费级显卡。",
+          "key_points": [
+            "全链条国产化覆盖芯片设计、晶圆制造、封装测试、整机服务器、超节点及智算集群，参与伙伴「好几百家」。",
+            "旗舰 S6000 的 AI 算力为上一代 3 倍；C256 超节点 256 卡全互联、610 PFLOPS；十万卡集群设计算力 240 EFLOPS、目标 10 万亿参数模型训练。",
+            "京东已用上一代产品建万卡级集群，计划明年共建十万卡集群；MUSA 生态开发者突破 100 万。",
+            "消费级 MTT S180 配备 96GB 显存；Agent 迁移案例称约 10 万行科学计算代码不到 10 分钟完成迁移。"
+          ],
+          "excerpts": [
+            {
+              "text": "划个重点，全国产的。"
+            },
+            {
+              "text": "AI时代，算力自主权决定产业主动权。"
+            }
+          ],
+          "caveats": "性能倍数多为厂商官方测试口径，对标产品以打码形式出现，无法核对测试条件；十万卡集群与 10 万亿参数为目标/规划，工艺节点与良率未披露。",
+          "tags": [
+            "国产GPU",
+            "算力",
+            "摩尔线程"
+          ]
+        },
+        {
+          "id": "2027-01-01-latent-2027-themes",
+          "title": "AI Engineer Europe：2027 年的几大主题",
+          "title_original": "[AINews] AI Engineer Europe: the Major Themes of 2027",
+          "author": "Latent Space AINews",
+          "source": "Latent Space",
+          "source_url": "https://latent.space/p/ainews-gemini-4-breach/",
+          "published_at": "2026-12-30T02:40:07-08:00",
+          "language": "en",
+          "read_minutes": 35,
+          "summary": "作者借 2027 年首场 AI Engineer Europe 大会盘点行业主题：从「做任务的 agent」转向「对结果负责的引擎」、可验证系统与主权 AI。同刊头条是 Google DeepMind 圣诞期间遭入侵、Gemini 4 代码被拷走。主题导读部分约 3 分钟。",
+          "key_points": [
+            "三大新主题：Outcome Engines（对结果负责而非任务）、Verifiable Systems（软件验证）、Sovereign AI（拥有自己的智能，对欧洲与企业越来越经济可行）。",
+            "Google 披露 12 月 24–25 日隔离的 Gemini 云托管测试环境遭入侵，攻击者拷走了 Gemini 4 两个版本的代码副本；Alphabet 已向 SEC 提交 8-K 并称事件「重大」。",
+            "权重是否被盗未获官方确认，网上权重种子截图被指为披露后伪造。",
+            "同刊称 Anthropic 桌面端指纹模块影响不到 10% 用户，Anthropic 已道歉并称测试全部关闭。"
+          ],
+          "excerpts": [
+            {
+              "text": "engines that own outcomes, rather than tasks",
+              "translation": "对结果负责、而非只做任务的引擎。"
+            },
+            {
+              "text": "owning your own intelligence",
+              "translation": "拥有你自己的智能。"
+            }
+          ],
+          "caveats": "主题判断是作者的编辑观点；入侵与指纹两条含大量未证实/二手信息，原文已标注不确定性，导读保留该口径。",
+          "tags": [
+            "行业主题",
+            "Agent",
+            "安全"
+          ]
+        }
+      ]
+    }
+  ]
+}
